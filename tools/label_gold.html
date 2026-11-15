@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altın set etiketleme</title>
+<!--
+  Eren's gold-set labeling tool. Open this file in a browser, pick data/samples/gold_pool.jsonl.
+  - Shows review text and game only: no star rating, no Fable labels (it never loads them).
+  - Progress is kept in this browser (localStorage). "Dışa aktar" downloads gold_puzzle.jsonl and
+    gold_okey.jsonl (review_id + labels, no text); move them into data/labels/.
+  - SCHEMA below must match plan/taxonomy.md (the single source). Update both together.
+-->
+<style>
+  :root { --bg:#f6f5f1; --card:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#dcdad2; --accent:#1f5fa8;
+          --sikayet:#b3402e; --ovgu:#2c7a4b; --istek:#9a6b00; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17181a; --card:#212327; --ink:#ececea; --muted:#9a9a95; --line:#383b40; --accent:#7fb2ee;
+            --sikayet:#e88a78; --ovgu:#7fd0a0; --istek:#e6bf5a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-top:14px; }
+  .bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .grow { flex:1; }
+  button, select, input[type=file] { font: inherit; color: inherit; }
+  button { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:7px 12px; cursor:pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  button:disabled { opacity:.45; cursor:default; }
+  select { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 8px; }
+  #text { font-size:19px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; margin:8px 0 0; }
+  #game { font-weight:600; }
+  progress { width:100%; height:8px; margin-top:8px; }
+  .cat { display:grid; grid-template-columns: minmax(150px, 1.3fr) auto minmax(120px, 1fr); gap:8px 12px; align-items:center;
+         padding:9px 0; border-top:1px solid var(--line); }
+  .cat:first-child { border-top:0; }
+  .cat .name { font-weight:600; }
+  .cat .desc { color:var(--muted); font-size:13px; }
+  .pols { display:flex; gap:6px; }
+  .pols button { padding:5px 10px; font-size:14px; }
+  .pols button.on[data-pol=sikayet] { background:var(--sikayet); border-color:var(--sikayet); color:#fff; }
+  .pols button.on[data-pol=ovgu]    { background:var(--ovgu);    border-color:var(--ovgu);    color:#fff; }
+  .pols button.on[data-pol=istek]   { background:var(--istek);   border-color:var(--istek);   color:#fff; }
+  .cat select { width:100%; visibility:hidden; font-size:14px; }
+  .cat.picked select { visibility:visible; }
+  details { margin-top:14px; }
+  details li { margin: 3px 0; }
+  #msg { min-height: 22px; font-size:14px; color: var(--sikayet); }
+  @media (max-width: 640px) { .cat { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Altın set etiketleme</h1>
+  <div class="muted">Yıldız ve Fable etiketleri gösterilmez. Sadece yorum metnine göre etiketle.</div>
+
+  <div class="card" id="loader">
+    <div class="bar">
+      <label for="file"><strong>1.</strong> <code>data/samples/gold_pool.jsonl</code> dosyasını seç:</label>
+      <input type="file" id="file" accept=".jsonl,.json,.txt">
+    </div>
+  </div>
+
+  <div id="app" hidden>
+    <div class="card">
+      <div class="bar">
+        <span id="counter" class="muted"></span>
+        <span class="grow"></span>
+        <label class="muted">Göster:
+          <select id="filter">
+            <option value="all">Hepsi</option>
+            <option value="puzzle">Puzzle</option>
+            <option value="okey">Okey</option>
+          </select>
+        </label>
+        <button id="firstOpen">İlk etiketsize git</button>
+        <button id="export">Dışa aktar</button>
+      </div>
+      <progress id="prog" value="0" max="1"></progress>
+    </div>
+
+    <div class="card">
+      <div class="bar"><span id="game"></span><span class="grow"></span><span id="pos" class="muted"></span></div>
+      <p id="text"></p>
+    </div>
+
+    <div class="card" id="cats"></div>
+
+    <div class="card">
+      <div id="msg"></div>
+      <div class="bar">
+        <button id="prev">← Önceki</button>
+        <label><input type="checkbox" id="unsure"> Emin değilim</label>
+        <span class="grow"></span>
+        <button id="clear">Temizle</button>
+        <button id="next" class="primary">Kaydet ve sonraki →</button>
+      </div>
+      <div class="muted" style="margin-top:8px">Kısayol: Enter = kaydet ve sonraki, ← = önceki.</div>
+    </div>
+
+    <details class="card">
+      <summary><strong>Kurallar</strong> (tam metin: plan/taxonomy.md)</summary>
+      <ul>
+        <li>Sadece açıkça söylenen konuları işaretle. Çoğu yorum 1–2 kategori alır.</li>
+        <li><strong>Şikâyet</strong>: memnuniyetsizlik ya da bozuk bir şeyin düzeltilmesini isteme. <strong>Övgü</strong>: beğenme. <strong>İstek</strong>: bozuk olmayan bir şeyin eklenmesini ya da artırılmasını isteme.</li>
+        <li>Aynı kategoride hem sorun hem istek varsa şikâyet seç.</li>
+        <li><strong>Genel</strong> ve <strong>Diğer</strong> tek başına seçilir: yorumda başka bir konu varsa bunları seçme ("oyun güzel ama reklam çok" → sadece Reklam / şikâyet).</li>
+        <li>Bozuk çalışan her özellik Teknik'tir. İlerleme kaybı ve ödeme işlemi sorunları her zaman Hesap ve destek'tir.</li>
+        <li>Reklam = oyunun içindeki reklamlar. Yanıltıcı reklam = oyunun tanıtım reklamının gerçek oyunla uyuşmaması.</li>
+        <li>"Eğlenceli, zevkli, sürükleyici, sıkıcı" Oynanış'a; "güzel, harika, kötü, tavsiye ederim" Genel'e girer.</li>
+        <li>Alt kategori isteğe bağlıdır; uygun olan yoksa boş bırak.</li>
+      </ul>
+    </details>
+  </div>
+</main>
+
+<script>
+// Must match the summary table in plan/taxonomy.md.
+const SCHEMA = [
+  { id:"teknik", name:"Teknik", desc:"Açılmama, donma, güncelleme sorunu, hatalı bölüm, internetsiz oynanamama",
+    subs:["acilmama_cokme","donma_kasma","guncelleme","bolum_hatasi","odul_hatasi","cevrimdisi","cihaz_uyum"] },
+  { id:"oynanis_icerik", name:"Oynanış ve içerik", desc:"Eğlenceli/sıkıcı, yeni bölüm, özellik isteği, görsel ve ses",
+    subs:["eglenceli","sikici_tekrar","yeni_bolum","ozellik_istegi","guclendirici","gorsel_ses"] },
+  { id:"reklam", name:"Reklam", desc:"Oyunun içinde gösterilen reklamlar",
+    subs:["cok_sik","kapanmiyor","reklam_odulu","reklam_yok","reklam_icerigi"] },
+  { id:"yaniltici_reklam", name:"Yanıltıcı reklam", desc:"Tanıtım reklamı gerçek oyunla uyuşmuyor", subs:[] },
+  { id:"zorluk_adalet", name:"Zorluk ve adalet", desc:"Bölüm zor, hamle az, süre kısa, 'bilerek kaybettiriyor' hissi",
+    subs:["bolum_zor","hamle_az","sure_kisa","hileli_his"] },
+  { id:"monetizasyon", name:"Monetizasyon", desc:"Pahalı, para ödemeden geçilmiyor, ödüller az",
+    subs:["paraya_zorlama","fiyat_pahali","odul_az"] },
+  { id:"hesap_destek", name:"Hesap ve destek", desc:"Ödeme hatası, ilerleme kaybı, ban, destek",
+    subs:["odeme_sorunu","ilerleme_kaybi","ban","destek"] },
+  { id:"can_enerji", name:"Can ve bekleme", desc:"Can az, geç doluyor, sınırsız can", subs:["can_az","bekleme","sinirsiz_can"] },
+  { id:"etkinlik_sosyal", name:"Etkinlik ve sosyal", desc:"Takım, sohbet, turnuva, diğer oyuncular",
+    subs:["takim_sohbet","turnuva_etkinlik","oyuncu_davranisi"] },
+  { id:"genel", name:"Genel", desc:"Konu belirtmeyen beğeni ya da beğenmeme (tek başına)", subs:[], pols:["sikayet","ovgu"], alone:true },
+  { id:"diger", name:"Diğer", desc:"Hiçbir kategoriye uymuyor (tek başına)", subs:[], alone:true },
+];
+const POLS = [["sikayet","Şikâyet"],["ovgu","Övgü"],["istek","İstek"]];
+const GAMES = { royal_match:"Royal Match", royal_kingdom:"Royal Kingdom", toon_blast:"Toon Blast", toy_blast:"Toy Blast",
+  pixel_flow:"Pixel Flow", magic_sort:"Magic Sort", color_block_jam:"Color Block Jam", okey_101_plus:"101 Okey Plus" };
+const OKEY = "okey_101_plus";
+const STORE = "gold_labels_v1";
+const LABELER = "eren";
+
+let items = [];      // every review in the file: {review_id, game, content}
+let view = [];       // indexes into items for the current filter
+let cur = 0;         // position in view
+let draft = {};      // cat id -> {pol, sub} for the review on screen
+let saved = {};      // review_id -> {labels:[...], unsure?:true}
+try { saved = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { saved = {}; }
+
+const $ = (id) => document.getElementById(id);
+function persist() {
+  try { localStorage.setItem(STORE, JSON.stringify(saved)); }
+  catch (e) { $("msg").textContent = "Tarayıcı kaydedemedi; ilerlemeni kaybetmemek için 'Dışa aktar'a bas."; }
+}
+
+function loadText(text) {
+  items = text.split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l))
+    .map((r) => ({ review_id: r.review_id, game: r.game, content: r.content }));  // score is dropped on purpose
+  $("loader").hidden = true; $("app").hidden = false;
+  applyFilter(); goFirstOpen();
+}
+
+function applyFilter() {
+  const f = $("filter").value;
+  view = items.map((_, i) => i).filter((i) =>
+    f === "all" || (f === "okey") === (items[i].game === OKEY));
+  cur = Math.min(cur, Math.max(view.length - 1, 0));
+}
+
+function buildCats() {
+  const box = $("cats"); box.innerHTML = "";
+  for (const c of SCHEMA) {
+    const row = document.createElement("div"); row.className = "cat"; row.dataset.cat = c.id;
+    const pols = POLS.filter(([p]) => !c.pols || c.pols.includes(p))
+      .map(([p, label]) => `<button data-pol="${p}">${label}</button>`).join("");
+    const opts = ['<option value="">alt kategori (isteğe bağlı)</option>']
+      .concat(c.subs.map((s) => `<option value="${s}">${s}</option>`)).join("");
+    row.innerHTML = `<div><div class="name">${c.name}</div><div class="desc">${c.desc}</div></div>
+      <div class="pols">${pols}</div>${c.subs.length ? `<select>${opts}</select>` : "<span></span>"}`;
+    row.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => toggle(c, b.dataset.pol)));
+    const sel = row.querySelector("select");
+    if (sel) sel.addEventListener("change", () => { if (draft[c.id]) draft[c.id].sub = sel.value; });
+    box.appendChild(row);
+  }
+}
+
+function toggle(c, pol) {
+  if (draft[c.id] && draft[c.id].pol === pol) delete draft[c.id];
+  else {
+    // genel/diger are only valid on their own.
+    if (c.alone) draft = {};
+    else for (const a of SCHEMA) if (a.alone) delete draft[a.id];
+    draft[c.id] = { pol, sub: draft[c.id] ? draft[c.id].sub : "" };
+  }
+  paintCats();
+}
+
+function paintCats() {
+  for (const row of document.querySelectorAll(".cat")) {
+    const d = draft[row.dataset.cat];
+    row.classList.toggle("picked", !!d);
+    row.querySelectorAll("button").forEach((b) => b.classList.toggle("on", !!d && d.pol === b.dataset.pol));
+    const sel = row.querySelector("select"); if (sel) sel.value = d ? (d.sub || "") : "";
+  }
+  $("msg").textContent = "";
+}
+
+function show() {
+  const done = items.filter((r) => saved[r.review_id]).length;
+  $("counter").textContent = `${done} / ${items.length} etiketlendi`;
+  $("prog").max = items.length || 1; $("prog").value = done;
+  if (!view.length) { $("game").textContent = ""; $("text").textContent = "Bu filtrede yorum yok."; $("pos").textContent = ""; return; }
+  const r = items[view[cur]];
+  $("game").textContent = GAMES[r.game] || r.game;
+  $("text").textContent = r.content;
+  $("pos").textContent = `${cur + 1} / ${view.length}` + (saved[r.review_id] ? " · kayıtlı" : "");
+  draft = {};
+  const s = saved[r.review_id];
+  if (s) for (const l of s.labels) draft[l.cat] = { pol: l.pol, sub: l.sub || "" };
+  $("unsure").checked = !!(s && s.unsure);
+  $("prev").disabled = cur === 0;
+  paintCats();
+}
+
+function saveCurrent() {
+  const labels = SCHEMA.filter((c) => draft[c.id]).map((c) => {
+    const l = { cat: c.id, pol: draft[c.id].pol };
+    if (draft[c.id].sub) l.sub = draft[c.id].sub;
+    return l;
+  });
+  if (!labels.length) { $("msg").textContent = "En az bir kategori seç (hiçbiri uymuyorsa Diğer)."; return false; }
+  const rec = { labels };
+  if ($("unsure").checked) rec.unsure = true;
+  saved[items[view[cur]].review_id] = rec;
+  persist();
+  return true;
+}
+
+function goFirstOpen() {
+  const i = view.findIndex((ix) => !saved[items[ix].review_id]);
+  cur = i === -1 ? Math.max(view.length - 1, 0) : i;
+  show();
+}
+
+function download(name, rows) {
+  const blob = new Blob([rows.map((r) => JSON.stringify(r)).join("\n") + (rows.length ? "\n" : "")], { type: "application/x-ndjson" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function exportRows(isOkey) {
+  return items.filter((r) => saved[r.review_id] && (r.game === OKEY) === isOkey).map((r) => {
+    const row = { review_id: r.review_id, game: r.game, labels: saved[r.review_id].labels, labeler: LABELER };
+    if (saved[r.review_id].unsure) row.unsure = true;
+    return row;   // no review text
+  });
+}
+
+$("file").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) f.text().then(loadText); });
+$("filter").addEventListener("change", () => { applyFilter(); goFirstOpen(); });
+$("firstOpen").addEventListener("click", goFirstOpen);
+$("clear").addEventListener("click", () => { draft = {}; paintCats(); });
+$("prev").addEventListener("click", () => { if (cur > 0) { cur--; show(); } });
+$("next").addEventListener("click", () => {
+  if (!saveCurrent()) return;
+  if (cur < view.length - 1) { cur++; show(); }
+  else { show(); $("msg").textContent = "Bu listenin sonuna geldin. 'Dışa aktar' ile dosyaları indir."; }
+});
+$("export").addEventListener("click", () => {
+  download("gold_puzzle.jsonl", exportRows(false));
+  setTimeout(() => download("gold_okey.jsonl", exportRows(true)), 400);
+});
+document.addEventListener("keydown", (e) => {
+  if ($("app").hidden || e.target.tagName === "SELECT") return;
+  if (e.key === "Enter") { e.preventDefault(); $("next").click(); }
+  if (e.key === "ArrowLeft") $("prev").click();
+});
+buildCats();
+</script>
+</body>
+</html>

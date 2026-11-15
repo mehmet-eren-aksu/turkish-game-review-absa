@@ -34,3 +34,22 @@ Yeni kota penceresinde önce `tools/label_gold.html` yazılacak (Eren'in altın 
 ## Oturum günlüğü
 (her oturum sonunda: tarih — ne yapıldı — sorunlar)
 - 15 Kasım 2026 — Kurulum; 8 oyunun çekimi ve temizliği (Match Factory çıktı, Toy Blast girdi); tekilleştirme ve dil filtresi düzeltmeleri; altın set (140 puzzle + 100 Okey) ve Fable havuzu (1.400); şema onayı; Fable 1. parti (100 / 1.400). Sorunlar: dört oyunda Türkçe yorum az (Pixel Flow 257, Magic Sort 415, Color Block Jam 712); 5 saatlik kota %85'e ulaştığı için etiketleme 1. partide durdu.
+
+## Kota günlüğü
+5 saatlik limit %88 olunca yeni parti başlatılmaz. Ölçüm: partiden hemen önce ve sonra.
+
+| Tarih | İş | 5 sa önce | 5 sa sonra | Haftalık tüm | Haftalık Fable |
+|---|---|---|---|---|---|
+| 15 Kas 23:35 | Parti 2 | %8 | %8 (sayaç gecikmeli güncelleniyor) | %46 | %2 |
+| 15 Kas 23:40 | Parti 3 | %8 | %15 (parti 2 ve 3 birlikte: +7) | %47 | %4 |
+| 15 Kas 23:46 | Parti 4 | %15 | %15 (sayaç henüz güncellenmedi) | %47 | %4 |
+| 15 Kas 23:52 | Parti 5 | %15 | %20 (parti 4 ve 5 birlikte: +5) | %48 | %6 |
+| 15 Kas 23:58 | Parti 6 | %20 | %20 (sayaç henüz güncellenmedi) | %48 | %6 |
+| 16 Kas 00:04 | Parti 7 | %20 | %26 (parti 6 ve 7 birlikte: +6) | %49 | %7 |
+| 16 Kas 00:10 | Parti 8 | %26 | %26 (sayaç henüz güncellenmedi) | %49 | %7 |
+| 16 Kas 00:16 | Parti 9 | %26 | %31 (parti 8 ve 9 birlikte: +5) | %49 | %9 |
+| 16 Kas 00:22 | Parti 10 | %31 | %31 (sayaç henüz güncellenmedi) | %49 | %9 |
+| 16 Kas 00:28 | Parti 11 | %31 | %37 (parti 10 ve 11 birlikte: +6) | %50 | %10 |
+| 16 Kas 00:34 | Parti 12 | %37 | %37 (sayaç henüz güncellenmedi) | %50 | %10 |
+| 16 Kas 00:40 | Parti 13 | %37 | %42 (parti 12 ve 13 birlikte: +5) | %51 | %11 |
+| 16 Kas 00:46 | Parti 14 (son) | %42 | %42 (sayaç henüz güncellenmedi) | %51 | %11 |
