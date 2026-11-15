@@ -32,31 +32,31 @@ Aşama 4 — eğitim. Fable etiketlemesi bitti (1.400 / 1.400). Eğitim kodu yaz
 - Şema (15 Kasım 2026): 10 üst kategori + `diger`. `genel` sadece başka konu yoksa yazılır; ödeme işlemi sorunları ve ilerleme kaybı `hesap_destek`te; internetsiz oynanamama `teknik`/`cevrimdisi`.
 - Fable havuzunun sırası karıştırıldı (seed=42), böylece her 100'lük parti bütün oyunları içeriyor. Parti aracı: `src/label_batch.py` (yıldızı göstermez).
 - Kota (1. partiden sonra, 15 Kasım 2026): 5 saatlik limit %85, haftalık (tüm modeller) %61, haftalık Fable %32. Partinin tek başına ne kadar harcadığı ölçülmedi (öncesinde ölçüm alınmamıştı).
-- Fable etiketleri (16 Kasım 2026): 1.400 yorum, oyun başına 200, 14 parti, 66'sı `unsure`. Kategori toplamları: teknik 322 · oynanis_icerik 295 · reklam 282 · zorluk_adalet 240 · monetizasyon 193 · genel 132 · hesap_destek 89 · yaniltici_reklam 74 · etkinlik_sosyal 61 · can_enerji 50 · diger 20.
-- Aşama 4 (16 Kasım 2026, sadece doğrulama seti, 1.120 eğitim / 280 doğrulama, 14 sınıf): baseline TF-IDF + lojistik regresyon micro-F1 0,65, macro-F1 0,49 (`data/aggregates/model_baseline.json`). BERTurk 1 epoch denemesi: MPS, epoch 55 sn, bellek yaklaşık 4,5 GB, çıkarım 58 yorum/sn, micro-F1 0,31 (tek epoch, eğitim yetersiz; `model_berturk_trial.json`). Tam BERTurk eğitimi yapılmadı.
+- Fable etiketleri (15 Kasım 2026): 1.400 yorum, oyun başına 200, 14 parti, 66'sı `unsure`. Kategori toplamları: teknik 322 · oynanis_icerik 295 · reklam 282 · zorluk_adalet 240 · monetizasyon 193 · genel 132 · hesap_destek 89 · yaniltici_reklam 74 · etkinlik_sosyal 61 · can_enerji 50 · diger 20.
+- Aşama 4 (15 Kasım 2026, sadece doğrulama seti, 1.120 eğitim / 280 doğrulama, 14 sınıf): baseline TF-IDF + lojistik regresyon micro-F1 0,65, macro-F1 0,49 (`data/aggregates/model_baseline.json`). BERTurk 1 epoch denemesi: MPS, epoch 55 sn, bellek yaklaşık 4,5 GB, çıkarım 58 yorum/sn, micro-F1 0,31 (tek epoch, eğitim yetersiz; `model_berturk_trial.json`). Tam BERTurk eğitimi yapılmadı.
 - Oturumda çalışan Claude Code `logs/claude.lock` dosyasını tutar (pid); zamanlanmış `claude -p` çalışmaları bu kilit varken başlamaz. `/kapanis`'ta kilit silinir.
 
 ## Oturum günlüğü
 (her oturum sonunda: tarih — ne yapıldı — sorunlar)
 - 15 Kasım 2026 — Kurulum; 8 oyunun çekimi ve temizliği (Match Factory çıktı, Toy Blast girdi); tekilleştirme ve dil filtresi düzeltmeleri; altın set (140 puzzle + 100 Okey) ve Fable havuzu (1.400); şema onayı; Fable 1. parti (100 / 1.400). Sorunlar: dört oyunda Türkçe yorum az (Pixel Flow 257, Magic Sort 415, Color Block Jam 712); 5 saatlik kota %85'e ulaştığı için etiketleme 1. partide durdu.
-- 16 Kasım 2026 — Gece script'i iptal edildi; `tools/label_gold.html` yazıldı; Fable partileri 2–14 (1.400 / 1.400 bitti); Aşama 4 kodu, baseline tam çalışma ve BERTurk 1 epoch denemesi. Sorunlar: kota sayacı gecikmeli güncellendiği için parti başına harcama ancak ikişer parti halinde ölçülebildi (parti başına yaklaşık %3).
+- 15 Kasım 2026 — Gece script'i iptal edildi; `tools/label_gold.html` yazıldı; Fable partileri 2–14 (1.400 / 1.400 bitti); Aşama 4 kodu, baseline tam çalışma ve BERTurk 1 epoch denemesi. Sorunlar: kota sayacı gecikmeli güncellendiği için parti başına harcama ancak ikişer parti halinde ölçülebildi (parti başına yaklaşık %3).
 
 ## Kota günlüğü
 5 saatlik limit %88 olunca yeni parti başlatılmaz. Ölçüm: partiden hemen önce ve sonra.
 
 | Tarih | İş | 5 sa önce | 5 sa sonra | Haftalık tüm | Haftalık Fable |
 |---|---|---|---|---|---|
-| 15 Kas 23:35 | Parti 2 | %8 | %8 (sayaç gecikmeli güncelleniyor) | %46 | %2 |
-| 15 Kas 23:40 | Parti 3 | %8 | %15 (parti 2 ve 3 birlikte: +7) | %47 | %4 |
-| 15 Kas 23:46 | Parti 4 | %15 | %15 (sayaç henüz güncellenmedi) | %47 | %4 |
-| 15 Kas 23:52 | Parti 5 | %15 | %20 (parti 4 ve 5 birlikte: +5) | %48 | %6 |
-| 15 Kas 23:58 | Parti 6 | %20 | %20 (sayaç henüz güncellenmedi) | %48 | %6 |
-| 16 Kas 00:04 | Parti 7 | %20 | %26 (parti 6 ve 7 birlikte: +6) | %49 | %7 |
-| 16 Kas 00:10 | Parti 8 | %26 | %26 (sayaç henüz güncellenmedi) | %49 | %7 |
-| 16 Kas 00:16 | Parti 9 | %26 | %31 (parti 8 ve 9 birlikte: +5) | %49 | %9 |
-| 16 Kas 00:22 | Parti 10 | %31 | %31 (sayaç henüz güncellenmedi) | %49 | %9 |
-| 16 Kas 00:28 | Parti 11 | %31 | %37 (parti 10 ve 11 birlikte: +6) | %50 | %10 |
-| 16 Kas 00:34 | Parti 12 | %37 | %37 (sayaç henüz güncellenmedi) | %50 | %10 |
-| 16 Kas 00:40 | Parti 13 | %37 | %42 (parti 12 ve 13 birlikte: +5) | %51 | %11 |
-| 16 Kas 00:46 | Parti 14 (son) | %42 | %42 (sayaç henüz güncellenmedi) | %51 | %11 |
-| 16 Kas 00:55 | Aşama 4 (kod, baseline, BERTurk denemesi) | %42 | %50 | %52 | %14 |
+| 15 Kas, 23:30–23:44 arası | Parti 2 | %8 | %8 (sayaç gecikmeli güncelleniyor) | %46 | %2 |
+| 15 Kas, 23:30–23:44 arası | Parti 3 | %8 | %15 (parti 2 ve 3 birlikte: +7) | %47 | %4 |
+| 15 Kas, 23:30–23:44 arası | Parti 4 | %15 | %15 (sayaç henüz güncellenmedi) | %47 | %4 |
+| 15 Kas, 23:30–23:44 arası | Parti 5 | %15 | %20 (parti 4 ve 5 birlikte: +5) | %48 | %6 |
+| 15 Kas, 23:30–23:44 arası | Parti 6 | %20 | %20 (sayaç henüz güncellenmedi) | %48 | %6 |
+| 15 Kas, 23:30–23:44 arası | Parti 7 | %20 | %26 (parti 6 ve 7 birlikte: +6) | %49 | %7 |
+| 15 Kas, 23:30–23:44 arası | Parti 8 | %26 | %26 (sayaç henüz güncellenmedi) | %49 | %7 |
+| 15 Kas, 23:30–23:44 arası | Parti 9 | %26 | %31 (parti 8 ve 9 birlikte: +5) | %49 | %9 |
+| 15 Kas, 23:30–23:44 arası | Parti 10 | %31 | %31 (sayaç henüz güncellenmedi) | %49 | %9 |
+| 15 Kas, 23:30–23:44 arası | Parti 11 | %31 | %37 (parti 10 ve 11 birlikte: +6) | %50 | %10 |
+| 15 Kas, 23:30–23:44 arası | Parti 12 | %37 | %37 (sayaç henüz güncellenmedi) | %50 | %10 |
+| 15 Kas, 23:30–23:44 arası | Parti 13 | %37 | %42 (parti 12 ve 13 birlikte: +5) | %51 | %11 |
+| 15 Kas, 23:30–23:44 arası | Parti 14 (son) | %42 | %42 (sayaç henüz güncellenmedi) | %51 | %11 |
+| 15 Kas, 23:30–23:44 arası | Aşama 4 (kod, baseline, BERTurk denemesi) | %42 | %50 | %52 | %14 |
