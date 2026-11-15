@@ -2,6 +2,11 @@
 
 Fable gerektiren işler: Aşama 1–4'ün kodunu yazmak, Aşama 2 (şema), Aşama 3 (Fable etiketleri). Geri kalanı Fable'sız ilerleyebilir.
 
+## Oyunlar
+- Ana analiz (7 puzzle oyunu): Royal Match, Royal Kingdom (Dream Games) · Toon Blast, Match Factory (Peak) · Pixel Flow (Loom Games) · Magic Sort (Grand Games) · Color Block Jam (Rollic).
+- Genelleme testi: 101 Okey Plus.
+- Seçim kriteri: Pocket Gamer'ın Ekim 2026 listesinde, 2026'da IAP gelirine göre en büyük 5 Türk stüdyosunun en çok kazanan puzzle oyunları.
+
 ## Aşama 0 — Kurulum
 Klasör yapısı, `.venv`, `requirements.txt`, git, ilk commit.
 
@@ -14,16 +19,16 @@ Klasör yapısı, `.venv`, `requirements.txt`, git, ilk commit.
 - Çıktı: `data/clean/{game}.parquet` ve oyun başına sayıların tablosu.
 
 ## Aşama 2 — Kategori şeması (Fable)
-- Her puzzle oyunundan yıldızlara dengeli dağıtılmış ~67 yorum, toplam ~400 yorumluk keşif örneklemi.
+- Her puzzle oyunundan yıldızlara dengeli dağıtılmış ~57 yorum, toplam ~400 yorumluk keşif örneklemi.
 - Fable `plan/taxonomy_draft.md`'den başlar, gerçek yorumlara göre ekler, birleştirir ya da çıkarır.
 - Her üst kategori için: id, tanım, ait olduğu ve olmadığı durumlar (sınır kuralı), 2 kısa anonim örnek (gerçek alıntı değil, açıklama).
 - Hedef 8–10 üst kategori. Az görülen kategori, ayrı tutulacak kadar önemli değilse birleştirilir.
 - Eren onaylar → `plan/taxonomy.md`.
 
 ## Aşama 3 — Örneklem ve etiketleme
-- ÖNCE altın set ayrılır: oyun başına 25 puzzle yorumu (toplam 150) + 100 Okey yorumu → `data/samples/gold_pool.jsonl`. Bu yorumlar Fable havuzuna girmez.
-- Fable havuzu: oyun başına 250 yorum (toplam 1.500), yıldızlara ve zamana göre tabakalı → `data/samples/fable_pool.jsonl`.
-- Fable 100'erli partilerle etiketler (`/etiketle`). 1. partiden sonra kota tüketimine bakılır; kota izin verirse oyun başına 300'e çıkılır.
+- ÖNCE altın set ayrılır: oyun başına 20 puzzle yorumu (toplam 140) + 100 Okey yorumu → `data/samples/gold_pool.jsonl`. Bu yorumlar Fable havuzuna girmez.
+- Fable havuzu: oyun başına 200 yorum (toplam 1.400), yıldızlara ve zamana göre tabakalı → `data/samples/fable_pool.jsonl`.
+- Fable 100'erli partilerle etiketler (`/etiketle`). 1. partiden sonra kota tüketimine bakılır; kota izin verirse oyun başına 400'e çıkılır.
 - Eren altın seti `tools/label_gold.py` ile etiketler (Fable etiketlerini göstermez).
 - Etiket satırı formatı (JSONL, metin YOK):
   `{"review_id": "...", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "cokme"}], "labeler": "fable-5.2", "batch": 1}`
@@ -45,6 +50,7 @@ Klasör yapısı, `.venv`, `requirements.txt`, git, ilk commit.
 - Güncellik ağırlığı: `w = 0.5 ** (yaş_gün / yarılanma_gün)`, varsayılan yarılanma 180 gün. Panoda kaydırıcıyla değiştirilebilir.
 - Opsiyonel (varsayılan kapalı): faydalı oy çarpanı `× (1 + ln(1 + thumbsUp))`.
 - Ağırlık eğitimde KULLANILMAZ. Aylık trend grafikleri ağırlıksız çizilir.
+- Stüdyo toplamları: her oyun eşit ağırlıkta sayılır. Önce oyun başına kategori oranları hesaplanır, stüdyo değeri bu oranların düz ortalamasıdır; yorum sayısı çok olan oyun stüdyo toplamına baskın gelmez. Tek oyunlu stüdyoda stüdyo değeri o oyunun değeridir.
 - Sorular: Dream ve Peak oyuncuları nelerden farklı şikâyet ediyor? Hangi sürümden sonra hangi şikâyet arttı? 1 yıldızlı yorumların arkasında hangi kategoriler var?
 - Çıktı: `data/aggregates/*.json` (sadece toplu sayılar).
 

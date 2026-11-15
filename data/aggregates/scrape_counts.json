@@ -1,0 +1,383 @@
+{
+  "lang": "tr",
+  "cap_per_country": 3000,
+  "threshold": 2000,
+  "games": {
+    "royal_match": {
+      "countries": {
+        "tr": {
+          "raw": 3000,
+          "dup_id": 0,
+          "dup_text": 399,
+          "short": 480,
+          "not_turkish": 46,
+          "clean": 2075
+        }
+      },
+      "union": {
+        "raw": 3000,
+        "dup_id": 0,
+        "dup_text": 399,
+        "short": 480,
+        "not_turkish": 46,
+        "clean": 2075
+      },
+      "raw_unique_ids": 3000,
+      "clean_not_in_primary": 0,
+      "oldest_primary": "2026-01-18 23:12:46"
+    },
+    "royal_kingdom": {
+      "countries": {
+        "tr": {
+          "raw": 3000,
+          "dup_id": 0,
+          "dup_text": 514,
+          "short": 504,
+          "not_turkish": 31,
+          "clean": 1951
+        },
+        "de": {
+          "raw": 3000,
+          "dup_id": 0,
+          "dup_text": 514,
+          "short": 504,
+          "not_turkish": 31,
+          "clean": 1951
+        },
+        "nl": {
+          "raw": 3000,
+          "dup_id": 0,
+          "dup_text": 514,
+          "short": 504,
+          "not_turkish": 31,
+          "clean": 1951
+        },
+        "at": {
+          "raw": 3000,
+          "dup_id": 0,
+          "dup_text": 514,
+          "short": 504,
+          "not_turkish": 31,
+          "clean": 1951
+        },
+        "us": {
+          "raw": 3000,
+          "dup_id": 0,
+          "dup_text": 514,
+          "short": 504,
+          "not_turkish": 31,
+          "clean": 1951
+        }
+      },
+      "union": {
+        "raw": 15000,
+        "dup_id": 12000,
+        "dup_text": 514,
+        "short": 504,
+        "not_turkish": 31,
+        "clean": 1951
+      },
+      "raw_unique_ids": 3000,
+      "clean_not_in_primary": 0,
+      "oldest_primary": "2026-01-28 20:37:07"
+    },
+    "toon_blast": {
+      "countries": {
+        "tr": {
+          "raw": 3000,
+          "dup_id": 0,
+          "dup_text": 596,
+          "short": 712,
+          "not_turkish": 36,
+          "clean": 1656
+        },
+        "de": {
+          "raw": 3000,
+          "dup_id": 0,
+          "dup_text": 596,
+          "short": 712,
+          "not_turkish": 36,
+          "clean": 1656
+        },
+        "nl": {
+          "raw": 3000,
+          "dup_id": 0,
+          "dup_text": 596,
+          "short": 712,
+          "not_turkish": 36,
+          "clean": 1656
+        },
+        "at": {
+          "raw": 3000,
+          "dup_id": 0,
+          "dup_text": 596,
+          "short": 712,
+          "not_turkish": 36,
+          "clean": 1656
+        },
+        "us": {
+          "raw": 3000,
+          "dup_id": 0,
+          "dup_text": 596,
+          "short": 712,
+          "not_turkish": 36,
+          "clean": 1656
+        }
+      },
+      "union": {
+        "raw": 15000,
+        "dup_id": 12000,
+        "dup_text": 596,
+        "short": 712,
+        "not_turkish": 36,
+        "clean": 1656
+      },
+      "raw_unique_ids": 3000,
+      "clean_not_in_primary": 0,
+      "oldest_primary": "2021-11-07 02:07:20"
+    },
+    "match_factory": {
+      "countries": {
+        "tr": {
+          "raw": 75,
+          "dup_id": 0,
+          "dup_text": 6,
+          "short": 29,
+          "not_turkish": 1,
+          "clean": 39
+        },
+        "de": {
+          "raw": 75,
+          "dup_id": 0,
+          "dup_text": 6,
+          "short": 29,
+          "not_turkish": 1,
+          "clean": 39
+        },
+        "nl": {
+          "raw": 75,
+          "dup_id": 0,
+          "dup_text": 6,
+          "short": 29,
+          "not_turkish": 1,
+          "clean": 39
+        },
+        "at": {
+          "raw": 75,
+          "dup_id": 0,
+          "dup_text": 6,
+          "short": 29,
+          "not_turkish": 1,
+          "clean": 39
+        },
+        "us": {
+          "raw": 75,
+          "dup_id": 0,
+          "dup_text": 6,
+          "short": 29,
+          "not_turkish": 1,
+          "clean": 39
+        }
+      },
+      "union": {
+        "raw": 375,
+        "dup_id": 300,
+        "dup_text": 6,
+        "short": 29,
+        "not_turkish": 1,
+        "clean": 39
+      },
+      "raw_unique_ids": 75,
+      "clean_not_in_primary": 0,
+      "oldest_primary": "2023-12-25 13:23:54"
+    },
+    "pixel_flow": {
+      "countries": {
+        "tr": {
+          "raw": 313,
+          "dup_id": 0,
+          "dup_text": 0,
+          "short": 43,
+          "not_turkish": 13,
+          "clean": 257
+        },
+        "de": {
+          "raw": 313,
+          "dup_id": 0,
+          "dup_text": 0,
+          "short": 43,
+          "not_turkish": 13,
+          "clean": 257
+        },
+        "nl": {
+          "raw": 313,
+          "dup_id": 0,
+          "dup_text": 0,
+          "short": 43,
+          "not_turkish": 13,
+          "clean": 257
+        },
+        "at": {
+          "raw": 313,
+          "dup_id": 0,
+          "dup_text": 0,
+          "short": 43,
+          "not_turkish": 13,
+          "clean": 257
+        },
+        "us": {
+          "raw": 313,
+          "dup_id": 0,
+          "dup_text": 0,
+          "short": 43,
+          "not_turkish": 13,
+          "clean": 257
+        }
+      },
+      "union": {
+        "raw": 1565,
+        "dup_id": 1252,
+        "dup_text": 0,
+        "short": 43,
+        "not_turkish": 13,
+        "clean": 257
+      },
+      "raw_unique_ids": 313,
+      "clean_not_in_primary": 0,
+      "oldest_primary": "2025-10-17 21:43:42"
+    },
+    "magic_sort": {
+      "countries": {
+        "tr": {
+          "raw": 594,
+          "dup_id": 0,
+          "dup_text": 51,
+          "short": 123,
+          "not_turkish": 12,
+          "clean": 408
+        },
+        "de": {
+          "raw": 594,
+          "dup_id": 0,
+          "dup_text": 51,
+          "short": 123,
+          "not_turkish": 12,
+          "clean": 408
+        },
+        "nl": {
+          "raw": 594,
+          "dup_id": 0,
+          "dup_text": 51,
+          "short": 123,
+          "not_turkish": 12,
+          "clean": 408
+        },
+        "at": {
+          "raw": 594,
+          "dup_id": 0,
+          "dup_text": 51,
+          "short": 123,
+          "not_turkish": 12,
+          "clean": 408
+        },
+        "us": {
+          "raw": 594,
+          "dup_id": 0,
+          "dup_text": 51,
+          "short": 123,
+          "not_turkish": 12,
+          "clean": 408
+        }
+      },
+      "union": {
+        "raw": 2970,
+        "dup_id": 2376,
+        "dup_text": 51,
+        "short": 123,
+        "not_turkish": 12,
+        "clean": 408
+      },
+      "raw_unique_ids": 594,
+      "clean_not_in_primary": 0,
+      "oldest_primary": "2024-06-27 12:42:38"
+    },
+    "color_block_jam": {
+      "countries": {
+        "tr": {
+          "raw": 848,
+          "dup_id": 0,
+          "dup_text": 11,
+          "short": 101,
+          "not_turkish": 29,
+          "clean": 707
+        },
+        "de": {
+          "raw": 848,
+          "dup_id": 0,
+          "dup_text": 11,
+          "short": 101,
+          "not_turkish": 29,
+          "clean": 707
+        },
+        "nl": {
+          "raw": 848,
+          "dup_id": 0,
+          "dup_text": 11,
+          "short": 101,
+          "not_turkish": 29,
+          "clean": 707
+        },
+        "at": {
+          "raw": 848,
+          "dup_id": 0,
+          "dup_text": 11,
+          "short": 101,
+          "not_turkish": 29,
+          "clean": 707
+        },
+        "us": {
+          "raw": 848,
+          "dup_id": 0,
+          "dup_text": 11,
+          "short": 101,
+          "not_turkish": 29,
+          "clean": 707
+        }
+      },
+      "union": {
+        "raw": 4240,
+        "dup_id": 3392,
+        "dup_text": 11,
+        "short": 101,
+        "not_turkish": 29,
+        "clean": 707
+      },
+      "raw_unique_ids": 848,
+      "clean_not_in_primary": 0,
+      "oldest_primary": "2024-12-24 11:06:39"
+    },
+    "okey_101_plus": {
+      "countries": {
+        "tr": {
+          "raw": 3000,
+          "dup_id": 0,
+          "dup_text": 389,
+          "short": 430,
+          "not_turkish": 6,
+          "clean": 2175
+        }
+      },
+      "union": {
+        "raw": 3000,
+        "dup_id": 0,
+        "dup_text": 389,
+        "short": 430,
+        "not_turkish": 6,
+        "clean": 2175
+      },
+      "raw_unique_ids": 3000,
+      "clean_not_in_primary": 0,
+      "oldest_primary": "2026-07-04 01:27:11"
+    }
+  }
+}
