@@ -1,5 +1,10 @@
 google-play-scraper==1.2.7
+joblib==1.6.0
 lingua-language-detector==2.2.0
+numpy==2.5.4
 pandas==3.1.1
 pyarrow==26.0.1
 PyYAML==6.0.3
+scikit-learn==1.9.1
+torch==2.15.0
+transformers==5.23.0

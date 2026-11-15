@@ -1,10 +1,12 @@
 # İlerleme
 
 ## Şu an
-Aşama 3 — etiketleme. Şema onaylandı (`plan/taxonomy.md`). Fable 1. partiyi etiketledi: 100 / 1.400. Altın set hazır: 140 puzzle + 100 Okey (`data/samples/gold_pool.jsonl`).
+Aşama 4 — eğitim. Fable etiketlemesi bitti (1.400 / 1.400). Eğitim kodu yazıldı, baseline tam çalıştı, BERTurk 1 epoch'luk denemeyle çalıştı. Fable gerektiren işlerin hepsi tamam. Eren'in altın seti henüz etiketlenmedi.
 
 ## Sıradaki adım
-Yeni kota penceresinde önce `tools/label_gold.html` yazılacak (Eren'in altın seti etiketleme aracı; Fable etiketlerini göstermez). Sonra `/etiketle` ile etiket partilerine devam edilecek: kalan 13 parti (1.300 yorum), Fable için son gün 16 Kasım. Her partiden önce ve sonra kota ölçülüp buraya kaydedilecek; 5 saatlik limit %88'e ulaşınca yeni parti başlatılmayacak.
+1. Eren altın seti etiketler: `tools/label_gold.html`'i tarayıcıda aç, `data/samples/gold_pool.jsonl`'u seç (240 yorum), sonunda "Dışa aktar" ile inen `gold_puzzle.jsonl` ve `gold_okey.jsonl` dosyaları `data/labels/` altına taşınır.
+2. BERTurk tam eğitimi: `.venv/bin/python src/train_bert.py` (4 epoch, epoch başına yaklaşık 1 dakika; Fable gerektirmez).
+3. Altın set gelince Aşama 5 (değerlendirme). Yükseltmelere (oyun başına 400) başlanmadı; Eren karar verecek.
 
 ## Aşamalar
 - [x] 0 Kurulum
@@ -30,10 +32,14 @@ Yeni kota penceresinde önce `tools/label_gold.html` yazılacak (Eren'in altın 
 - Şema (15 Kasım 2026): 10 üst kategori + `diger`. `genel` sadece başka konu yoksa yazılır; ödeme işlemi sorunları ve ilerleme kaybı `hesap_destek`te; internetsiz oynanamama `teknik`/`cevrimdisi`.
 - Fable havuzunun sırası karıştırıldı (seed=42), böylece her 100'lük parti bütün oyunları içeriyor. Parti aracı: `src/label_batch.py` (yıldızı göstermez).
 - Kota (1. partiden sonra, 15 Kasım 2026): 5 saatlik limit %85, haftalık (tüm modeller) %61, haftalık Fable %32. Partinin tek başına ne kadar harcadığı ölçülmedi (öncesinde ölçüm alınmamıştı).
+- Fable etiketleri (16 Kasım 2026): 1.400 yorum, oyun başına 200, 14 parti, 66'sı `unsure`. Kategori toplamları: teknik 322 · oynanis_icerik 295 · reklam 282 · zorluk_adalet 240 · monetizasyon 193 · genel 132 · hesap_destek 89 · yaniltici_reklam 74 · etkinlik_sosyal 61 · can_enerji 50 · diger 20.
+- Aşama 4 (16 Kasım 2026, sadece doğrulama seti, 1.120 eğitim / 280 doğrulama, 14 sınıf): baseline TF-IDF + lojistik regresyon micro-F1 0,65, macro-F1 0,49 (`data/aggregates/model_baseline.json`). BERTurk 1 epoch denemesi: MPS, epoch 55 sn, bellek yaklaşık 4,5 GB, çıkarım 58 yorum/sn, micro-F1 0,31 (tek epoch, eğitim yetersiz; `model_berturk_trial.json`). Tam BERTurk eğitimi yapılmadı.
+- Oturumda çalışan Claude Code `logs/claude.lock` dosyasını tutar (pid); zamanlanmış `claude -p` çalışmaları bu kilit varken başlamaz. `/kapanis`'ta kilit silinir.
 
 ## Oturum günlüğü
 (her oturum sonunda: tarih — ne yapıldı — sorunlar)
 - 15 Kasım 2026 — Kurulum; 8 oyunun çekimi ve temizliği (Match Factory çıktı, Toy Blast girdi); tekilleştirme ve dil filtresi düzeltmeleri; altın set (140 puzzle + 100 Okey) ve Fable havuzu (1.400); şema onayı; Fable 1. parti (100 / 1.400). Sorunlar: dört oyunda Türkçe yorum az (Pixel Flow 257, Magic Sort 415, Color Block Jam 712); 5 saatlik kota %85'e ulaştığı için etiketleme 1. partide durdu.
+- 16 Kasım 2026 — Gece script'i iptal edildi; `tools/label_gold.html` yazıldı; Fable partileri 2–14 (1.400 / 1.400 bitti); Aşama 4 kodu, baseline tam çalışma ve BERTurk 1 epoch denemesi. Sorunlar: kota sayacı gecikmeli güncellendiği için parti başına harcama ancak ikişer parti halinde ölçülebildi (parti başına yaklaşık %3).
 
 ## Kota günlüğü
 5 saatlik limit %88 olunca yeni parti başlatılmaz. Ölçüm: partiden hemen önce ve sonra.
@@ -53,3 +59,4 @@ Yeni kota penceresinde önce `tools/label_gold.html` yazılacak (Eren'in altın 
 | 16 Kas 00:34 | Parti 12 | %37 | %37 (sayaç henüz güncellenmedi) | %50 | %10 |
 | 16 Kas 00:40 | Parti 13 | %37 | %42 (parti 12 ve 13 birlikte: +5) | %51 | %11 |
 | 16 Kas 00:46 | Parti 14 (son) | %42 | %42 (sayaç henüz güncellenmedi) | %51 | %11 |
+| 16 Kas 00:55 | Aşama 4 (kod, baseline, BERTurk denemesi) | %42 | %50 | %52 | %14 |
