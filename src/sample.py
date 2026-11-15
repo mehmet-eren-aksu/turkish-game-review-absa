@@ -29,6 +29,7 @@ SEED = 42
 GOLD_PER_GAME = 20
 POOL_PER_GAME = 200
 DISCOVERY_PER_GAME = 57
+OKEY_GOLD = 100
 TIME_BINS = 4
 FIELDS = ["review_id", "game", "score", "at", "thumbs_up", "app_version", "content"]
 
@@ -97,7 +98,22 @@ def main() -> None:
             "pool_by_star": {str(k): int(v) for k, v in part["score"].value_counts().sort_index().items()},
         })
 
+    # Generalization gold set (Okey), drawn last so the puzzle samples above never change.
+    # It also skips every text already used, so no Okey test text is in the training pool.
+    for j, g in enumerate(g for g, info in cfg["games"].items() if info["role"] == "generalization"):
+        c = candidates(g)
+        avail = c[~c["key"].isin(used)]
+        part = balanced_sample(avail, OKEY_GOLD, np.random.default_rng([SEED, 100 + j, 0]))
+        used |= set(part["key"])
+        gold.append(part)
+        counts[g] = {
+            "unique_texts": len(c), "gold": len(part),
+            "gold_by_star": {str(k): int(v) for k, v in part["score"].value_counts().sort_index().items()},
+        }
+
     gold_df, pool_df, disc_df = (pd.concat(x, ignore_index=True) for x in (gold, pool, disc))
+    # Mix games in the pool so every labeling batch of 100 covers all games.
+    pool_df = pool_df.sample(frac=1, random_state=SEED).reset_index(drop=True)
     assert not set(gold_df["key"]) & set(pool_df["key"]), "a text is in both gold and Fable pool"
     assert gold_df["key"].is_unique and pool_df["key"].is_unique, "repeated text inside a sample"
     assert set(disc_df["review_id"]) <= set(pool_df["review_id"])

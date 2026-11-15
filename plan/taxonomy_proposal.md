@@ -1,6 +1,6 @@
-# Kategori şeması — ÖNERİ (Eren'in onayını bekliyor)
+# Kategori şeması — ÖNERİ (15 Kasım 2026'da karara bağlandı)
 
-Bu dosya öneridir. Eren onaylayınca `plan/taxonomy.md` olarak kaydedilir ve tek kaynak o olur.
+Bu dosya öneridir ve keşif örneklemi sayılarını saklar. Onaylı şema `plan/taxonomy.md`'dir; ikisi çelişirse o geçerlidir. Eren'in kararlarıyla değişenler: `genel_memnuniyet` → `genel` (sadece başka konu yoksa); ödeme işlemi sorunları `monetizasyon`dan `hesap_destek`e taşındı; ilerleme kaybı her zaman `hesap_destek`; internetsiz oynanamama `teknik` altında `cevrimdisi`.
 
 ## Nasıl hazırlandı
 - Keşif örneklemi: Fable havuzunun içinden 399 yorum (7 puzzle oyunu × 57), yıldızlara ve zamana dengeli, seed=42.

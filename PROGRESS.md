@@ -1,15 +1,15 @@
 # İlerleme
 
 ## Şu an
-Aşama 2 — kategori şeması. Öneri `plan/taxonomy_proposal.md`'de, Eren'in onayını ve 6 kararını bekliyor. Aşama 1 bitti (8 oyun çekildi ve temizlendi). Puzzle altın seti (140) ve Fable havuzu (1.400) ayrıldı.
+Aşama 3 — etiketleme. Şema onaylandı (`plan/taxonomy.md`). Fable 1. partiyi etiketledi: 100 / 1.400. Altın set hazır: 140 puzzle + 100 Okey (`data/samples/gold_pool.jsonl`).
 
 ## Sıradaki adım
-Eren öneriyi okur, 6 kararı verir → `plan/taxonomy.md` yazılır → `/etiketle` ile Fable etiketlemesi başlar (keşif örneklemindeki 399 yorum dahil, onaylı şemayla baştan). Ayrıca: 100 Okey altın set yorumu ayrılacak (Fable havuzundaki metinler hariç) ve `tools/label_gold.py` yazılacak.
+`/etiketle` ile kalan 13 parti (1.300 yorum); Fable için son gün 16 Kasım. Her partiden önce ve sonra kota ölçülecek. Ayrıca `tools/label_gold.py` yazılacak (Eren'in altın seti etiketlemesi için; Fable gerektirmez).
 
 ## Aşamalar
 - [x] 0 Kurulum
 - [x] 1 Veri toplama ve temizlik
-- [ ] 2 Kategori şeması (Fable) → Eren onayı
+- [x] 2 Kategori şeması (Fable) → Eren onayı
 - [ ] 3 Örneklem + Fable etiketleri + Eren'in altın seti
 - [ ] 4 Eğitim (baseline + BERTurk)
 - [ ] 5 Değerlendirme
@@ -27,6 +27,9 @@ Eren öneriyi okur, 6 kararı verir → `plan/taxonomy.md` yazılır → `/etike
 - Örneklem (`src/sample.py`, seed=42, sayılar `data/aggregates/sample_counts.json`): altın set 7 × 20 = 140, Fable havuzu 7 × 200 = 1.400, keşif örneklemi 7 × 57 = 399 (havuzun içinden). Pixel Flow ve Magic Sort'ta yorum az olduğu için havuz yıldızlara tam dengeli değil. Okey altın seti (100) henüz ayrılmadı.
 - Dil filtresi düzeltildi: Azerbaycanca sanılan kısa/yazım hatalı Türkçe yorumlar artık tutuluyor (kural `plan/plan.md` Aşama 1'de).
 - country parametresi (tr, de, nl, at, us) sonucu değiştirmiyor: beş mağaza da birebir aynı review_id'leri döndürdü. Yorum listesini `lang` belirliyor.
+- Şema (15 Kasım 2026): 10 üst kategori + `diger`. `genel` sadece başka konu yoksa yazılır; ödeme işlemi sorunları ve ilerleme kaybı `hesap_destek`te; internetsiz oynanamama `teknik`/`cevrimdisi`.
+- Fable havuzunun sırası karıştırıldı (seed=42), böylece her 100'lük parti bütün oyunları içeriyor. Parti aracı: `src/label_batch.py` (yıldızı göstermez).
+- Kota (1. partiden sonra, 15 Kasım 2026): 5 saatlik limit %85, haftalık (tüm modeller) %61, haftalık Fable %32. Partinin tek başına ne kadar harcadığı ölçülmedi (öncesinde ölçüm alınmamıştı).
 
 ## Oturum günlüğü
 (her oturum sonunda: tarih — ne yapıldı — sorunlar)

@@ -31,13 +31,14 @@ Klasör yapısı, `.venv`, `requirements.txt`, git, ilk commit.
 - Eren onaylar → `plan/taxonomy.md`.
 
 ## Aşama 3 — Örneklem ve etiketleme
-- ÖNCE altın set ayrılır: her puzzle oyununda önce 20 yorum (toplam 140) + 100 Okey yorumu → `data/samples/gold_pool.jsonl`. Bu yorumlar Fable havuzuna girmez.
+- ÖNCE altın set ayrılır: her puzzle oyununda önce 20 yorum (toplam 140) + 100 Okey yorumu → `data/samples/gold_pool.jsonl`. Bu yorumlar Fable havuzuna girmez. Okey altın seti de yıldızlara dengelidir (her yıldızdan 20) ve Fable havuzundaki hiçbir metni içermez.
 - Fable havuzu: oyun başına min(200, altın set ayrıldıktan sonra kalan yorum sayısı) (en fazla 1.400), yıldızlara ve zamana göre tabakalı → `data/samples/fable_pool.jsonl`. Keşif örneklemi (Aşama 2) bu havuzun parçasıdır.
 - Örnekleme (`src/sample.py`, seed=42): altın set ve havuz yıldızlara dengeli, her yıldızın içinde zaman çeyreklerine dengeli seçilir; bir tabaka biterse eksik diğerlerinden tamamlanır. Her metin grubundan tek yorum alınır; altın setteki bir metin hiçbir oyunun Fable havuzuna giremez.
 - Fable 100'erli partilerle etiketler (`/etiketle`). 1. partiden sonra kota tüketimine bakılır; kota izin verirse oyun başına 400'e çıkılır.
 - Eren altın seti `tools/label_gold.py` ile etiketler (Fable etiketlerini göstermez).
 - Etiket satırı formatı (JSONL, metin YOK):
   `{"review_id": "...", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "cokme"}], "labeler": "fable-5.2", "batch": 1}`
+  `sub` isteğe bağlıdır. Fable emin olmadığı satıra `"unsure": true` ekler. Parti hazırlama ve doğrulama: `src/label_batch.py`.
   Hiçbir kategoriye uymuyorsa: `"labels": [{"cat": "diger", "pol": "sikayet"}]` gibi `diger` kullanılır.
 - Dosyalar: `data/labels/fable_labels.jsonl`, `data/labels/gold_puzzle.jsonl`, `data/labels/gold_okey.jsonl`.
 
@@ -67,4 +68,7 @@ BERTurk'ü Okey altın setinde ölç. F1 ne kadar düşüyor, hangi kategoriler 
 - `docs/index.html` statik pano, veriyi `docs/data/*.json`'dan okur. Ham metin yok.
 - Pano bölümleri: (1) oyun/stüdyo seçici + kategori dağılımı (şikâyet/övgü/istek renkli) + yarılanma kaydırıcısı, (2) Dream vs Peak yan yana, (3) aylık trend + sürüm işaretleri, (4) yıldız × kategori, (5) model karnesi (Fable/BERTurk/baseline + Okey testi).
 - Panoda her oyunun örneklem büyüklüğü (n) ve oranların %95 güven aralığı gösterilir. Az yorumlu oyunların (ör. Pixel Flow, Magic Sort) sonuçlarının daha belirsiz olduğu bu sayede görünür.
+- README'de belirtilecek notlar (yöntem ve sınırlılıklar bölümüne):
+  - Analiz 4 kelime ve üzeri yorumlarla yapıldı; daha kısa yorumlar ("güzel oyun" gibi) kapsam dışı.
+  - Altın set rastgele değil, yıldızlara dengeli seçildi (her yıldızdan eşit sayıda); bu yüzden altın setteki kategori dağılımı gerçek dağılımı yansıtmaz.
 - README: en üstte tek cümlelik özet, 3 ana sayı, pano linki, yöntem, sınırlılıklar.
