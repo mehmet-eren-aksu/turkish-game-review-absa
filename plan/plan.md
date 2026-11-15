@@ -3,7 +3,8 @@
 Fable gerektiren işler: Aşama 1–4'ün kodunu yazmak, Aşama 2 (şema), Aşama 3 (Fable etiketleri). Geri kalanı Fable'sız ilerleyebilir.
 
 ## Oyunlar
-- Ana analiz (7 puzzle oyunu): Royal Match, Royal Kingdom (Dream Games) · Toon Blast, Match Factory (Peak) · Pixel Flow (Loom Games) · Magic Sort (Grand Games) · Color Block Jam (Rollic).
+- Ana analiz (7 puzzle oyunu): Royal Match, Royal Kingdom (Dream Games) · Toon Blast, Toy Blast (Peak) · Pixel Flow (Loom Games) · Magic Sort (Grand Games) · Color Block Jam (Rollic).
+- Match Factory (Peak) çıkarıldı: mağazada sadece 75 Türkçe yorumu var (39 temiz). Yerine Toy Blast alındı.
 - Genelleme testi: 101 Okey Plus.
 - Seçim kriteri: Pocket Gamer'ın Ekim 2026 listesinde, 2026'da IAP gelirine göre en büyük 5 Türk stüdyosunun en çok kazanan puzzle oyunları.
 
@@ -15,19 +16,22 @@ Klasör yapısı, `.venv`, `requirements.txt`, git, ilk commit.
 - Tutulacak alanlar: reviewId, content, score, thumbsUpCount, at, reviewCreatedVersion, appVersion, replyContent var mı (bool). userName TUTULMAZ.
 - Önce sayım: her oyundan en fazla 3.000 yorum çek ve Türkçe yorum yoğunluğunu raporla. Temizlik sonrası 2.000'in altında kalan oyun için Eren'e sor.
 - Tam çekim: oyun başına tavan en yeni 30.000 yorum.
+- `country` parametresi yorum listesini değiştirmez (tr, de, nl, at, us ile denendi: aynı review_id'ler). Listeyi `lang` belirler; sadece `country="tr"` çekilir.
 - Temizlik: aynı metinli tekrarları at; 4 kelimeden kısa veya sadece emoji olan yorumları at; Türkçe olmayanları at.
+- Dil tespiti: lingua. Azerbaycanca sanılan yorum, Türkçe olasılığı ≥ 0,20 ise ve içinde ə, q, x harfi yoksa Türkçe sayılıp tutulur (kısa ve yazım hatalı Türkçe yorumlar yanlışlıkla atılmasın diye).
 - Çıktı: `data/clean/{game}.parquet` ve oyun başına sayıların tablosu.
 
 ## Aşama 2 — Kategori şeması (Fable)
-- Her puzzle oyunundan yıldızlara dengeli dağıtılmış ~57 yorum, toplam ~400 yorumluk keşif örneklemi.
+- Keşif örneklemi Fable havuzunun İÇİNDEN seçilir (havuz Aşama 3'teki kurala göre önce kurulur): her puzzle oyunundan yıldızlara dengeli dağıtılmış ~57 yorum, toplam ~400. Altın set yorumları keşif örneklemine girmez.
+- Şema onaylandıktan sonra keşif örneklemindeki yorumlar da onaylı şemayla etiketlenir (Aşama 3); yani havuzun dışında ek yorum harcanmaz.
 - Fable `plan/taxonomy_draft.md`'den başlar, gerçek yorumlara göre ekler, birleştirir ya da çıkarır.
 - Her üst kategori için: id, tanım, ait olduğu ve olmadığı durumlar (sınır kuralı), 2 kısa anonim örnek (gerçek alıntı değil, açıklama).
 - Hedef 8–10 üst kategori. Az görülen kategori, ayrı tutulacak kadar önemli değilse birleştirilir.
 - Eren onaylar → `plan/taxonomy.md`.
 
 ## Aşama 3 — Örneklem ve etiketleme
-- ÖNCE altın set ayrılır: oyun başına 20 puzzle yorumu (toplam 140) + 100 Okey yorumu → `data/samples/gold_pool.jsonl`. Bu yorumlar Fable havuzuna girmez.
-- Fable havuzu: oyun başına 200 yorum (toplam 1.400), yıldızlara ve zamana göre tabakalı → `data/samples/fable_pool.jsonl`.
+- ÖNCE altın set ayrılır: her puzzle oyununda önce 20 yorum (toplam 140) + 100 Okey yorumu → `data/samples/gold_pool.jsonl`. Bu yorumlar Fable havuzuna girmez.
+- Fable havuzu: oyun başına min(200, altın set ayrıldıktan sonra kalan yorum sayısı) (en fazla 1.400), yıldızlara ve zamana göre tabakalı → `data/samples/fable_pool.jsonl`. Keşif örneklemi (Aşama 2) bu havuzun parçasıdır.
 - Fable 100'erli partilerle etiketler (`/etiketle`). 1. partiden sonra kota tüketimine bakılır; kota izin verirse oyun başına 400'e çıkılır.
 - Eren altın seti `tools/label_gold.py` ile etiketler (Fable etiketlerini göstermez).
 - Etiket satırı formatı (JSONL, metin YOK):
@@ -52,7 +56,7 @@ Klasör yapısı, `.venv`, `requirements.txt`, git, ilk commit.
 - Ağırlık eğitimde KULLANILMAZ. Aylık trend grafikleri ağırlıksız çizilir.
 - Stüdyo toplamları: her oyun eşit ağırlıkta sayılır. Önce oyun başına kategori oranları hesaplanır, stüdyo değeri bu oranların düz ortalamasıdır; yorum sayısı çok olan oyun stüdyo toplamına baskın gelmez. Tek oyunlu stüdyoda stüdyo değeri o oyunun değeridir.
 - Sorular: Dream ve Peak oyuncuları nelerden farklı şikâyet ediyor? Hangi sürümden sonra hangi şikâyet arttı? 1 yıldızlı yorumların arkasında hangi kategoriler var?
-- Çıktı: `data/aggregates/*.json` (sadece toplu sayılar).
+- Çıktı: `data/aggregates/*.json` (sadece toplu sayılar). Her oran için oyunun örneklem büyüklüğü (n) ve %95 güven aralığı da yazılır.
 
 ## Aşama 7 — Genelleme testi
 BERTurk'ü Okey altın setinde ölç. F1 ne kadar düşüyor, hangi kategoriler çöküyor? Kısa hata analizi yaz.
@@ -60,4 +64,5 @@ BERTurk'ü Okey altın setinde ölç. F1 ne kadar düşüyor, hangi kategoriler 
 ## Aşama 8 — Pano ve yayın
 - `docs/index.html` statik pano, veriyi `docs/data/*.json`'dan okur. Ham metin yok.
 - Pano bölümleri: (1) oyun/stüdyo seçici + kategori dağılımı (şikâyet/övgü/istek renkli) + yarılanma kaydırıcısı, (2) Dream vs Peak yan yana, (3) aylık trend + sürüm işaretleri, (4) yıldız × kategori, (5) model karnesi (Fable/BERTurk/baseline + Okey testi).
+- Panoda her oyunun örneklem büyüklüğü (n) ve oranların %95 güven aralığı gösterilir. Az yorumlu oyunların (ör. Pixel Flow, Magic Sort) sonuçlarının daha belirsiz olduğu bu sayede görünür.
 - README: en üstte tek cümlelik özet, 3 ana sayı, pano linki, yöntem, sınırlılıklar.

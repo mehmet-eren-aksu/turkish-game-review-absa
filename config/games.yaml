@@ -1,5 +1,6 @@
 # App ids confirmed by Eren on 2026-11-15 (verified against the Google Play TR store listings).
 # role: main = puzzle games in the main analysis, generalization = unseen-genre test.
+# Match Factory (net.peakgames.match) was dropped on 2026-11-15: only 75 Turkish reviews in the store.
 
 games:
   royal_match:
@@ -17,9 +18,9 @@ games:
     app_id: net.peakgames.toonblast
     studio: Peak
     role: main
-  match_factory:
-    title: Match Factory
-    app_id: net.peakgames.match
+  toy_blast:
+    title: Toy Blast
+    app_id: net.peakgames.amy
     studio: Peak
     role: main
   pixel_flow:
@@ -46,7 +47,8 @@ games:
 scrape:
   lang: tr
   country: tr
-  fallback_countries: [de, nl, at, us]
+  # Tested 2026-11-15: de, nl, at, us return exactly the same review ids as tr, so no fallback.
+  fallback_countries: []
   count_stage_max: 3000
   full_stage_max: 30000
   min_clean_reviews: 2000

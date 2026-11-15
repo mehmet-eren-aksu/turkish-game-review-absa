@@ -1,0 +1,79 @@
+{
+  "royal_match": {
+    "raw": 20741,
+    "dup_id": 0,
+    "dup_text": 5076,
+    "short": 3168,
+    "not_turkish": 225,
+    "clean": 12272,
+    "hit_cap": false,
+    "oldest": "2020-07-23",
+    "newest": "2026-11-14"
+  },
+  "royal_kingdom": {
+    "raw": 5413,
+    "dup_id": 0,
+    "dup_text": 1133,
+    "short": 871,
+    "not_turkish": 41,
+    "clean": 3368,
+    "hit_cap": false,
+    "oldest": "2023-04-03",
+    "newest": "2026-11-14"
+  },
+  "toon_blast": {
+    "raw": 24873,
+    "dup_id": 0,
+    "dup_text": 10575,
+    "short": 4938,
+    "not_turkish": 173,
+    "clean": 9187,
+    "hit_cap": false,
+    "oldest": "2017-03-07",
+    "newest": "2026-11-13"
+  },
+  "pixel_flow": {
+    "raw": 313,
+    "dup_id": 0,
+    "dup_text": 0,
+    "short": 43,
+    "not_turkish": 13,
+    "clean": 257,
+    "hit_cap": false,
+    "oldest": "2025-10-17",
+    "newest": "2026-11-11"
+  },
+  "magic_sort": {
+    "raw": 594,
+    "dup_id": 0,
+    "dup_text": 51,
+    "short": 123,
+    "not_turkish": 10,
+    "clean": 410,
+    "hit_cap": false,
+    "oldest": "2024-06-27",
+    "newest": "2026-11-13"
+  },
+  "color_block_jam": {
+    "raw": 848,
+    "dup_id": 0,
+    "dup_text": 11,
+    "short": 101,
+    "not_turkish": 26,
+    "clean": 710,
+    "hit_cap": false,
+    "oldest": "2024-12-28",
+    "newest": "2026-11-14"
+  },
+  "okey_101_plus": {
+    "raw": 30000,
+    "dup_id": 0,
+    "dup_text": 6313,
+    "short": 3512,
+    "not_turkish": 30,
+    "clean": 20145,
+    "hit_cap": true,
+    "oldest": "2023-11-30",
+    "newest": "2026-11-14"
+  }
+}

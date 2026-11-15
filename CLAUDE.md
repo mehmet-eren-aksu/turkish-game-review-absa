@@ -9,7 +9,7 @@ Fable 5.2'yi öğretmen olarak kullanıp Türkçe oyun yorumlarını etiketliyor
 - Eren'e cevaplar kısa ve Türkçe. Kod, dosya adları, commit mesajları İngilizce.
 
 ## Oyunlar
-- Ana analiz (7 puzzle oyunu): Royal Match, Royal Kingdom (Dream Games) · Toon Blast, Match Factory (Peak) · Pixel Flow (Loom Games) · Magic Sort (Grand Games) · Color Block Jam (Rollic)
+- Ana analiz (7 puzzle oyunu): Royal Match, Royal Kingdom (Dream Games) · Toon Blast, Toy Blast (Peak) · Pixel Flow (Loom Games) · Magic Sort (Grand Games) · Color Block Jam (Rollic)
 - Genelleme testi: 101 Okey Plus (modelin eğitimde hiç görmediği tür)
 - Seçim kriteri: Pocket Gamer'ın Ekim 2026 listesinde, 2026'da IAP gelirine göre en büyük 5 Türk stüdyosunun en çok kazanan puzzle oyunları.
 - Paket adlarını (app id) TAHMİN ETME: google-play-scraper ile ara, Eren'e onaylat, `config/games.yaml`'a yaz.

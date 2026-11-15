@@ -8,6 +8,7 @@ Writes counts only (no text) to data/aggregates/scrape_counts.json.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -27,8 +28,14 @@ def main() -> None:
     lang, primary, cap = sc["lang"], sc["country"], sc["count_stage_max"]
     threshold, min_words = sc["min_clean_reviews"], cfg["clean"]["min_words"]
 
-    report = {}
-    for game, info in cfg["games"].items():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--games", nargs="*", default=list(cfg["games"]))
+    args = ap.parse_args()
+
+    # Merge into the existing report so a single-game run does not erase the others.
+    report = json.loads(OUT_PATH.read_text(encoding="utf-8"))["games"] if OUT_PATH.exists() else {}
+    for game in args.games:
+        info = cfg["games"][game]
         frames = {primary: scrape_game(game, info["app_id"], lang, primary, cap)}
         _, stats = clean(frames[primary], min_words)
         per_country = {primary: stats}
