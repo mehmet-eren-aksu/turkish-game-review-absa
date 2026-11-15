@@ -25,7 +25,7 @@ Fable 5.2'yi öğretmen olarak kullanıp Türkçe oyun yorumlarını etiketliyor
 2. Altın set temiz kalmalı: altın set yorumları Fable havuzundan çıkarılmış olmalı. `data/labels/gold_*.jsonl` dosyalarını Fable etiketlemesi sırasında OKUMA. Eren altın seti etiketlerken Fable etiketlerini görmemeli.
 3. Tekrarlanabilirlik: rastgele işlemlerde seed=42. Paketler `requirements.txt`'te sabit sürümlü. Python `.venv` içinde çalışır.
 4. Donanım: MacBook Air M3, 8 GB RAM. Eğitimde MPS kullan, max_len 128, küçük batch. Bellek yetmezse aynı işi yapan bir Colab notebook'u hazırla.
-5. Kota: Pro plan. Gereksiz dosya okuma ve uzun açıklama yapma. Büyük veri dosyalarını tamamen okuma; `head`, `wc` veya küçük Python özetleri kullan.
+5. Kota: Pro plan. Gereksiz dosya okuma ve uzun açıklama yapma. Büyük veri dosyalarını tamamen okuma; `head`, `wc` veya küçük Python özetleri kullan. 5 saatlik limit %88'e ulaşınca yeni etiket partisi ya da büyük iş başlatma, `/kapanis` ile oturumu kapat. Her etiket partisinden önce ve sonra kotayı ölç ve `PROGRESS.md`'ye kaydet.
 6. Her oturum sonunda `PROGRESS.md` güncellenir (`/kapanis` komutu).
 7. Veri dosyası silmeden önce Eren'e sor (`data/` altındaki her şey: ham, temiz, örneklem, etiket; birebir kopya olsa bile).
 8. Tekilleştirme: `review_id`'ye göre her zaman tekilleştir. Aynı metinli ama farklı `review_id`'li yorumlar analiz verisinde kalır (`dup_text_group` ile işaretli); altın set, Fable havuzu ve eğitim verisinde her metin grubundan tek yorum olur ve aynı metin hem eğitimde hem testte bulunmaz.
@@ -33,7 +33,7 @@ Fable 5.2'yi öğretmen olarak kullanıp Türkçe oyun yorumlarını etiketliyor
 ## Klasörler
 - `config/` games.yaml ve ayarlar
 - `src/` scrape, clean, sample, weights, train_baseline, train_bert, evaluate, infer, aggregate
-- `tools/label_gold.py` Eren'in altın set etiketleme aracı (Fable etiketlerini göstermez)
+- `tools/label_gold.html` Eren'in altın set etiketleme aracı (Fable etiketlerini göstermez)
 - `data/raw`, `data/clean`, `data/samples` → git dışı · `data/labels`, `data/aggregates` → commit edilir
 - `models/` → git dışı
 - `plan/` plan.md, taxonomy_draft.md, taxonomy.md

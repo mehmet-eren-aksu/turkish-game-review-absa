@@ -4,7 +4,7 @@
 Aşama 3 — etiketleme. Şema onaylandı (`plan/taxonomy.md`). Fable 1. partiyi etiketledi: 100 / 1.400. Altın set hazır: 140 puzzle + 100 Okey (`data/samples/gold_pool.jsonl`).
 
 ## Sıradaki adım
-`/etiketle` ile kalan 13 parti (1.300 yorum); Fable için son gün 16 Kasım. Her partiden önce ve sonra kota ölçülecek. Ayrıca `tools/label_gold.py` yazılacak (Eren'in altın seti etiketlemesi için; Fable gerektirmez).
+Yeni kota penceresinde önce `tools/label_gold.html` yazılacak (Eren'in altın seti etiketleme aracı; Fable etiketlerini göstermez). Sonra `/etiketle` ile etiket partilerine devam edilecek: kalan 13 parti (1.300 yorum), Fable için son gün 16 Kasım. Her partiden önce ve sonra kota ölçülüp buraya kaydedilecek; 5 saatlik limit %88'e ulaşınca yeni parti başlatılmayacak.
 
 ## Aşamalar
 - [x] 0 Kurulum
@@ -33,3 +33,4 @@ Aşama 3 — etiketleme. Şema onaylandı (`plan/taxonomy.md`). Fable 1. partiyi
 
 ## Oturum günlüğü
 (her oturum sonunda: tarih — ne yapıldı — sorunlar)
+- 15 Kasım 2026 — Kurulum; 8 oyunun çekimi ve temizliği (Match Factory çıktı, Toy Blast girdi); tekilleştirme ve dil filtresi düzeltmeleri; altın set (140 puzzle + 100 Okey) ve Fable havuzu (1.400); şema onayı; Fable 1. parti (100 / 1.400). Sorunlar: dört oyunda Türkçe yorum az (Pixel Flow 257, Magic Sort 415, Color Block Jam 712); 5 saatlik kota %85'e ulaştığı için etiketleme 1. partide durdu.

@@ -35,7 +35,8 @@ Klasör yapısı, `.venv`, `requirements.txt`, git, ilk commit.
 - Fable havuzu: oyun başına min(200, altın set ayrıldıktan sonra kalan yorum sayısı) (en fazla 1.400), yıldızlara ve zamana göre tabakalı → `data/samples/fable_pool.jsonl`. Keşif örneklemi (Aşama 2) bu havuzun parçasıdır.
 - Örnekleme (`src/sample.py`, seed=42): altın set ve havuz yıldızlara dengeli, her yıldızın içinde zaman çeyreklerine dengeli seçilir; bir tabaka biterse eksik diğerlerinden tamamlanır. Her metin grubundan tek yorum alınır; altın setteki bir metin hiçbir oyunun Fable havuzuna giremez.
 - Fable 100'erli partilerle etiketler (`/etiketle`). 1. partiden sonra kota tüketimine bakılır; kota izin verirse oyun başına 400'e çıkılır.
-- Eren altın seti `tools/label_gold.py` ile etiketler (Fable etiketlerini göstermez).
+- Kota kuralı: her partiden önce ve sonra kota ölçülür ve `PROGRESS.md`'ye kaydedilir. 5 saatlik limit %88'e ulaşınca yeni parti başlatılmaz, oturum `/kapanis` ile kapatılır.
+- Eren altın seti `tools/label_gold.html` ile etiketler (Fable etiketlerini göstermez).
 - Etiket satırı formatı (JSONL, metin YOK):
   `{"review_id": "...", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "cokme"}], "labeler": "fable-5.2", "batch": 1}`
   `sub` isteğe bağlıdır. Fable emin olmadığı satıra `"unsure": true` ekler. Parti hazırlama ve doğrulama: `src/label_batch.py`.
