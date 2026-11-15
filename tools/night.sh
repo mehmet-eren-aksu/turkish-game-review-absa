@@ -19,10 +19,10 @@ RUN_AT="2026-11-16 04:30:00"
 LOCK="logs/claude.lock"
 PIDS="logs/night.pids"   # one "name pid" pair per line
 
-PROMPT=$(cat <<'EOF'
-PROGRESS.md'yi oku. 1. yükseltmeyi yap: Fable havuzunu oyun başına 400'e çıkar (eldeki yorum yetmeyen oyunlarda olabildiğince). Altın set ve her metinden tek yorum kuralları geçerli. Yeni yorumları /etiketle ile etiketle. Doğrulama setindeki 280 yorumu değiştirme, yeni etiketlerin hepsi eğitim setine girsin. Etiketleme bitince BERTurk'ü tüm eğitim setiyle yeniden eğit ve öğrenme eğrisini çiz (350/700/1.120/tüm eğitim), her nokta aynı doğrulama setiyle ölçülsün. Her parti öncesinde ve sonrasında kotayı ölç, %88'de dur. Ayrı commit at, sonunda /kapanis çalıştır, push yapma.
+# read -d '' instead of $(cat <<EOF): macOS bash 3.2 miscounts apostrophes inside $(...).
+IFS= read -r -d '' PROMPT <<'EOF'
+PROGRESS.md'yi oku. ÖNCE şunu yap (Eren onayladı): data/samples/gold_pool.jsonl içindeki 240 altın set yorumunu (140 puzzle + 100 Okey) plan/taxonomy.md'ye göre, sadece metne bakarak (yıldızı kullanmadan) etiketle ve data/labels/fable_gold.jsonl dosyasına yaz (fable_labels.jsonl ile aynı format, labeler fable-5.2, metin yok). Sadece bu iş için gold_pool.jsonl'u okuman serbest; data/labels/gold_puzzle.jsonl ve data/labels/gold_okey.jsonl dosyalarını (Eren'in etiketleri) ASLA okuma. fable_gold.jsonl eğitime girmez, onu sadece src/evaluate.py okur. Gerekirse src/label_batch.py'yi bu dosyalarla çalışacak şekilde uyarla. Bu işi ayrı commit'le. SONRA 1. yükseltmeyi yap: Fable havuzunu oyun başına 400'e çıkar (eldeki yorum yetmeyen oyunlarda olabildiğince). Altın set ve her metinden tek yorum kuralları geçerli. Yeni yorumları /etiketle ile etiketle. Doğrulama setindeki 280 yorumu değiştirme, yeni etiketlerin hepsi eğitim setine girsin. Etiketleme bitince BERTurk'ü tüm eğitim setiyle yeniden eğit ve öğrenme eğrisini çiz (350/700/1.120/tüm eğitim), her nokta aynı doğrulama setiyle ölçülsün. Her parti öncesinde ve sonrasında kotayı ölç, %88'de dur. Ayrı commit at, sonunda /kapanis çalıştır, push yapma.
 EOF
-)
 
 log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
 epoch() { date -j -f '%Y-%m-%d %H:%M:%S' "$1" +%s; }

@@ -5,7 +5,7 @@ Aşama 8 — pano v1 hazır (`docs/index.html`). BERTurk tam eğitildi, tüm tem
 
 ## Sıradaki adım
 1. Eren altın seti etiketler: `tools/label_gold.html` → `data/samples/gold_pool.jsonl` → "Dışa aktar" → dosyalar `data/labels/` altına.
-2. Öğretmen doğruluğu (Fable vs Eren) için Fable'ın 240 altın set yorumunu da etiketlemesi gerekiyor (`data/labels/fable_gold.jsonl`, Eren'in etiketlerini görmeden, eğitime girmeden). Henüz yapılmadı; Eren karar verecek. Fable için son gün 16 Kasım.
+2. Öğretmen doğruluğu (Fable vs Eren) için Fable'ın 240 altın set yorumunu da etiketlemesi gerekiyor (`data/labels/fable_gold.jsonl`, Eren'in etiketlerini görmeden, eğitime girmeden). Eren onayladı (16 Kasım 2026); 04:30 gece çalışmasının ilk işi olarak eklendi. Fable için son gün 16 Kasım.
 3. Altın set gelince tek komut: `.venv/bin/python src/evaluate.py` (Aşama 5 ve 7), sonra `.venv/bin/python src/aggregate.py` (pano karnesi güncellenir).
 4. Gece çalışması (04:30) bittiyse sonucunu kontrol et: `logs/night.log`, `git log`. Yeni modelle `src/infer.py` ve `src/aggregate.py` yeniden çalıştırılmalı.
 5. README (Aşama 8).
