@@ -17,7 +17,8 @@ Klasör yapısı, `.venv`, `requirements.txt`, git, ilk commit.
 - Önce sayım: her oyundan en fazla 3.000 yorum çek ve Türkçe yorum yoğunluğunu raporla. Temizlik sonrası 2.000'in altında kalan oyun için Eren'e sor.
 - Tam çekim: oyun başına tavan en yeni 30.000 yorum.
 - `country` parametresi yorum listesini değiştirmez (tr, de, nl, at, us ile denendi: aynı review_id'ler). Listeyi `lang` belirler; sadece `country="tr"` çekilir.
-- Temizlik: aynı metinli tekrarları at; 4 kelimeden kısa veya sadece emoji olan yorumları at; Türkçe olmayanları at.
+- Temizlik: `review_id`'ye göre her zaman tekilleştir; 4 kelimeden kısa veya sadece emoji olan yorumları at; Türkçe olmayanları at.
+- Aynı metinli ama farklı `review_id`'li yorumlar ayrı yorumlardır, analiz verisinde KALIR ve `dup_text_group` alanıyla işaretlenir (aynı değer = aynı metin, oyunlar arasında da). Altın set, Fable havuzu ve eğitim verisinde her metin grubundan sadece bir yorum bulunur; aynı metin hem eğitimde hem testte bulunmaz.
 - Dil tespiti: lingua. Azerbaycanca sanılan yorum, Türkçe olasılığı ≥ 0,20 ise ve içinde ə, q, x harfi yoksa Türkçe sayılıp tutulur (kısa ve yazım hatalı Türkçe yorumlar yanlışlıkla atılmasın diye).
 - Çıktı: `data/clean/{game}.parquet` ve oyun başına sayıların tablosu.
 
@@ -32,6 +33,7 @@ Klasör yapısı, `.venv`, `requirements.txt`, git, ilk commit.
 ## Aşama 3 — Örneklem ve etiketleme
 - ÖNCE altın set ayrılır: her puzzle oyununda önce 20 yorum (toplam 140) + 100 Okey yorumu → `data/samples/gold_pool.jsonl`. Bu yorumlar Fable havuzuna girmez.
 - Fable havuzu: oyun başına min(200, altın set ayrıldıktan sonra kalan yorum sayısı) (en fazla 1.400), yıldızlara ve zamana göre tabakalı → `data/samples/fable_pool.jsonl`. Keşif örneklemi (Aşama 2) bu havuzun parçasıdır.
+- Örnekleme (`src/sample.py`, seed=42): altın set ve havuz yıldızlara dengeli, her yıldızın içinde zaman çeyreklerine dengeli seçilir; bir tabaka biterse eksik diğerlerinden tamamlanır. Her metin grubundan tek yorum alınır; altın setteki bir metin hiçbir oyunun Fable havuzuna giremez.
 - Fable 100'erli partilerle etiketler (`/etiketle`). 1. partiden sonra kota tüketimine bakılır; kota izin verirse oyun başına 400'e çıkılır.
 - Eren altın seti `tools/label_gold.py` ile etiketler (Fable etiketlerini göstermez).
 - Etiket satırı formatı (JSONL, metin YOK):

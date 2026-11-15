@@ -1,14 +1,14 @@
 # İlerleme
 
 ## Şu an
-Aşama 1 — veri toplama. 8 oyundan 7'sinin tam çekimi ve temizliği bitti (`data/clean/{game}.parquet`). Toy Blast'ın sadece sayım çekimi yapıldı (3.000 tavanına takıldı).
+Aşama 2 — kategori şeması. Öneri `plan/taxonomy_proposal.md`'de, Eren'in onayını ve 6 kararını bekliyor. Aşama 1 bitti (8 oyun çekildi ve temizlendi). Puzzle altın seti (140) ve Fable havuzu (1.400) ayrıldı.
 
 ## Sıradaki adım
-Aşama 1'i kapat: Toy Blast için tam çekim (tavan 30.000) + temizlik. Sonra Aşama 3'ün örneklem adımı (altın set 20/oyun → Fable havuzu min(200, kalan)) ve Aşama 2 (keşif örneklemi havuzun içinden).
+Eren öneriyi okur, 6 kararı verir → `plan/taxonomy.md` yazılır → `/etiketle` ile Fable etiketlemesi başlar (keşif örneklemindeki 399 yorum dahil, onaylı şemayla baştan). Ayrıca: 100 Okey altın set yorumu ayrılacak (Fable havuzundaki metinler hariç) ve `tools/label_gold.py` yazılacak.
 
 ## Aşamalar
 - [x] 0 Kurulum
-- [ ] 1 Veri toplama ve temizlik
+- [x] 1 Veri toplama ve temizlik
 - [ ] 2 Kategori şeması (Fable) → Eren onayı
 - [ ] 3 Örneklem + Fable etiketleri + Eren'in altın seti
 - [ ] 4 Eğitim (baseline + BERTurk)
@@ -22,7 +22,9 @@ Aşama 1'i kapat: Toy Blast için tam çekim (tavan 30.000) + temizlik. Sonra A�
 
 - 15 Kasım 2026: oyun listesi 7 puzzle oyununa çıktı (Color Block Jam / Rollic eklendi). Fable havuzu oyun başına 200 (toplam 1.400), altın set oyun başına 20 puzzle (toplam 140) + 100 Okey. Stüdyo toplamlarında her oyun eşit ağırlıkta.
 - 15 Kasım 2026 kararları: Match Factory çıkarıldı (mağazada 75 Türkçe yorum), yerine Toy Blast (`net.peakgames.amy`, onaylandı). Keşif örneklemi Fable havuzunun içinden seçilecek ve şema onayından sonra etiketlenecek. Fable havuzu = min(200, altın set sonrası kalan). Panoda oyun başına n ve güven aralığı gösterilecek. Taslak şemaya `yaniltici_reklam` aday olarak eklendi.
-- Temiz yorum sayıları (15 Kasım 2026, `data/aggregates/clean_counts.json`): Royal Match 12.272 · Royal Kingdom 3.368 · Toon Blast 9.187 · Pixel Flow 257 · Magic Sort 410 · Color Block Jam 710 · 101 Okey Plus 20.145 (30.000 tavanına takıldı). Toy Blast: sayım çekiminde 3.000 hamdan 1.727 temiz, tam çekim yapılmadı.
+- Temiz yorum sayıları (15 Kasım 2026, `data/aggregates/clean_counts.json`; temiz satır / tekil metin): Royal Match 12.741 / 12.272 · Royal Kingdom 3.450 / 3.368 · Toon Blast 10.058 / 9.187 · Toy Blast 11.731 / 10.872 · Pixel Flow 257 / 257 · Magic Sort 415 / 410 · Color Block Jam 712 / 710 · 101 Okey Plus 20.488 / 20.145 (30.000 tavanına takıldı).
+- Tekilleştirme kuralı değişti: aynı metinli farklı `review_id`'li yorumlar veride kalıyor (`dup_text_group`), örneklemlerde metin başına tek yorum. 539 metin birden fazla oyunda geçiyor.
+- Örneklem (`src/sample.py`, seed=42, sayılar `data/aggregates/sample_counts.json`): altın set 7 × 20 = 140, Fable havuzu 7 × 200 = 1.400, keşif örneklemi 7 × 57 = 399 (havuzun içinden). Pixel Flow ve Magic Sort'ta yorum az olduğu için havuz yıldızlara tam dengeli değil. Okey altın seti (100) henüz ayrılmadı.
 - Dil filtresi düzeltildi: Azerbaycanca sanılan kısa/yazım hatalı Türkçe yorumlar artık tutuluyor (kural `plan/plan.md` Aşama 1'de).
 - country parametresi (tr, de, nl, at, us) sonucu değiştirmiyor: beş mağaza da birebir aynı review_id'leri döndürdü. Yorum listesini `lang` belirliyor.
 

@@ -76,7 +76,10 @@ def to_frame(rows: list[dict], game: str, country: str) -> pd.DataFrame:
 
 
 def scrape_game(game: str, app_id: str, lang: str, country: str, max_count: int) -> pd.DataFrame:
-    df = to_frame(fetch_reviews(app_id, lang, country, max_count), game, country)
+    rows = fetch_reviews(app_id, lang, country, max_count)
+    df = to_frame(rows, game, country)
+    # to_frame drops repeated review ids; report how many the store returned twice.
+    print(f"{game} [{country}]: fetched={len(rows)} duplicate_review_ids={len(rows) - len(df)}", flush=True)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     df.to_parquet(RAW_DIR / f"{game}__{country}.parquet", index=False)
     return df

@@ -1,0 +1,103 @@
+{
+  "seed": 42,
+  "games": {
+    "royal_match": {
+      "unique_texts": 12272,
+      "gold": 20,
+      "left_after_gold": 12251,
+      "fable_pool": 200,
+      "discovery": 57,
+      "pool_by_star": {
+        "1": 40,
+        "2": 40,
+        "3": 40,
+        "4": 40,
+        "5": 40
+      }
+    },
+    "royal_kingdom": {
+      "unique_texts": 3368,
+      "gold": 20,
+      "left_after_gold": 3348,
+      "fable_pool": 200,
+      "discovery": 57,
+      "pool_by_star": {
+        "1": 40,
+        "2": 40,
+        "3": 40,
+        "4": 40,
+        "5": 40
+      }
+    },
+    "toon_blast": {
+      "unique_texts": 9187,
+      "gold": 20,
+      "left_after_gold": 9164,
+      "fable_pool": 200,
+      "discovery": 57,
+      "pool_by_star": {
+        "1": 40,
+        "2": 40,
+        "3": 40,
+        "4": 40,
+        "5": 40
+      }
+    },
+    "toy_blast": {
+      "unique_texts": 10872,
+      "gold": 20,
+      "left_after_gold": 10839,
+      "fable_pool": 200,
+      "discovery": 57,
+      "pool_by_star": {
+        "1": 40,
+        "2": 40,
+        "3": 40,
+        "4": 40,
+        "5": 40
+      }
+    },
+    "pixel_flow": {
+      "unique_texts": 257,
+      "gold": 20,
+      "left_after_gold": 237,
+      "fable_pool": 200,
+      "discovery": 57,
+      "pool_by_star": {
+        "1": 91,
+        "2": 20,
+        "3": 19,
+        "4": 15,
+        "5": 55
+      }
+    },
+    "magic_sort": {
+      "unique_texts": 410,
+      "gold": 20,
+      "left_after_gold": 389,
+      "fable_pool": 200,
+      "discovery": 57,
+      "pool_by_star": {
+        "1": 61,
+        "2": 27,
+        "3": 31,
+        "4": 20,
+        "5": 61
+      }
+    },
+    "color_block_jam": {
+      "unique_texts": 710,
+      "gold": 20,
+      "left_after_gold": 686,
+      "fable_pool": 200,
+      "discovery": 57,
+      "pool_by_star": {
+        "1": 40,
+        "2": 40,
+        "3": 40,
+        "4": 40,
+        "5": 40
+      }
+    }
+  }
+}

@@ -27,6 +27,8 @@ Fable 5.2'yi öğretmen olarak kullanıp Türkçe oyun yorumlarını etiketliyor
 4. Donanım: MacBook Air M3, 8 GB RAM. Eğitimde MPS kullan, max_len 128, küçük batch. Bellek yetmezse aynı işi yapan bir Colab notebook'u hazırla.
 5. Kota: Pro plan. Gereksiz dosya okuma ve uzun açıklama yapma. Büyük veri dosyalarını tamamen okuma; `head`, `wc` veya küçük Python özetleri kullan.
 6. Her oturum sonunda `PROGRESS.md` güncellenir (`/kapanis` komutu).
+7. Veri dosyası silmeden önce Eren'e sor (`data/` altındaki her şey: ham, temiz, örneklem, etiket; birebir kopya olsa bile).
+8. Tekilleştirme: `review_id`'ye göre her zaman tekilleştir. Aynı metinli ama farklı `review_id`'li yorumlar analiz verisinde kalır (`dup_text_group` ile işaretli); altın set, Fable havuzu ve eğitim verisinde her metin grubundan tek yorum olur ve aynı metin hem eğitimde hem testte bulunmaz.
 
 ## Klasörler
 - `config/` games.yaml ve ayarlar
