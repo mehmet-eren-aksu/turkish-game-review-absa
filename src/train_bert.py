@@ -58,7 +58,8 @@ def predict(model, enc: dict, device: torch.device, batch_size: int) -> np.ndarr
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--trial", action="store_true", help="1 epoch, do not save the model")
-    ap.add_argument("--epochs", type=int, default=4)
+    ap.add_argument("--epochs", type=int, default=10, help="maximum epochs")
+    ap.add_argument("--patience", type=int, default=2, help="stop after this many epochs without improvement")
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--max-len", type=int, default=128)
     ap.add_argument("--lr", type=float, default=3e-5)
@@ -89,7 +90,9 @@ def main() -> None:
         optim, lambda s: min((s + 1) / max(1, int(0.1 * steps)), max(0.0, (steps - s) / max(1, 0.9 * steps))))
     targets = torch.tensor(y_train)
 
-    epoch_seconds, losses = [], []
+    out_dir = ROOT / "models" / "berturk"
+    epoch_seconds, losses, history = [], [], []
+    best_macro, best_epoch, best_prob, stale = -1.0, 0, None, 0
     for epoch in range(epochs):
         model.train()
         start, total = time.time(), 0.0
@@ -106,17 +109,35 @@ def main() -> None:
             total += loss.item() * len(b)
         epoch_seconds.append(round(time.time() - start, 1))
         losses.append(round(total / len(train), 4))
-        print(f"epoch {epoch + 1}/{epochs}: loss={losses[-1]} seconds={epoch_seconds[-1]} "
-              f"memory_mb={memory_mb(device)}", flush=True)
+        # Early stopping on validation macro-F1 at the plain 0.5 threshold.
+        start = time.time()
+        prob = predict(model, enc_val, device, args.batch_size * 2)
+        val_seconds = round(time.time() - start, 1)
+        scores = evaluate(y_val, prob >= 0.5, classes)
+        history.append({"epoch": epoch + 1, "loss": losses[-1], "val_macro_f1": scores["macro_f1"],
+                        "val_micro_f1": scores["micro_f1"]})
+        print(f"epoch {epoch + 1}/{epochs}: loss={losses[-1]} val_macro_f1={scores['macro_f1']} "
+              f"val_micro_f1={scores['micro_f1']} seconds={epoch_seconds[-1]} memory_mb={memory_mb(device)}",
+              flush=True)
+        if scores["macro_f1"] > best_macro:
+            best_macro, best_epoch, best_prob, stale = scores["macro_f1"], epoch + 1, prob, 0
+            if not args.trial:
+                out_dir.mkdir(parents=True, exist_ok=True)
+                model.save_pretrained(out_dir)
+                tok.save_pretrained(out_dir)
+        else:
+            stale += 1
+            if stale >= args.patience:
+                print(f"early stop: no improvement for {args.patience} epochs", flush=True)
+                break
 
-    start = time.time()
-    prob = predict(model, enc_val, device, args.batch_size * 2)
-    val_seconds = round(time.time() - start, 1)
+    prob = best_prob
     thresholds = tune_thresholds(y_val, prob)
 
     result = {
         "model": MODEL_NAME, "trial": args.trial, "device": device.type,
-        "epochs": epochs, "batch_size": args.batch_size, "max_len": args.max_len, "lr": args.lr,
+        "max_epochs": epochs, "epochs_run": len(history), "best_epoch": best_epoch, "history": history,
+        "batch_size": args.batch_size, "max_len": args.max_len, "lr": args.lr,
         "train_size": len(train), "val_size": len(val), "classes": classes,
         "train_texts_truncated": truncated,
         "epoch_seconds": epoch_seconds, "train_loss": losses,
@@ -130,12 +151,11 @@ def main() -> None:
     (ROOT / "data" / "aggregates" / name).write_text(json.dumps(result, indent=2, ensure_ascii=False),
                                                      encoding="utf-8")
     if not args.trial:
-        out = ROOT / "models" / "berturk"
-        out.mkdir(parents=True, exist_ok=True)
-        model.save_pretrained(out)
-        tok.save_pretrained(out)
-        (out / "classes.json").write_text(json.dumps({"classes": classes, "thresholds": result["thresholds"]}),
-                                          encoding="utf-8")
+        # The weights of the best epoch were saved during training.
+        (out_dir / "classes.json").write_text(
+            json.dumps({"classes": classes, "thresholds": result["thresholds"], "max_len": args.max_len}),
+            encoding="utf-8")
+        np.save(out_dir / "val_prob.npy", prob)
 
     print(f"device={device.type} train={len(train)} val={len(val)} classes={len(classes)} truncated={truncated}")
     for key in ("val_at_0.5", "val_tuned_thresholds_optimistic"):

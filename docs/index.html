@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türk puzzle oyunları: yorum analizi</title>
+<style>
+  :root {
+    --bg:#f7f6f2; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#8a8983; --line:#e2e0d8; --grid:#ecebe5;
+    --c-sikayet:#eb6834; --c-ovgu:#1baf7a; --c-istek:#2a78d6; --c-neutral:#9a9993; --seq:42,120,214; --accent:#2a78d6;
+    --warn-bg:#fff4e0; --warn-ink:#7a4b00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#121211; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#8d8c85; --line:#33322f; --grid:#2a2927;
+      --c-sikayet:#d95926; --c-ovgu:#199e70; --c-istek:#3987e5; --c-neutral:#77766f; --seq:57,135,229; --accent:#6da7ec;
+      --warn-bg:#3a2a10; --warn-ink:#f0cf95;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:1040px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:26px; line-height:1.25; margin:0 0 6px; }
+  h2 { font-size:18px; margin:0 0 2px; }
+  .sub { color:var(--ink2); margin:0; }
+  .note { color:var(--muted); font-size:13px; margin:6px 0 0; }
+  section, .controls { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; margin-top:16px; }
+  .controls { position:sticky; top:8px; z-index:5; display:flex; gap:14px 22px; flex-wrap:wrap; align-items:center; }
+  .controls label { display:flex; gap:8px; align-items:center; font-size:14px; color:var(--ink2); }
+  select, button { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px 10px; }
+  input[type=range] { width:180px; accent-color:var(--accent); }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 0; }
+  .chips button { cursor:pointer; font-size:13px; padding:4px 10px; }
+  .chips button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--ink2); margin:10px 0 6px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  .meta { font-size:13px; color:var(--ink2); margin:8px 0 4px; }
+  .warn { background:var(--warn-bg); color:var(--warn-ink); border-radius:8px; padding:8px 12px; font-size:13px; margin:10px 0 0; }
+  /* horizontal bars and dumbbells share one row layout */
+  .row { display:grid; grid-template-columns:minmax(120px,220px) 1fr 92px; gap:10px; align-items:center; padding:5px 0; }
+  .row .lab { font-size:13px; color:var(--ink); overflow-wrap:anywhere; }
+  .row .val { font-size:13px; color:var(--ink2); text-align:right; font-variant-numeric:tabular-nums; }
+  .track { position:relative; height:18px; background:linear-gradient(var(--grid),var(--grid)) left center/100% 1px no-repeat; }
+  .bar { position:absolute; left:0; top:3px; height:12px; border-radius:0 4px 4px 0; min-width:2px; }
+  .ci { position:absolute; top:8px; height:2px; background:var(--ink); opacity:.55; }
+  .ci::before, .ci::after { content:""; position:absolute; top:-3px; width:2px; height:8px; background:var(--ink); }
+  .ci::before { left:0; } .ci::after { right:0; }
+  .ci.plain::before, .ci.plain::after { display:none; }
+  .dot { position:absolute; top:3px; width:12px; height:12px; margin-left:-6px; box-shadow:0 0 0 2px var(--surface); }
+  .dot.a { background:var(--ink); border-radius:50%; }
+  .dot.b { background:var(--surface); border:3px solid var(--c-neutral); transform:rotate(45deg); border-radius:2px; }
+  .link { position:absolute; top:8px; height:2px; background:var(--line); }
+  svg { display:block; width:100%; height:auto; }
+  svg text { fill:var(--muted); font-size:11px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { padding:6px 8px; text-align:right; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--ink2); font-weight:600; }
+  .heat td.cell { text-align:center; border:2px solid var(--surface); border-radius:6px; min-width:54px; }
+  .scroll { overflow-x:auto; }
+  #tip { position:fixed; pointer-events:none; background:var(--ink); color:var(--surface); font-size:12px; line-height:1.4; padding:6px 9px; border-radius:6px; max-width:260px; display:none; z-index:20; }
+  details { margin-top:10px; font-size:13px; }
+  @media (max-width:820px) { .controls { position:static; } }
+  @media (max-width:560px) { .row { grid-template-columns:1fr 70px; } .row .lab { grid-column:1 / -1; } h1 { font-size:22px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Türk puzzle oyunlarında oyuncular neyi övüyor, neden şikâyet ediyor?</h1>
+  <p class="sub" id="lede"></p>
+
+  <div class="controls">
+    <label>Oyun / stüdyo <select id="entity"></select></label>
+    <label>Yarılanma <input type="range" id="half" min="30" max="720" step="30" value="180"> <strong id="halfVal"></strong></label>
+    <label><input type="checkbox" id="thumbs"> Faydalı oy çarpanı</label>
+  </div>
+
+  <section>
+    <h2>1. Yorumlarda hangi konular geçiyor?</h2>
+    <p class="sub" id="s1sub"></p>
+    <div class="legend" id="legend"></div>
+    <div class="meta" id="s1meta"></div>
+    <div id="s1warn"></div>
+    <div id="bars"></div>
+    <details><summary>Tablo olarak göster</summary><div class="scroll" id="s1table"></div></details>
+  </section>
+
+  <section>
+    <h2>2. Dream Games ve Peak oyuncuları nerede ayrışıyor?</h2>
+    <p class="sub">Her stüdyonun değeri, oyunlarının oranlarının düz ortalamasıdır; her oyun eşit ağırlıkta sayılır. Çizgiler %95 güven aralığı. Android yorumları.</p>
+    <div class="legend"><span><span class="dot a" style="position:static;display:inline-block;margin:0 6px 0 0;box-shadow:none;vertical-align:-2px"></span>Dream Games</span>
+      <span><span class="dot b" style="position:static;display:inline-block;margin:0 8px 0 2px;box-shadow:none;vertical-align:-2px"></span>Peak</span></div>
+    <div class="meta" id="s2meta"></div>
+    <div id="dumb"></div>
+  </section>
+
+  <section>
+    <h2>3. Zaman içinde nasıl değişti?</h2>
+    <p class="sub">Seçilen konunun aylık payı (ağırlıksız). Üstteki işaretler oyunun sürümleridir; alttaki sütunlar o ayki yorum sayısı. 20'den az yorumu olan aylar çizilmez.</p>
+    <div class="chips" id="s3games"></div>
+    <div class="controls" style="position:static;border:0;padding:10px 0 0;margin:0">
+      <label>Konu <select id="trendClass"></select></label>
+      <label>Dönem <select id="trendRange"><option value="24">Son 24 ay</option><option value="60">Son 5 yıl</option><option value="0">Tümü</option></select></label>
+    </div>
+    <div id="trend"></div>
+  </section>
+
+  <section>
+    <h2>4. Hangi yıldızın arkasında hangi konu var?</h2>
+    <p class="sub">Her hücre: o yıldızı veren yorumların yüzde kaçında bu konu geçiyor (ağırlıksız, tüm dönem).</p>
+    <div class="chips" id="s4games"></div>
+    <div class="scroll" id="heat"></div>
+  </section>
+
+  <section>
+    <h2>5. Model karnesi</h2>
+    <div id="model"></div>
+  </section>
+
+  <section>
+    <h2>Yöntem ve sınırlılıklar</h2>
+    <ul id="method"></ul>
+  </section>
+</main>
+<div id="tip"></div>
+
+<script src="data/dashboard.js"></script>
+<script>
+const D = window.DASHBOARD;
+const $ = (id) => document.getElementById(id);
+const pct = (p, d = 0) => "%" + (100 * p).toLocaleString("tr-TR", { maximumFractionDigits: d, minimumFractionDigits: d });
+const num = (n, d = 0) => n.toLocaleString("tr-TR", { maximumFractionDigits: d });
+const MONTHS = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+const monthLabel = (m) => MONTHS[+m.slice(5) - 1] + " " + m.slice(0, 4);
+const POL = { sikayet: ["Şikâyet", "--c-sikayet"], ovgu: ["Övgü", "--c-ovgu"], istek: ["İstek", "--c-istek"] };
+const colorOf = (c) => `var(${c.pol ? POL[c.pol][1] : "--c-neutral"})`;
+const classById = Object.fromEntries(D.classes.map((c) => [c.id, c]));
+const gameById = Object.fromEntries(D.games.map((g) => [g.id, g]));
+const studios = {};
+D.games.filter((g) => g.role === "main").forEach((g) => (studios[g.studio] = studios[g.studio] || []).push(g.id));
+const state = { entity: "g:" + D.games[0].id, half: 180, thumbs: false, sub: null };
+
+/* ---------- statistics (same formulas as src/aggregate.py) ---------- */
+function wilson(p, n) {
+  if (n <= 0) return [0, 1];
+  const z = 1.96, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d;
+  const h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [Math.max(0, c - h), Math.min(1, c + h)];
+}
+function gameShares(gid) {
+  const m = D.monthly[gid], ref = new Date(D.ref_date);
+  const w = m.months.map((mo) => Math.pow(0.5, Math.max(0, (ref - new Date(mo + "-15")) / 864e5) / state.half));
+  const base = state.thumbs ? m.t1 : m.n, sq = state.thumbs ? m.t2 : m.n;
+  let sw = 0, sw2 = 0, n = 0;
+  w.forEach((x, i) => { sw += x * base[i]; sw2 += x * x * sq[i]; n += m.n[i]; });
+  const neff = sw2 ? sw * sw / sw2 : 0, shares = {};
+  for (const c of D.classes) {
+    const arr = state.thumbs ? m.tcounts[c.id] : m.counts[c.id];
+    const p = sw ? w.reduce((a, x, i) => a + x * arr[i], 0) / sw : 0, [lo, hi] = wilson(p, neff);
+    shares[c.id] = { p, lo, hi };
+  }
+  return { n, neff, shares };
+}
+function studioShares(members) {
+  const parts = members.map(gameShares), shares = {};
+  for (const c of D.classes) {
+    const ps = parts.map((g) => g.shares[c.id].p), p = ps.reduce((a, b) => a + b, 0) / ps.length;
+    const se = Math.sqrt(parts.reduce((a, g, i) => a + ps[i] * (1 - ps[i]) / Math.max(g.neff, 1), 0)) / ps.length;
+    shares[c.id] = { p, lo: Math.max(0, p - 1.96 * se), hi: Math.min(1, p + 1.96 * se) };
+  }
+  return { parts, shares };
+}
+const members = () => state.entity.startsWith("g:") ? [state.entity.slice(2)] : studios[state.entity.slice(2)];
+const subGame = () => (members().includes(state.sub) ? state.sub : members()[0]);
+
+/* ---------- tooltip ---------- */
+const tip = $("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; moveTip(e); }
+function moveTip(e) {
+  const x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = (e.clientY + 16) + "px";
+}
+function bindTip(el, html) {
+  el.addEventListener("mousemove", (e) => showTip(e, html));
+  el.addEventListener("mouseleave", () => (tip.style.display = "none"));
+}
+const niceMax = (v) => { const s = [0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1]; return s.find((x) => x >= v) || 1; };
+
+/* ---------- 1. category distribution ---------- */
+function drawBars() {
+  const ms = members(), isStudio = ms.length > 1 || state.entity.startsWith("s:");
+  const res = isStudio ? studioShares(ms) : gameShares(ms[0]);
+  const rows = D.classes.map((c) => ({ c, ...res.shares[c.id] })).sort((a, b) => b.p - a.p);
+  const max = niceMax(Math.max(...rows.map((r) => r.hi)));
+  const name = isStudio ? state.entity.slice(2) : gameById[ms[0]].title;
+  $("s1sub").textContent = `${name}: her konunun geçtiği yorumların payı. Yeni yorumlar daha ağır sayılır (yarılanma ${state.half} gün). Bir yorum birden fazla konu içerebilir. Çizgiler %95 güven aralığı.`;
+  $("s1meta").innerHTML = (isStudio ? res.parts.map((g, i) => [gameById[ms[i]].title, g]) : [[name, res]])
+    .map(([t, g]) => `<strong>${t}</strong>: n = ${num(g.n)} yorum, etkin örneklem ${num(g.neff)}`).join(" &nbsp;·&nbsp; ");
+  const small = (isStudio ? res.parts : [res]).some((g) => g.neff < 300);
+  const okey = !isStudio && gameById[ms[0]].role !== "main";
+  $("s1warn").innerHTML = (small ? `<div class="warn">Etkin örneklem küçük: bu ayarda oranlar belirsiz, güven aralıklarına bakın.</div>` : "") +
+    (okey ? `<div class="warn">Model bu oyun türüyle eğitilmedi (genelleme testi). Sonuçlar altın setle doğrulanana kadar deneme niteliğindedir.</div>` : "");
+  const box = $("bars"); box.innerHTML = "";
+  for (const r of rows) {
+    const el = document.createElement("div"); el.className = "row";
+    el.innerHTML = `<div class="lab">${r.c.label}</div><div class="track">
+      <div class="bar" style="width:${100 * r.p / max}%;background:${colorOf(r.c)}"></div>
+      <div class="ci" style="left:${100 * r.lo / max}%;width:${100 * (r.hi - r.lo) / max}%"></div></div>
+      <div class="val">${pct(r.p, 1)}</div>`;
+    bindTip(el, `<strong>${r.c.label}</strong><br>Pay: ${pct(r.p, 1)}<br>%95 güven aralığı: ${pct(r.lo, 1)} – ${pct(r.hi, 1)}`);
+    box.appendChild(el);
+  }
+  $("s1table").innerHTML = `<table><tr><th>Konu</th><th>Pay</th><th>Alt sınır</th><th>Üst sınır</th></tr>` +
+    rows.map((r) => `<tr><td>${r.c.label}</td><td>${pct(r.p, 1)}</td><td>${pct(r.lo, 1)}</td><td>${pct(r.hi, 1)}</td></tr>`).join("") + `</table>`;
+}
+
+/* ---------- 2. Dream vs Peak ---------- */
+function drawDumbbell() {
+  const a = studioShares(studios["Dream Games"]), b = studioShares(studios["Peak"]);
+  const rows = D.classes.map((c) => ({ c, a: a.shares[c.id], b: b.shares[c.id] }))
+    .sort((x, y) => Math.abs(y.a.p - y.b.p) - Math.abs(x.a.p - x.b.p));
+  const max = niceMax(Math.max(...rows.map((r) => Math.max(r.a.hi, r.b.hi))));
+  const list = (name, s) => `<strong>${name}</strong>: ` + studios[name].map((g, i) => `${gameById[g].title} (n = ${num(s.parts[i].n)})`).join(", ");
+  $("s2meta").innerHTML = list("Dream Games", a) + " &nbsp;·&nbsp; " + list("Peak", b) + ". Farkın en büyük olduğu konular üstte.";
+  const box = $("dumb"); box.innerHTML = "";
+  for (const r of rows) {
+    const x = (v) => 100 * v / max, lo = Math.min(r.a.p, r.b.p), hi = Math.max(r.a.p, r.b.p), diff = r.a.p - r.b.p;
+    const el = document.createElement("div"); el.className = "row";
+    el.innerHTML = `<div class="lab">${r.c.label}</div><div class="track">
+      <div class="link" style="left:${x(lo)}%;width:${x(hi - lo)}%"></div>
+      <div class="ci plain" style="left:${x(r.a.lo)}%;width:${x(r.a.hi - r.a.lo)}%;top:5px"></div>
+      <div class="ci plain" style="left:${x(r.b.lo)}%;width:${x(r.b.hi - r.b.lo)}%;top:11px;opacity:.3"></div>
+      <div class="dot a" style="left:${x(r.a.p)}%"></div><div class="dot b" style="left:${x(r.b.p)}%"></div></div>
+      <div class="val">${diff >= 0 ? "+" : "−"}${num(Math.abs(100 * diff), 1)} puan</div>`;
+    bindTip(el, `<strong>${r.c.label}</strong><br>Dream Games: ${pct(r.a.p, 1)} (${pct(r.a.lo, 1)} – ${pct(r.a.hi, 1)})<br>Peak: ${pct(r.b.p, 1)} (${pct(r.b.lo, 1)} – ${pct(r.b.hi, 1)})<br>Fark (Dream − Peak): ${num(100 * diff, 1)} puan`);
+    box.appendChild(el);
+  }
+}
+
+/* ---------- 3. monthly trend ---------- */
+function drawTrend() {
+  const gid = subGame(), m = D.monthly[gid], cid = $("trendClass").value, c = classById[cid];
+  const range = +$("trendRange").value, from = range ? Math.max(0, m.months.length - range) : 0;
+  const months = m.months.slice(from), n = m.n.slice(from), cnt = m.counts[cid].slice(from);
+  // The viewBox matches the container width, so labels keep their size on narrow screens.
+  const W = Math.max(320, $("trend").clientWidth || 960), H = 330, L = 44, R = 12, T = 26, PH = 190, BH = 44, B0 = T + PH + 34;
+  const xs = (i) => L + (months.length > 1 ? i * (W - L - R) / (months.length - 1) : (W - L - R) / 2);
+  const share = cnt.map((v, i) => (n[i] >= 20 ? v / n[i] : null));
+  const max = niceMax(Math.max(0.05, ...share.filter((v) => v !== null)));
+  const y = (v) => T + PH - PH * v / max, nmax = Math.max(...n, 1);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.label} aylık pay">`;
+  for (let k = 0; k <= 4; k++) { const v = max * k / 4;
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${pct(v, max <= 0.1 ? 1 : 0)}</text>`; }
+  const step = Math.ceil(months.length / Math.max(3, Math.floor(W / 90)));
+  months.forEach((mo, i) => { if (i % step === 0) s += `<text x="${xs(i)}" y="${T + PH + 16}" text-anchor="middle">${monthLabel(mo)}</text>`; });
+  const first = new Date(months[0] + "-01"), last = new Date(months[months.length - 1] + "-28");
+  for (const v of D.versions[gid] || []) { const d = new Date(v.date); if (d < first || d > last) continue;
+    const pos = (d.getFullYear() - first.getFullYear()) * 12 + d.getMonth() - first.getMonth() + (d.getDate() - 15) / 30;
+    s += `<line class="ver" data-v="${v.v}" data-d="${v.date}" data-n="${v.n}" x1="${xs(pos)}" x2="${xs(pos)}" y1="${T - 14}" y2="${T - 4}" stroke="var(--muted)" stroke-width="2"/>`; }
+  let path = "", pen = false;
+  share.forEach((v, i) => { if (v === null) { pen = false; return; } path += `${pen ? "L" : "M"}${xs(i)},${y(v)}`; pen = true; });
+  s += `<path d="${path}" fill="none" stroke="${colorOf(c)}" stroke-width="2" stroke-linejoin="round"/>`;
+  // Months next to a gap would be invisible as a line, so every drawn month also gets a point.
+  if (share.some((v) => v === null)) share.forEach((v, i) => { if (v !== null) s += `<circle cx="${xs(i)}" cy="${y(v)}" r="3" fill="${colorOf(c)}"/>`; });
+  const bw = Math.max(1, (W - L - R) / months.length - 2);
+  n.forEach((v, i) => { s += `<rect x="${xs(i) - bw / 2}" y="${B0 + BH - BH * v / nmax}" width="${bw}" height="${Math.max(1, BH * v / nmax)}" fill="var(--c-neutral)" opacity=".55"/>`; });
+  s += `<text x="${L}" y="${B0 - 6}">Aylık yorum sayısı (en çok ${num(nmax)})</text>`;
+  s += `<line id="cross" x1="0" x2="0" y1="${T}" y2="${B0 + BH}" stroke="var(--ink2)" stroke-dasharray="3 3" visibility="hidden"/><circle id="mark" r="4" fill="${colorOf(c)}" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>`;
+  s += `<rect id="hit" x="${L}" y="${T}" width="${W - L - R}" height="${B0 + BH - T}" fill="transparent"/></svg>`;
+  $("trend").innerHTML = s;
+  const svg = $("trend").querySelector("svg"), cross = svg.querySelector("#cross"), mark = svg.querySelector("#mark");
+  svg.querySelector("#hit").addEventListener("mousemove", (e) => {
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(months.length - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, months.length - 1)))));
+    cross.setAttribute("x1", xs(i)); cross.setAttribute("x2", xs(i)); cross.setAttribute("visibility", "visible");
+    if (share[i] !== null) { mark.setAttribute("cx", xs(i)); mark.setAttribute("cy", y(share[i])); mark.setAttribute("visibility", "visible"); } else mark.setAttribute("visibility", "hidden");
+    showTip(e, `<strong>${monthLabel(months[i])}</strong><br>${c.label}: ${share[i] === null ? "yorum az, çizilmedi" : pct(share[i], 1)}<br>Yorum sayısı: ${num(n[i])}`);
+  });
+  svg.querySelector("#hit").addEventListener("mouseleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); mark.setAttribute("visibility", "hidden"); });
+  svg.querySelectorAll(".ver").forEach((el) => bindTip(el, `Sürüm ${el.dataset.v}<br>İlk görülme: ${el.dataset.d}<br>${num(+el.dataset.n)} yorum`));
+}
+
+/* ---------- 4. star x category ---------- */
+function drawHeat() {
+  const gid = subGame(), st = D.stars[gid];
+  const rows = D.classes.map((c) => ({ c, v: st.counts[c.id].map((x, i) => (st.n[i] ? x / st.n[i] : 0)), t: st.counts[c.id].reduce((a, b) => a + b, 0) }))
+    .sort((a, b) => b.t - a.t);
+  const max = Math.max(...rows.flatMap((r) => r.v), 0.01);
+  let h = `<table class="heat"><tr><th>Konu</th>` + [1, 2, 3, 4, 5].map((s, i) => `<th style="text-align:center">${s} yıldız<br><span style="font-weight:400">n = ${num(st.n[i])}</span></th>`).join("") + `</tr>`;
+  for (const r of rows) h += `<tr><td>${r.c.label}</td>` + r.v.map((v, i) => { const a = 0.06 + 0.86 * v / max;
+    return `<td class="cell" data-t="${r.c.label} · ${i + 1} yıldız<br>${pct(v, 1)} (${num(st.counts[r.c.id][i])} / ${num(st.n[i])} yorum)" style="background:rgba(var(--seq),${a.toFixed(2)});color:${a > 0.55 ? "#fff" : "var(--ink)"}">${pct(v)}</td>`; }).join("") + `</tr>`;
+  $("heat").innerHTML = h + `</table>`;
+  $("heat").querySelectorAll(".cell").forEach((el) => bindTip(el, el.dataset.t));
+}
+
+/* ---------- 5. model card ---------- */
+function drawModel() {
+  const M = D.models || {}, gold = M.evaluation && M.evaluation.puzzle && M.evaluation.puzzle.berturk_vs_eren;
+  const src = gold ? M.evaluation.puzzle : (M.evaluation_val || {}).val, ref = gold ? "eren" : "fable";
+  const f = (v, ci) => v === undefined ? "–" : `${num(v, 2)} <span style="color:var(--muted)">[${num(ci[0], 2)} – ${num(ci[1], 2)}]</span>`;
+  const row = (label, b) => b ? `<tr><td>${label}</td><td>${f(b.micro_f1, b.micro_f1_ci)}</td><td>${f(b.macro_f1, b.macro_f1_ci)}</td><td>${num(b.n)}</td></tr>`
+                              : `<tr><td>${label}</td><td colspan="3" style="text-align:center;color:var(--muted)">altın set bekleniyor</td></tr>`;
+  let h = gold ? "" : `<div class="warn"><strong>Altın set bekleniyor.</strong> Aşağıdaki skorlar doğrulama setinde ölçüldü (280 yorum); referans Eren'in değil Fable'ın etiketleri. Eşikler ve erken durdurma aynı sette ayarlandığı için skorlar iyimserdir.</div>`;
+  h += `<div class="scroll"><table style="margin-top:12px"><tr><th>Model</th><th>Micro-F1 [%95 GA]</th><th>Macro-F1 [%95 GA]</th><th>n</th></tr>`;
+  h += row("Baseline: TF-IDF + lojistik regresyon", src && src[`baseline_vs_${ref}`]);
+  h += row("BERTurk (öğrenci)", src && src[`berturk_vs_${ref}`]);
+  h += row("Fable 5.2 (öğretmen), Eren'e göre", gold ? src.fable_vs_eren : null);
+  h += row("BERTurk, 101 Okey Plus'ta (genelleme testi)", gold && M.evaluation.okey ? M.evaluation.okey.berturk_vs_eren : null);
+  h += `</table></div>`;
+  if (src && src[`berturk_vs_${ref}`]) {
+    const a = src[`berturk_vs_${ref}`].per_label, b = src[`baseline_vs_${ref}`].per_label;
+    h += `<details><summary>Konu başına F1</summary><div class="scroll"><table><tr><th>Konu</th><th>BERTurk</th><th>Baseline</th><th>Örnek sayısı</th></tr>` +
+      D.classes.map((c) => a[c.id] ? `<tr><td>${c.label}</td><td>${num(a[c.id].f1, 2)}</td><td>${num(b[c.id].f1, 2)}</td><td>${a[c.id].support}</td></tr>` : "").join("") + `</table></div></details>`;
+  }
+  const t = M.berturk;
+  if (t) h += `<p class="note">BERTurk: ${t.train_size} yorumla eğitildi, en iyi epoch ${t.best_epoch} / ${t.epochs_run}. Etiket başına eşikler doğrulama setinde ayarlandı.</p>`;
+  $("model").innerHTML = h;
+}
+
+/* ---------- wiring ---------- */
+function chips(id, redraw) {
+  const ms = members(), box = $(id); box.innerHTML = "";
+  if (ms.length < 2) return;
+  for (const g of ms) { const b = document.createElement("button"); b.textContent = gameById[g].title; b.className = g === subGame() ? "on" : "";
+    b.onclick = () => { state.sub = g; drawAll(); }; box.appendChild(b); }
+}
+function drawAll() {
+  $("halfVal").textContent = state.half + " gün";
+  drawBars(); drawDumbbell(); chips("s3games"); chips("s4games"); drawTrend(); drawHeat();
+}
+function init() {
+  const total = D.games.reduce((a, g) => a + g.n, 0);
+  $("lede").textContent = `${D.games.length} oyunun ${num(total)} Google Play yorumu, bir dil modeliyle konu ve yön (şikâyet, övgü, istek) bazında etiketlendi. Veri: ${D.platform}, ${D.ref_date} itibarıyla.`;
+  const main = D.games.filter((g) => g.role === "main"), other = D.games.filter((g) => g.role !== "main");
+  $("entity").innerHTML = `<optgroup label="Oyunlar">${main.map((g) => `<option value="g:${g.id}">${g.title}</option>`).join("")}</optgroup>` +
+    `<optgroup label="Stüdyolar (oyunlar eşit ağırlıkta)">${Object.keys(studios).map((s) => `<option value="s:${s}">${s}</option>`).join("")}</optgroup>` +
+    `<optgroup label="Genelleme testi">${other.map((g) => `<option value="g:${g.id}">${g.title}</option>`).join("")}</optgroup>`;
+  $("legend").innerHTML = Object.values(POL).map(([n, v]) => `<span><i style="background:var(${v})"></i>${n}</span>`).join("") + `<span><i style="background:var(--c-neutral)"></i>Diğer</span>`;
+  $("trendClass").innerHTML = D.classes.map((c) => `<option value="${c.id}">${c.label}</option>`).join("");
+  $("method").innerHTML = [
+    "Yalnızca Android: yorumlar Google Play'den, Türkçe (lang=tr) olarak toplandı. iOS yorumları yok.",
+    "Analiz 4 kelime ve üzeri yorumlarla yapıldı; daha kısa yorumlar kapsam dışı.",
+    "Etiketler bir modelin tahminidir (BERTurk; Fable 5.2'nin etiketlediği yorumlarla eğitildi). Oranlar model hatası için düzeltilmedi.",
+    `Güncellik ağırlığı: w = 0,5 ^ (yaş / yarılanma). Ağırlık ay bazında uygulanır. Aylık trend ve yıldız tablosu ağırlıksızdır.`,
+    "Etkin örneklem, ağırlıklandırma sonrası yorum sayısının karşılığıdır; güven aralıkları buna göre hesaplanır (Wilson).",
+    "Eğitimde 15'ten az örneği olan konu ve yön çiftleri \"Diğer\" içinde toplanır; bu yüzden bazı konuların övgü ya da istek yönü ayrı görünmez.",
+  ].map((t) => `<li>${t}</li>`).join("");
+  $("entity").onchange = (e) => { state.entity = e.target.value; state.sub = null; drawAll(); };
+  $("half").oninput = (e) => { state.half = +e.target.value; $("halfVal").textContent = state.half + " gün"; drawBars(); drawDumbbell(); };
+  $("thumbs").onchange = (e) => { state.thumbs = e.target.checked; drawBars(); drawDumbbell(); };
+  $("trendClass").onchange = drawTrend; $("trendRange").onchange = drawTrend;
+  // Start the trend on the most common topic of the first game.
+  const s0 = gameShares(D.games[0].id).shares;
+  $("trendClass").value = D.classes.reduce((a, c) => (s0[c.id].p > s0[a.id].p ? c : a)).id;
+  let timer; window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(drawTrend, 150); });
+  drawModel(); drawAll();
+}
+if (D) init(); else document.querySelector("main").insertAdjacentHTML("afterbegin", '<div class="warn">Veri dosyası (docs/data/dashboard.js) bulunamadı. Önce src/aggregate.py çalıştırılmalı.</div>');
+</script>
+</body>
+</html>

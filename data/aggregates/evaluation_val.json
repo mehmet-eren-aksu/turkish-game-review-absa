@@ -1,0 +1,194 @@
+{
+  "val": {
+    "set": "val",
+    "reference": "fable",
+    "classes": [
+      "can_enerji/sikayet",
+      "etkinlik_sosyal/sikayet",
+      "genel/ovgu",
+      "hesap_destek/sikayet",
+      "monetizasyon/sikayet",
+      "oynanis_icerik/istek",
+      "oynanis_icerik/ovgu",
+      "oynanis_icerik/sikayet",
+      "reklam/ovgu",
+      "reklam/sikayet",
+      "teknik/sikayet",
+      "yaniltici_reklam/sikayet",
+      "zorluk_adalet/sikayet",
+      "diger"
+    ],
+    "berturk_vs_fable": {
+      "n": 280,
+      "micro_f1": 0.7497,
+      "micro_f1_ci": [
+        0.709,
+        0.7856
+      ],
+      "macro_f1": 0.6392,
+      "macro_f1_ci": [
+        0.5781,
+        0.6893
+      ],
+      "per_label": {
+        "can_enerji/sikayet": {
+          "f1": 0.0,
+          "support": 2,
+          "predicted": 1
+        },
+        "etkinlik_sosyal/sikayet": {
+          "f1": 0.167,
+          "support": 7,
+          "predicted": 5
+        },
+        "genel/ovgu": {
+          "f1": 0.884,
+          "support": 22,
+          "predicted": 21
+        },
+        "hesap_destek/sikayet": {
+          "f1": 0.595,
+          "support": 19,
+          "predicted": 18
+        },
+        "monetizasyon/sikayet": {
+          "f1": 0.783,
+          "support": 34,
+          "predicted": 35
+        },
+        "oynanis_icerik/istek": {
+          "f1": 0.4,
+          "support": 2,
+          "predicted": 3
+        },
+        "oynanis_icerik/ovgu": {
+          "f1": 0.783,
+          "support": 41,
+          "predicted": 51
+        },
+        "oynanis_icerik/sikayet": {
+          "f1": 0.533,
+          "support": 15,
+          "predicted": 15
+        },
+        "reklam/ovgu": {
+          "f1": 1.0,
+          "support": 6,
+          "predicted": 6
+        },
+        "reklam/sikayet": {
+          "f1": 0.898,
+          "support": 50,
+          "predicted": 48
+        },
+        "teknik/sikayet": {
+          "f1": 0.831,
+          "support": 63,
+          "predicted": 55
+        },
+        "yaniltici_reklam/sikayet": {
+          "f1": 0.815,
+          "support": 14,
+          "predicted": 13
+        },
+        "zorluk_adalet/sikayet": {
+          "f1": 0.762,
+          "support": 50,
+          "predicted": 55
+        },
+        "diger": {
+          "f1": 0.5,
+          "support": 26,
+          "predicted": 46
+        }
+      }
+    },
+    "baseline_vs_fable": {
+      "n": 280,
+      "micro_f1": 0.6639,
+      "micro_f1_ci": [
+        0.6213,
+        0.7011
+      ],
+      "macro_f1": 0.5167,
+      "macro_f1_ci": [
+        0.4627,
+        0.5772
+      ],
+      "per_label": {
+        "can_enerji/sikayet": {
+          "f1": 0.0,
+          "support": 2,
+          "predicted": 5
+        },
+        "etkinlik_sosyal/sikayet": {
+          "f1": 0.25,
+          "support": 7,
+          "predicted": 1
+        },
+        "genel/ovgu": {
+          "f1": 0.655,
+          "support": 22,
+          "predicted": 36
+        },
+        "hesap_destek/sikayet": {
+          "f1": 0.647,
+          "support": 19,
+          "predicted": 15
+        },
+        "monetizasyon/sikayet": {
+          "f1": 0.629,
+          "support": 34,
+          "predicted": 36
+        },
+        "oynanis_icerik/istek": {
+          "f1": 0.0,
+          "support": 2,
+          "predicted": 0
+        },
+        "oynanis_icerik/ovgu": {
+          "f1": 0.738,
+          "support": 41,
+          "predicted": 43
+        },
+        "oynanis_icerik/sikayet": {
+          "f1": 0.345,
+          "support": 15,
+          "predicted": 14
+        },
+        "reklam/ovgu": {
+          "f1": 0.545,
+          "support": 6,
+          "predicted": 5
+        },
+        "reklam/sikayet": {
+          "f1": 0.871,
+          "support": 50,
+          "predicted": 51
+        },
+        "teknik/sikayet": {
+          "f1": 0.738,
+          "support": 63,
+          "predicted": 59
+        },
+        "yaniltici_reklam/sikayet": {
+          "f1": 0.75,
+          "support": 14,
+          "predicted": 18
+        },
+        "zorluk_adalet/sikayet": {
+          "f1": 0.685,
+          "support": 50,
+          "predicted": 61
+        },
+        "diger": {
+          "f1": 0.381,
+          "support": 26,
+          "predicted": 37
+        }
+      }
+    },
+    "missing": "Fable labels for these reviews (data/labels/fable_gold.jsonl): teacher accuracy and distillation loss skipped"
+  },
+  "note": "Pipeline check on the validation split. Reference labels are Fable's, and the thresholds and early stopping were tuned on these same reviews, so the scores are optimistic."
+}

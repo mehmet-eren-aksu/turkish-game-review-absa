@@ -109,19 +109,19 @@
     }
   },
   "val_tuned_thresholds_optimistic": {
-    "micro_f1": 0.6732,
-    "macro_f1": 0.6089,
+    "micro_f1": 0.6762,
+    "macro_f1": 0.5221,
     "per_label": {
       "can_enerji/sikayet": {
-        "precision": 0.056,
-        "recall": 0.5,
-        "f1": 0.1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
         "support": 2
       },
       "etkinlik_sosyal/sikayet": {
         "precision": 1.0,
-        "recall": 0.286,
-        "f1": 0.444,
+        "recall": 0.143,
+        "f1": 0.25,
         "support": 7
       },
       "genel/ovgu": {
@@ -143,9 +143,9 @@
         "support": 34
       },
       "oynanis_icerik/istek": {
-        "precision": 0.667,
-        "recall": 1.0,
-        "f1": 0.8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
         "support": 2
       },
       "oynanis_icerik/ovgu": {
@@ -161,9 +161,9 @@
         "support": 15
       },
       "reklam/ovgu": {
-        "precision": 1.0,
+        "precision": 0.6,
         "recall": 0.5,
-        "f1": 0.667,
+        "f1": 0.545,
         "support": 6
       },
       "reklam/sikayet": {
@@ -199,15 +199,15 @@
     }
   },
   "thresholds": {
-    "can_enerji/sikayet": 0.1,
-    "etkinlik_sosyal/sikayet": 0.35,
+    "can_enerji/sikayet": 0.5,
+    "etkinlik_sosyal/sikayet": 0.5,
     "genel/ovgu": 0.3,
     "hesap_destek/sikayet": 0.45,
     "monetizasyon/sikayet": 0.35,
-    "oynanis_icerik/istek": 0.25,
+    "oynanis_icerik/istek": 0.5,
     "oynanis_icerik/ovgu": 0.45,
     "oynanis_icerik/sikayet": 0.45,
-    "reklam/ovgu": 0.8,
+    "reklam/ovgu": 0.5,
     "reklam/sikayet": 0.55,
     "teknik/sikayet": 0.55,
     "yaniltici_reklam/sikayet": 0.25,

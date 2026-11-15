@@ -17,3 +17,6 @@ models/
 
 # night run logs
 logs/
+
+# model predictions per review (derived, large)
+data/predictions/

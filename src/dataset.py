@@ -18,6 +18,7 @@ from sklearn.model_selection import train_test_split
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = ROOT / "data" / "labels" / "fable_labels.jsonl"
 POOL = ROOT / "data" / "samples" / "fable_pool.jsonl"
+VAL_IDS = ROOT / "data" / "labels" / "val_ids.json"
 SEED = 42
 VAL_FRAC = 0.2
 MIN_COMBO = 15
@@ -38,8 +39,18 @@ def load_examples() -> list[dict]:
 
 
 def split(examples: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Validation ids are frozen in data/labels/val_ids.json the first time this runs.
+
+    Reviews labeled later (pool upgrades) therefore always go to training and every model is
+    scored on the same validation reviews.
+    """
+    if VAL_IDS.exists():
+        val_ids = set(json.loads(VAL_IDS.read_text(encoding="utf-8")))
+        return ([e for e in examples if e["review_id"] not in val_ids],
+                [e for e in examples if e["review_id"] in val_ids])
     train, val = train_test_split(examples, test_size=VAL_FRAC, random_state=SEED,
                                   stratify=[e["game"] for e in examples])
+    VAL_IDS.write_text(json.dumps(sorted(e["review_id"] for e in val)), encoding="utf-8")
     return train, val
 
 
@@ -64,11 +75,20 @@ def load_split() -> tuple[list[dict], list[dict], list[str], np.ndarray, np.ndar
     return train, val, classes, to_matrix(train, classes), to_matrix(val, classes)
 
 
+MIN_TUNE_SUPPORT = 10
+
+
 def tune_thresholds(y: np.ndarray, prob: np.ndarray) -> np.ndarray:
-    """Best F1 threshold per label. Tuned on the same data it is scored on, so optimistic."""
+    """Best F1 threshold per label. Tuned on the same data it is scored on, so optimistic.
+
+    Labels with fewer than MIN_TUNE_SUPPORT positive examples keep 0.5: a threshold fitted to a
+    handful of reviews is noise and can flood the full dataset with false positives.
+    """
     grid = np.arange(0.10, 0.91, 0.05)
     best = np.full(y.shape[1], 0.5)
     for j in range(y.shape[1]):
+        if y[:, j].sum() < MIN_TUNE_SUPPORT:
+            continue
         scores = [precision_recall_fscore_support(y[:, j], prob[:, j] >= t, average="binary",
                                                   zero_division=0)[2] for t in grid]
         best[j] = float(grid[int(np.argmax(scores))])

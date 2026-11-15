@@ -61,12 +61,14 @@ Klasör yapısı, `.venv`, `requirements.txt`, git, ilk commit.
 - Stüdyo toplamları: her oyun eşit ağırlıkta sayılır. Önce oyun başına kategori oranları hesaplanır, stüdyo değeri bu oranların düz ortalamasıdır; yorum sayısı çok olan oyun stüdyo toplamına baskın gelmez. Tek oyunlu stüdyoda stüdyo değeri o oyunun değeridir.
 - Sorular: Dream ve Peak oyuncuları nelerden farklı şikâyet ediyor? Hangi sürümden sonra hangi şikâyet arttı? 1 yıldızlı yorumların arkasında hangi kategoriler var?
 - Çıktı: `data/aggregates/*.json` (sadece toplu sayılar). Her oran için oyunun örneklem büyüklüğü (n) ve %95 güven aralığı da yazılır.
+- Karşılaştırmalar yalnızca Android içindir: veri Google Play'den gelir, iOS yorumu yoktur. Her karşılaştırmada bu belirtilir.
+- Uygulama: `src/infer.py` (tahminler `data/predictions/`, git dışı) → `src/aggregate.py`. Güncellik ağırlığı ay bazında uygulanır (yaş ay ortasından ölçülür), böylece pano her yarılanma değeri için tarayıcıda yeniden hesaplayabilir. Ağırlıklı oranların güven aralığı etkin örneklemle (Σw)² / Σw² hesaplanır (Wilson).
 
 ## Aşama 7 — Genelleme testi
 BERTurk'ü Okey altın setinde ölç. F1 ne kadar düşüyor, hangi kategoriler çöküyor? Kısa hata analizi yaz.
 
 ## Aşama 8 — Pano ve yayın
-- `docs/index.html` statik pano, veriyi `docs/data/*.json`'dan okur. Ham metin yok.
+- `docs/index.html` statik pano, veriyi `docs/data/dashboard.js`'den okur (JSON içeriği bir `.js` dosyasına sarılı; böylece pano dosyaya çift tıklayınca da açılır). Ham metin yok.
 - Pano bölümleri: (1) oyun/stüdyo seçici + kategori dağılımı (şikâyet/övgü/istek renkli) + yarılanma kaydırıcısı, (2) Dream vs Peak yan yana, (3) aylık trend + sürüm işaretleri, (4) yıldız × kategori, (5) model karnesi (Fable/BERTurk/baseline + Okey testi).
 - Panoda her oyunun örneklem büyüklüğü (n) ve oranların %95 güven aralığı gösterilir. Az yorumlu oyunların (ör. Pixel Flow, Magic Sort) sonuçlarının daha belirsiz olduğu bu sayede görünür.
 - README'de belirtilecek notlar (yöntem ve sınırlılıklar bölümüne):
