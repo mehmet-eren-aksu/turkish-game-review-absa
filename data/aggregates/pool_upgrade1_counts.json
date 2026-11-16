@@ -1,0 +1,49 @@
+{
+  "seed": 42,
+  "target_per_game": 400,
+  "added": 1226,
+  "games": {
+    "royal_match": {
+      "before": 200,
+      "added": 200,
+      "fable_pool": 400,
+      "left_unused": 11841
+    },
+    "royal_kingdom": {
+      "before": 200,
+      "added": 200,
+      "fable_pool": 400,
+      "left_unused": 2943
+    },
+    "toon_blast": {
+      "before": 200,
+      "added": 200,
+      "fable_pool": 400,
+      "left_unused": 8751
+    },
+    "toy_blast": {
+      "before": 200,
+      "added": 200,
+      "fable_pool": 400,
+      "left_unused": 10432
+    },
+    "pixel_flow": {
+      "before": 200,
+      "added": 37,
+      "fable_pool": 237,
+      "left_unused": 0
+    },
+    "magic_sort": {
+      "before": 200,
+      "added": 189,
+      "fable_pool": 389,
+      "left_unused": 0
+    },
+    "color_block_jam": {
+      "before": 200,
+      "added": 200,
+      "fable_pool": 400,
+      "left_unused": 286
+    }
+  }
+}
