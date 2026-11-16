@@ -1,0 +1,295 @@
+{
+  "n": 200,
+  "seed": 42,
+  "games": {
+    "pixel_flow": 28,
+    "royal_kingdom": 29,
+    "toy_blast": 29,
+    "royal_match": 29,
+    "magic_sort": 28,
+    "color_block_jam": 28,
+    "toon_blast": 29
+  },
+  "category_and_polarity": {
+    "exact_match_rate": 0.87,
+    "at_least_one_shared_rate": 0.96,
+    "mean_jaccard": 0.918,
+    "pooled_kappa": 0.925,
+    "labels_per_review": [
+      1.24,
+      1.3
+    ],
+    "per_label": {
+      "can_enerji/sikayet": {
+        "round1": 8,
+        "round2": 7,
+        "both": 7,
+        "disagree": 1,
+        "kappa": 0.931
+      },
+      "diger/istek": {
+        "round1": 0,
+        "round2": 1,
+        "both": 0,
+        "disagree": 1,
+        "kappa": 0.0
+      },
+      "diger/ovgu": {
+        "round1": 5,
+        "round2": 3,
+        "both": 3,
+        "disagree": 2,
+        "kappa": 0.745
+      },
+      "etkinlik_sosyal/istek": {
+        "round1": 2,
+        "round2": 2,
+        "both": 2,
+        "disagree": 0,
+        "kappa": 1.0
+      },
+      "etkinlik_sosyal/sikayet": {
+        "round1": 7,
+        "round2": 11,
+        "both": 7,
+        "disagree": 4,
+        "kappa": 0.768
+      },
+      "genel/ovgu": {
+        "round1": 10,
+        "round2": 10,
+        "both": 10,
+        "disagree": 0,
+        "kappa": 1.0
+      },
+      "genel/sikayet": {
+        "round1": 7,
+        "round2": 4,
+        "both": 4,
+        "disagree": 3,
+        "kappa": 0.72
+      },
+      "hesap_destek/istek": {
+        "round1": 2,
+        "round2": 2,
+        "both": 2,
+        "disagree": 0,
+        "kappa": 1.0
+      },
+      "hesap_destek/sikayet": {
+        "round1": 19,
+        "round2": 19,
+        "both": 19,
+        "disagree": 0,
+        "kappa": 1.0
+      },
+      "monetizasyon/istek": {
+        "round1": 1,
+        "round2": 1,
+        "both": 0,
+        "disagree": 2,
+        "kappa": -0.005
+      },
+      "monetizasyon/sikayet": {
+        "round1": 20,
+        "round2": 19,
+        "both": 18,
+        "disagree": 3,
+        "kappa": 0.915
+      },
+      "oynanis_icerik/istek": {
+        "round1": 3,
+        "round2": 5,
+        "both": 3,
+        "disagree": 2,
+        "kappa": 0.745
+      },
+      "oynanis_icerik/ovgu": {
+        "round1": 24,
+        "round2": 28,
+        "both": 24,
+        "disagree": 4,
+        "kappa": 0.912
+      },
+      "oynanis_icerik/sikayet": {
+        "round1": 12,
+        "round2": 13,
+        "both": 10,
+        "disagree": 5,
+        "kappa": 0.787
+      },
+      "reklam/ovgu": {
+        "round1": 6,
+        "round2": 6,
+        "both": 6,
+        "disagree": 0,
+        "kappa": 1.0
+      },
+      "reklam/sikayet": {
+        "round1": 33,
+        "round2": 33,
+        "both": 33,
+        "disagree": 0,
+        "kappa": 1.0
+      },
+      "teknik/ovgu": {
+        "round1": 1,
+        "round2": 2,
+        "both": 1,
+        "disagree": 1,
+        "kappa": 0.664
+      },
+      "teknik/sikayet": {
+        "round1": 45,
+        "round2": 49,
+        "both": 45,
+        "disagree": 4,
+        "kappa": 0.944
+      },
+      "yaniltici_reklam/istek": {
+        "round1": 1,
+        "round2": 0,
+        "both": 0,
+        "disagree": 1,
+        "kappa": 0.0
+      },
+      "yaniltici_reklam/ovgu": {
+        "round1": 1,
+        "round2": 1,
+        "both": 1,
+        "disagree": 0,
+        "kappa": 1.0
+      },
+      "yaniltici_reklam/sikayet": {
+        "round1": 9,
+        "round2": 10,
+        "both": 9,
+        "disagree": 1,
+        "kappa": 0.945
+      },
+      "zorluk_adalet/istek": {
+        "round1": 2,
+        "round2": 2,
+        "both": 2,
+        "disagree": 0,
+        "kappa": 1.0
+      },
+      "zorluk_adalet/ovgu": {
+        "round1": 1,
+        "round2": 1,
+        "both": 1,
+        "disagree": 0,
+        "kappa": 1.0
+      },
+      "zorluk_adalet/sikayet": {
+        "round1": 29,
+        "round2": 31,
+        "both": 29,
+        "disagree": 2,
+        "kappa": 0.961
+      }
+    }
+  },
+  "category_only": {
+    "exact_match_rate": 0.89,
+    "at_least_one_shared_rate": 0.975,
+    "mean_jaccard": 0.936,
+    "pooled_kappa": 0.938,
+    "labels_per_review": [
+      1.24,
+      1.3
+    ],
+    "per_label": {
+      "can_enerji": {
+        "round1": 8,
+        "round2": 7,
+        "both": 7,
+        "disagree": 1,
+        "kappa": 0.931
+      },
+      "diger": {
+        "round1": 5,
+        "round2": 4,
+        "both": 4,
+        "disagree": 1,
+        "kappa": 0.886
+      },
+      "etkinlik_sosyal": {
+        "round1": 9,
+        "round2": 13,
+        "both": 9,
+        "disagree": 4,
+        "kappa": 0.808
+      },
+      "genel": {
+        "round1": 17,
+        "round2": 14,
+        "both": 14,
+        "disagree": 3,
+        "kappa": 0.895
+      },
+      "hesap_destek": {
+        "round1": 21,
+        "round2": 21,
+        "both": 21,
+        "disagree": 0,
+        "kappa": 1.0
+      },
+      "monetizasyon": {
+        "round1": 21,
+        "round2": 20,
+        "both": 19,
+        "disagree": 3,
+        "kappa": 0.918
+      },
+      "oynanis_icerik": {
+        "round1": 39,
+        "round2": 46,
+        "both": 38,
+        "disagree": 9,
+        "kappa": 0.866
+      },
+      "reklam": {
+        "round1": 39,
+        "round2": 39,
+        "both": 39,
+        "disagree": 0,
+        "kappa": 1.0
+      },
+      "teknik": {
+        "round1": 46,
+        "round2": 51,
+        "both": 46,
+        "disagree": 5,
+        "kappa": 0.932
+      },
+      "yaniltici_reklam": {
+        "round1": 11,
+        "round2": 11,
+        "both": 11,
+        "disagree": 0,
+        "kappa": 1.0
+      },
+      "zorluk_adalet": {
+        "round1": 32,
+        "round2": 34,
+        "both": 32,
+        "disagree": 2,
+        "kappa": 0.964
+      }
+    }
+  },
+  "most_common_changes": {
+    "(added) -> oynanis_icerik": 5,
+    "(added) -> teknik": 3,
+    "genel -> oynanis_icerik": 3,
+    "(added) -> etkinlik_sosyal": 3,
+    "(added) -> zorluk_adalet": 2,
+    "monetizasyon -> (dropped)": 1,
+    "(added) -> monetizasyon": 1,
+    "diger -> teknik": 1,
+    "oynanis_icerik -> (dropped)": 1,
+    "monetizasyon -> etkinlik_sosyal": 1,
+    "can_enerji -> teknik": 1
+  }
+}
