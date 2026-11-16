@@ -102,3 +102,4 @@ Aşama 8 — pano hazır (`docs/index.html`): Dream–Peak bölümünde oyun nok
 | 16 Kas | Denetim partisi 5 | %56 | %62 | %24 | %42 |
 | 16 Kas | Denetim partisi 6 (33 yorum) + karşılaştırma | %62 | %67 | %24 | %43 |
 | 16 Kas | Pano: denetim, fark aralığı, test, metinler | %67 | %76 | %26 | %46 |
+| 16 Kas, 22:50 | Şema kuralı, README notu, kapanış, push | %76 | %85 | %27 | %48 |
