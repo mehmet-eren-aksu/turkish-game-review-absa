@@ -1,9 +1,13 @@
-"""Helpers for Fable labeling batches (/etiketle). Never reads gold files.
+"""Helpers for Fable labeling batches (/etiketle). Never reads Eren's gold labels (gold_*.jsonl).
 
   python src/label_batch.py next              write the next 100 unlabeled Fable-pool reviews to
                                               data/samples/batch_view.txt (text only, no stars)
   python src/label_batch.py commit CODES.txt  turn compact codes into label rows, validate them
                                               against plan/taxonomy.md, append to fable_labels.jsonl
+
+Add `--gold` as the last argument to label the gold-set reviews instead: reads
+data/samples/gold_pool.jsonl (text only, no stars) and writes data/labels/fable_gold.jsonl, which
+never enters training and is read only by src/evaluate.py.
 
 Compact codes: whitespace-separated tokens `N:Xp[d],Xp[d]` where N is the number in the batch
 view, X a category letter (LETTERS below), p the polarity (s/o/i) and d an optional 1-based index
@@ -145,6 +149,13 @@ def cmd_commit(codes_path: Path) -> None:
 
 
 if __name__ == "__main__":
+    if sys.argv[-1] == "--gold":
+        sys.argv.pop()
+        POOL = ROOT / "data" / "samples" / "gold_pool.jsonl"
+        LABELS = ROOT / "data" / "labels" / "fable_gold.jsonl"
+        VIEW = ROOT / "data" / "samples" / "gold_batch_view.txt"
+        STATE = ROOT / "data" / "samples" / "gold_batch_state.json"
+        TMP = ROOT / "data" / "samples" / "gold_batch_tmp.jsonl"
     if len(sys.argv) >= 2 and sys.argv[1] == "next":
         cmd_next()
     elif len(sys.argv) == 3 and sys.argv[1] == "commit":
