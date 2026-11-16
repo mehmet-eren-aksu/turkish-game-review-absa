@@ -91,6 +91,7 @@
     <div class="legend"><span><span class="dot a" style="position:static;display:inline-block;margin:0 6px 0 0;box-shadow:none;vertical-align:-2px"></span>Dream Games</span>
       <span><span class="dot b" style="position:static;display:inline-block;margin:0 8px 0 2px;box-shadow:none;vertical-align:-2px"></span>Peak</span></div>
     <div class="meta" id="s2meta"></div>
+    <div id="s2warn"></div>
     <div id="dumb"></div>
   </section>
 
@@ -220,8 +221,14 @@ function drawDumbbell() {
   const rows = D.classes.map((c) => ({ c, a: a.shares[c.id], b: b.shares[c.id] }))
     .sort((x, y) => Math.abs(y.a.p - y.b.p) - Math.abs(x.a.p - x.b.p));
   const max = niceMax(Math.max(...rows.map((r) => Math.max(r.a.hi, r.b.hi))));
-  const list = (name, s) => `<strong>${name}</strong>: ` + studios[name].map((g, i) => `${gameById[g].title} (n = ${num(s.parts[i].n)})`).join(", ");
+  // Show the effective sample next to n: with recency weighting a game with thousands of old
+  // reviews can rest on a few hundred recent ones, and the comparison is only as strong as that.
+  const list = (name, s) => `<strong>${name}</strong>: ` + studios[name].map((g, i) =>
+    `${gameById[g].title} (n = ${num(s.parts[i].n)}, etkin örneklem ${num(s.parts[i].neff)})`).join(", ");
   $("s2meta").innerHTML = list("Dream Games", a) + " &nbsp;·&nbsp; " + list("Peak", b) + ". Farkın en büyük olduğu konular üstte.";
+  const thin = ["Dream Games", "Peak"].flatMap((name, k) => studios[name]
+    .filter((g, i) => [a, b][k].parts[i].neff < 300).map((g) => gameById[g].title));
+  $("s2warn").innerHTML = thin.length ? `<div class="warn">Etkin örneklem küçük (${thin.join(", ")}): bu ayarda karşılaştırma bu oyunların az sayıda güncel yorumuna dayanıyor. Güven aralıkları örtüşen konularda fark var denemez.</div>` : "";
   const box = $("dumb"); box.innerHTML = "";
   for (const r of rows) {
     const x = (v) => 100 * v / max, lo = Math.min(r.a.p, r.b.p), hi = Math.max(r.a.p, r.b.p), diff = r.a.p - r.b.p;

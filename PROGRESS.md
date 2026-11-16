@@ -7,7 +7,8 @@ Aşama 8 — pano v1 hazır (`docs/index.html`, öğrenme eğrisi eklendi). 1. y
 1. Eren altın seti etiketler: `tools/label_gold.html` → `data/samples/gold_pool.jsonl` → "Dışa aktar" → dosyalar `data/labels/` altına (`gold_puzzle.jsonl`, `gold_okey.jsonl`).
 2. Altın set gelince tek komut: `.venv/bin/python src/evaluate.py` (Aşama 5 ve 7; öğretmen doğruluğu da artık hesaplanır), sonra `.venv/bin/python src/aggregate.py` (pano karnesi güncellenir).
 3. README (Aşama 8).
-4. Gece çalışmasının commit'leri push edilmedi (3 commit); Eren onaylarsa push.
+4. Eren, 16 Kasım akşamki genel kontrolün orta ve küçük bulgularına karar verir (Notlar'ın sonunda).
+5. Push edilmemiş commit'ler var; Eren onaylarsa push.
 
 ## Aşamalar
 - [x] 0 Kurulum
@@ -56,6 +57,12 @@ Aşama 8 — pano v1 hazır (`docs/index.html`, öğrenme eğrisi eklendi). 1. y
 - 16 Kasım 2026 (gece çalışması, 04:30) — Fable altın set etiketleri (240); 1. yükseltme: havuz 2.626'ya çıktı, partiler 15–27 etiketlendi; BERTurk yeniden eğitildi, öğrenme eğrisi çıkarıldı; tüm yorumlar yeniden etiketlendi, toplu sayılar ve pano yenilendi. Sorunlar: kota ölçülemedi (araç yok); sınıf sayısı 14 → 21 olduğu için eski macro-F1 ile doğrudan karşılaştırma yapılamıyor.
 - 16 Kasım 2026 (akşam) — `src/evaluate.py` ve `src/aggregate.py` gözden geçirildi ve düzeltildi: altın dosya doğrulaması (şema dışı etiket, tekrar, yanlış dosya, eksik kapsam, eğitim sızıntısı), sınıf dışı çiftlerin sayımı ve katlamasız Fable–Eren skoru, emin olunmayan satırlar için ek skor, distillation kaybı = F1(Fable–Eren) − F1(BERTurk–Eren), Okey düşüşü için güven aralığı ve ortak etiketli macro-F1, stüdyo güven aralığı Wilson tabanlı. Proje dışındaki sahte altın dosyalarıyla denendi; gerçek altın dosyaları okunmadı.
 
+- 16 Kasım 2026 (akşam) — Yayın öncesi genel kontrol (kod + veri; `evaluate.py`, `aggregate.py` ve Eren'in altın dosyaları hariç).
+  - Temiz çıkanlar: altın set / doğrulama / eğitim / Fable havuzu arasında `review_id` ve metin (`dup_text_group`) çakışması yok; train, infer, aggregate ve pano aynı 21 sınıfı kullanıyor; eşikler yalnızca doğrulama setinden; temiz veride en az 4 kelime ve tekil `review_id`; git geçmişindeki 180 dosya sürümünün hiçbirinde yorum metni (6 kelimelik eşleşme) ya da `userName` yok.
+  - Kritik, düzeltildi: panonun Dream–Peak bölümü yalnızca ham n gösteriyordu (Toy Blast 11.731, Toon Blast 10.058) ama varsayılan ağırlıkta etkin örneklem 189 ve 317 (son 180 günde 41 ve 117 yorum). Artık etkin örneklem de yazıyor ve 300'ün altında uyarı çıkıyor (`docs/index.html`).
+  - Orta, Eren karar verecek: (1) stüdyo farkı iki oyuna dayanıyor ve oyunlar arası fark stüdyolar arası fark kadar büyük (teknik şikâyet: Royal Match %22, Royal Kingdom %7, Toon Blast %30, Toy Blast %24); güven aralığı yalnızca örnekleme hatasını içeriyor. (2) Paylar model hatası için düzeltilmedi; doğrulamada tahmin / gerçek sayım oranı zorluk 1,24 · oynanış övgü 1,19 · teknik 1,17 · monetizasyon 1,15 · oynanış şikâyet 0,53 · diğer 0,57. (3) Altın ve doğrulama setleri yıldızlara dengeli, doğal dağılımı temsil etmiyor; eşikler de bu sette ayarlandı. (4) 21 sınıfın 11'inin doğrulamada 10'dan az örneği var (4'ünde F1 0), panoda yine de payları gösteriliyor. (5) 4 kelime kuralı Peak'te ham yorumların yaklaşık %58'ini, Dream'de %37'sini eliyor; karşılaştırma aynı kesiti görmüyor.
+  - Küçük: panodaki stüdyo güven aralığı formülü `aggregate.py`'deki Wilson tabanlı sürümle aynı değil (yalnızca payı 0'a yakın 2 sınıfta, en çok 0,4 puan fark); eğitim ve doğrulama arasında sadece noktalaması farklı 1 yorum çifti var; Pixel Flow ve Magic Sort'un bütün yorumları eğitim / doğrulama / altın sette, panodaki payları modelin eğitimde gördüğü yorumlardan geliyor; erken durdurma ölçütü az örnekli sınıflar yüzünden gürültülü (en iyi epoch 9 / 10); "oyuncular" ifadesi aslında "Android'de Türkçe yorum yazanlar".
+
 ## Kota günlüğü
 5 saatlik limit %88 olunca yeni parti başlatılmaz. Ölçüm: partiden hemen önce ve sonra.
 
@@ -77,3 +84,4 @@ Aşama 8 — pano v1 hazır (`docs/index.html`, öğrenme eğrisi eklendi). 1. y
 | 15 Kas, 23:30–23:44 arası | Aşama 4 (kod, baseline, BERTurk denemesi) | %42 | %50 | %52 | %14 |
 | 16 Kas, 00:08 | BERTurk tam eğitim, Aşama 6, pano v1, değerlendirme script'i | %50 | %92 (sınır aşıldı) | %57 | %24 |
 | 16 Kas, 04:30 gece çalışması | Altın set (3 parti) + partiler 15–27 + eğitim | ölçülemedi | ölçülemedi (zamanlanmış oturumda ölçüm aracı yok) | – | – |
+| 16 Kas, 22:15 | Yayın öncesi genel kontrol + pano düzeltmesi | %25 | %38 | %21 | %36 |
