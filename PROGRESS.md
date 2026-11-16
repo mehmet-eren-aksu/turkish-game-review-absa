@@ -1,20 +1,19 @@
 # İlerleme
 
 ## Şu an
-Aşama 8 — pano v1 hazır (`docs/index.html`). BERTurk tam eğitildi, tüm temiz yorumlar (59.852) modelle etiketlendi, Aşama 6 toplu sayıları üretildi, değerlendirme script'i yazıldı. Eksikler: Eren'in altın seti, Fable'ın altın set etiketleri, README. 04:30 için 1. yükseltme çalışması zamanlandı (`tools/night.sh`).
+Aşama 8 — pano v1 hazır (`docs/index.html`, öğrenme eğrisi eklendi). 1. yükseltme bitti: Fable havuzu 2.626 yorum (hepsi etiketli), BERTurk 2.346 eğitim yorumuyla yeniden eğitildi, tüm temiz yorumlar (59.852) yeni modelle etiketlendi, toplu sayılar ve pano yenilendi. Fable'ın altın set etiketleri hazır (`data/labels/fable_gold.jsonl`, 240 yorum). Eksikler: Eren'in altın seti, README.
 
 ## Sıradaki adım
-1. Eren altın seti etiketler: `tools/label_gold.html` → `data/samples/gold_pool.jsonl` → "Dışa aktar" → dosyalar `data/labels/` altına.
-2. Öğretmen doğruluğu (Fable vs Eren) için Fable'ın 240 altın set yorumunu da etiketlemesi gerekiyor (`data/labels/fable_gold.jsonl`, Eren'in etiketlerini görmeden, eğitime girmeden). Eren onayladı (16 Kasım 2026); 04:30 gece çalışmasının ilk işi olarak eklendi. Fable için son gün 16 Kasım.
-3. Altın set gelince tek komut: `.venv/bin/python src/evaluate.py` (Aşama 5 ve 7), sonra `.venv/bin/python src/aggregate.py` (pano karnesi güncellenir).
-4. Gece çalışması (04:30) bittiyse sonucunu kontrol et: `logs/night.log`, `git log`. Yeni modelle `src/infer.py` ve `src/aggregate.py` yeniden çalıştırılmalı.
-5. README (Aşama 8).
+1. Eren altın seti etiketler: `tools/label_gold.html` → `data/samples/gold_pool.jsonl` → "Dışa aktar" → dosyalar `data/labels/` altına (`gold_puzzle.jsonl`, `gold_okey.jsonl`).
+2. Altın set gelince tek komut: `.venv/bin/python src/evaluate.py` (Aşama 5 ve 7; öğretmen doğruluğu da artık hesaplanır), sonra `.venv/bin/python src/aggregate.py` (pano karnesi güncellenir).
+3. README (Aşama 8).
+4. Gece çalışmasının commit'leri push edilmedi (3 commit); Eren onaylarsa push.
 
 ## Aşamalar
 - [x] 0 Kurulum
 - [x] 1 Veri toplama ve temizlik
 - [x] 2 Kategori şeması (Fable) → Eren onayı
-- [ ] 3 Örneklem + Fable etiketleri + Eren'in altın seti
+- [ ] 3 Örneklem + Fable etiketleri (bitti) + Eren'in altın seti (bekleniyor)
 - [x] 4 Eğitim (baseline + BERTurk)
 - [ ] 5 Değerlendirme
 - [ ] 6 Analiz
@@ -41,12 +40,19 @@ Aşama 8 — pano v1 hazır (`docs/index.html`). BERTurk tam eğitildi, tüm tem
 - Doğrulama seti donduruldu: `data/labels/val_ids.json` (280 id). Sonradan etiketlenen her yorum eğitime girer.
 - Aşama 6: `src/infer.py` 59.852 yorumu 4,5 dakikada etiketledi (`data/predictions/`, git dışı). `src/aggregate.py` toplu sayıları ve `docs/data/dashboard.js`'i üretir. Veri yalnızca Android.
 - `claude -p` ile çalışan zamanlanmış oturumda kota ölçme aracı büyük olasılıkla yok (ölçüm aracı masaüstü uygulamasına ait). Ölçülen maliyet: bu uzun oturumda etiket partisi başına 5 saatlik kotanın yaklaşık %3'ü; 1. yükseltme yaklaşık 13 parti (1.226 yeni yorum).
+- Fable altın set etiketleri (16 Kasım 2026, gece çalışması): 240 yorum (140 puzzle + 100 Okey), sadece metne bakılarak, Eren'in etiketleri okunmadan; 33'ü `unsure`. `src/label_batch.py ... --gold` ile yazıldı; dosya eğitime girmez, yalnızca `src/evaluate.py` okur.
+- 1. yükseltme (16 Kasım 2026): `src/extend_pool.py` havuzu oyun başına 400'e çıkardı (sayılar `data/aggregates/pool_upgrade1_counts.json`): Royal Match, Royal Kingdom, Toon Blast, Toy Blast, Color Block Jam 400 · Magic Sort 389 · Pixel Flow 237 (bu ikisinde kullanılmamış yorum kalmadı). 1.226 yeni yorum, partiler 15–27, 158'i `unsure`. Eski havuzun kopyası: `data/samples/fable_pool_before_upgrade1.jsonl` (silmeden önce Eren'e sor). Kategori toplamları (2.626 yorum): teknik 570 · reklam 528 · oynanis_icerik 508 · zorluk_adalet 471 · monetizasyon 345 · genel 265 · yaniltici_reklam 156 · hesap_destek 148 · etkinlik_sosyal 121 · can_enerji 106 · diger 45.
+- Eğitim seti büyüyünce sınıf sayısı 14'ten 21'e çıktı (eğitimde en az 15 örneği olan çiftler). Yeni sınıfların çoğunun doğrulama setinde 0–3 örneği var; bu yüzden 21 sınıflı macro-F1 eski 14 sınıflı macro-F1 ile karşılaştırılamaz. Karşılaştırma için "doğrulamada en az 10 örneği olan sınıfların macro-F1'i" de raporlanıyor.
+- Yeni BERTurk (16 Kasım 2026, 2.346 eğitim / 280 doğrulama, 21 sınıf, en iyi epoch 9 / 10, referans Fable, iyimser): micro-F1 0,81 [0,77–0,84], macro-F1 0,59 [0,52–0,67]; baseline micro-F1 0,72 [0,68–0,76], macro-F1 0,53 [0,44–0,59] (`evaluation_val.json`).
+- Öğrenme eğrisi (`src/learning_curve.py` → `data/aggregates/learning_curve.json`, panoda Model karnesi altında; aynı doğrulama seti, aynı 21 sınıf, 0,5 eşiği; micro-F1 / en az 10 örnekli sınıfların macro-F1'i): 350 → 0,56 / 0,49 · 700 → 0,67 / 0,64 · 1.120 → 0,73 / 0,69 · 2.346 → 0,80 / 0,77. Eğri hâlâ yükseliyor; daha fazla etiket büyük olasılıkla yine kazandırır. Uyarılar: küçük noktalar 10 epoch'ta daha az adım attı ve hâlâ iyileşiyordu (350'de en iyi epoch 10 / 10), yani küçük noktalar biraz düşük ölçülmüş olabilir; her nokta tek seed (42) ile tek kez eğitildi; 280 yorumda ±0,04 civarı fark gürültü sayılır.
+- Gece çalışmasında (`claude -p`) kota ölçme aracı yoktu: parti öncesi/sonrası ölçüm alınamadı, %88 kuralı ölçülerek uygulanamadı. Çalışma kesintisiz tamamlandı.
 
 ## Oturum günlüğü
 (her oturum sonunda: tarih — ne yapıldı — sorunlar)
 - 15 Kasım 2026 — Kurulum; 8 oyunun çekimi ve temizliği (Match Factory çıktı, Toy Blast girdi); tekilleştirme ve dil filtresi düzeltmeleri; altın set (140 puzzle + 100 Okey) ve Fable havuzu (1.400); şema onayı; Fable 1. parti (100 / 1.400). Sorunlar: dört oyunda Türkçe yorum az (Pixel Flow 257, Magic Sort 415, Color Block Jam 712); 5 saatlik kota %85'e ulaştığı için etiketleme 1. partide durdu.
 - 15 Kasım 2026 — Gece script'i iptal edildi; `tools/label_gold.html` yazıldı; Fable partileri 2–14 (1.400 / 1.400 bitti); Aşama 4 kodu, baseline tam çalışma ve BERTurk 1 epoch denemesi. Sorunlar: kota sayacı gecikmeli güncellendiği için parti başına harcama ancak ikişer parti halinde ölçülebildi (parti başına yaklaşık %3).
 - 16 Kasım 2026 — BERTurk tam eğitim; tüm yorumların model etiketlemesi; Aşama 6 toplu sayıları; pano v1; değerlendirme script'i (doğrulama setiyle ve sahte altın dosyalarıyla denendi); 04:30 gece çalışması kuruldu. Sorunlar: 5 saatlik kota %92'ye çıktı, %88 sınırı aşıldı (sayaç gecikmeli, ara ölçüm alınmadı).
+- 16 Kasım 2026 (gece çalışması, 04:30) — Fable altın set etiketleri (240); 1. yükseltme: havuz 2.626'ya çıktı, partiler 15–27 etiketlendi; BERTurk yeniden eğitildi, öğrenme eğrisi çıkarıldı; tüm yorumlar yeniden etiketlendi, toplu sayılar ve pano yenilendi. Sorunlar: kota ölçülemedi (araç yok); sınıf sayısı 14 → 21 olduğu için eski macro-F1 ile doğrudan karşılaştırma yapılamıyor.
 
 ## Kota günlüğü
 5 saatlik limit %88 olunca yeni parti başlatılmaz. Ölçüm: partiden hemen önce ve sonra.
@@ -68,3 +74,4 @@ Aşama 8 — pano v1 hazır (`docs/index.html`). BERTurk tam eğitildi, tüm tem
 | 15 Kas, 23:30–23:44 arası | Parti 14 (son) | %42 | %42 (sayaç henüz güncellenmedi) | %51 | %11 |
 | 15 Kas, 23:30–23:44 arası | Aşama 4 (kod, baseline, BERTurk denemesi) | %42 | %50 | %52 | %14 |
 | 16 Kas, 00:08 | BERTurk tam eğitim, Aşama 6, pano v1, değerlendirme script'i | %50 | %92 (sınır aşıldı) | %57 | %24 |
+| 16 Kas, 04:30 gece çalışması | Altın set (3 parti) + partiler 15–27 + eğitim | ölçülemedi | ölçülemedi (zamanlanmış oturumda ölçüm aracı yok) | – | – |
