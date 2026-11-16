@@ -131,8 +131,11 @@ def main() -> None:
     for studio, members in studios.items():
         entry = {"games": members, "shares": {}}
         for c in classes:
-            ps = [share_out["games"][g]["shares"][c]["share"] for g in members]
-            ses = [math.sqrt(p * (1 - p) / max(share_out["games"][g]["n_eff"], 1)) for p, g in zip(ps, members)]
+            cells = [share_out["games"][g]["shares"][c] for g in members]
+            ps = [x["share"] for x in cells]
+            # Standard error from each game's Wilson interval, so a share of 0 or 1 still carries
+            # uncertainty (p * (1 - p) / n would give a zero-width interval there).
+            ses = [(x["ci_high"] - x["ci_low"]) / (2 * 1.96) for x in cells]
             mean, se = float(np.mean(ps)), math.sqrt(sum(s * s for s in ses)) / len(members)
             entry["shares"][c] = {"share": round(mean, 4), "ci_low": round(max(0.0, mean - 1.96 * se), 4),
                                   "ci_high": round(min(1.0, mean + 1.96 * se), 4)}
@@ -155,6 +158,16 @@ def main() -> None:
         path = AGG_DIR / name
         if path.exists():
             models[key] = json.loads(path.read_text(encoding="utf-8"))
+    # An evaluation made with another model (different class list) must not sit next to these predictions.
+    for key in ("evaluation", "evaluation_val"):
+        blocks = [b for b in models.get(key, {}).values() if isinstance(b, dict) and "classes" in b]
+        if any(b["classes"] != classes for b in blocks):
+            print(f"WARNING: {key}.json was made with a different class list than the predictions; "
+                  "left out of the dashboard. Rerun src/evaluate.py.")
+            del models[key]
+    if any(isinstance(b, dict) and "warning" in b for b in models.get("evaluation", {}).values()):
+        print("WARNING: evaluation.json covers only part of the gold set; left out of the dashboard.")
+        del models["evaluation"]
 
     bundle = {**header, "classes": class_meta(classes), "games": game_meta, "monthly": month_out,
               "stars": star_out, "versions": version_out, "models": models}

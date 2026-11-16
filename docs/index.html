@@ -298,6 +298,7 @@ function drawModel() {
   const M = D.models || {}, gold = M.evaluation && M.evaluation.puzzle && M.evaluation.puzzle.berturk_vs_eren;
   const src = gold ? M.evaluation.puzzle : (M.evaluation_val || {}).val, ref = gold ? "eren" : "fable";
   const f = (v, ci) => v === undefined ? "–" : `${num(v, 2)} <span style="color:var(--muted)">[${num(ci[0], 2)} – ${num(ci[1], 2)}]</span>`;
+  const f1 = (v) => v === null || v === undefined ? "–" : num(v, 2);  // null: label absent from reference and prediction
   const row = (label, b) => b ? `<tr><td>${label}</td><td>${f(b.micro_f1, b.micro_f1_ci)}</td><td>${f(b.macro_f1, b.macro_f1_ci)}</td><td>${num(b.n)}</td></tr>`
                               : `<tr><td>${label}</td><td colspan="3" style="text-align:center;color:var(--muted)">altın set bekleniyor</td></tr>`;
   let h = gold ? "" : `<div class="warn"><strong>Altın set bekleniyor.</strong> Aşağıdaki skorlar doğrulama setinde ölçüldü (280 yorum); referans Eren'in değil Fable'ın etiketleri. Eşikler ve erken durdurma aynı sette ayarlandığı için skorlar iyimserdir.</div>`;
@@ -310,7 +311,7 @@ function drawModel() {
   if (src && src[`berturk_vs_${ref}`]) {
     const a = src[`berturk_vs_${ref}`].per_label, b = src[`baseline_vs_${ref}`].per_label;
     h += `<details><summary>Konu başına F1</summary><div class="scroll"><table><tr><th>Konu</th><th>BERTurk</th><th>Baseline</th><th>Örnek sayısı</th></tr>` +
-      D.classes.map((c) => a[c.id] ? `<tr><td>${c.label}</td><td>${num(a[c.id].f1, 2)}</td><td>${num(b[c.id].f1, 2)}</td><td>${a[c.id].support}</td></tr>` : "").join("") + `</table></div></details>`;
+      D.classes.map((c) => a[c.id] ? `<tr><td>${c.label}</td><td>${f1(a[c.id].f1)}</td><td>${f1(b[c.id].f1)}</td><td>${a[c.id].support}</td></tr>` : "").join("") + `</table></div></details>`;
   }
   const t = M.berturk;
   if (t) h += `<p class="note">BERTurk: ${t.train_size} yorumla eğitildi, en iyi epoch ${t.best_epoch} / ${t.epochs_run}. Etiket başına eşikler doğrulama setinde ayarlandı.</p>`;

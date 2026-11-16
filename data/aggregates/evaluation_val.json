@@ -37,6 +37,7 @@
         0.5167,
         0.6718
       ],
+      "macro_f1_labels": 21,
       "per_label": {
         "can_enerji/istek": {
           "f1": 0.0,
@@ -157,6 +158,7 @@
         0.4377,
         0.5913
       ],
+      "macro_f1_labels": 21,
       "per_label": {
         "can_enerji/istek": {
           "f1": 0.0,
@@ -264,8 +266,7 @@
           "predicted": 25
         }
       }
-    },
-    "missing": "Fable labels for these reviews (data/labels/fable_gold.jsonl): teacher accuracy and distillation loss skipped"
+    }
   },
   "note": "Pipeline check on the validation split. Reference labels are Fable's, and the thresholds and early stopping were tuned on these same reviews, so the scores are optimistic."
 }
