@@ -314,7 +314,36 @@ function drawModel() {
   }
   const t = M.berturk;
   if (t) h += `<p class="note">BERTurk: ${t.train_size} yorumla eğitildi, en iyi epoch ${t.best_epoch} / ${t.epochs_run}. Etiket başına eşikler doğrulama setinde ayarlandı.</p>`;
+  h += learningCurve(M.learning_curve);
   $("model").innerHTML = h;
+}
+
+/* Learning curve: validation F1 against the number of training reviews (two series, direct labels). */
+function learningCurve(lc) {
+  if (!lc || !lc.points || lc.points.length < 2) return "";
+  const P = lc.points, W = 640, H = 250, L = 40, R = 150, T = 14, B = 34;
+  const xmax = P[P.length - 1].train_size, x = (n) => L + (W - L - R) * n / xmax;
+  const vals = P.flatMap((p) => [p.micro_f1, p.macro_f1_supported]);
+  const lo = Math.max(0, Math.floor(Math.min(...vals) * 10 - 0.5) / 10), hi = Math.min(1, Math.ceil(Math.max(...vals) * 10 + 0.5) / 10);
+  const y = (v) => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Öğrenme eğrisi: eğitim yorumu sayısına göre doğrulama F1">`;
+  for (let v = lo; v <= hi + 1e-9; v += 0.1)
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${num(v, 1)}</text>`;
+  for (const p of P) s += `<text x="${x(p.train_size)}" y="${H - B + 16}" text-anchor="middle">${num(p.train_size)}</text>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 2}" text-anchor="middle">eğitim yorumu sayısı</text>`;
+  const series = [["micro_f1", "Micro-F1", "var(--accent)"], ["macro_f1_supported", `Macro-F1 (≥${lc.min_support} örnekli konular)`, "var(--c-sikayet)"]];
+  const last = P[P.length - 1], gap = Math.abs(y(last.micro_f1) - y(last.macro_f1_supported)) < 14 ? 7 : 0;
+  series.forEach(([k, name, col], i) => {
+    s += `<polyline fill="none" stroke="${col}" stroke-width="2" points="${P.map((p) => `${x(p.train_size)},${y(p[k])}`).join(" ")}"/>`;
+    for (const p of P) s += `<circle cx="${x(p.train_size)}" cy="${y(p[k])}" r="4" fill="${col}" stroke="var(--surface)" stroke-width="2"><title>${num(p.train_size)} yorum · ${name}: ${num(p[k], 2)}</title></circle>`;
+    const dy = (last.micro_f1 >= last.macro_f1_supported ? (i ? gap : -gap) : (i ? -gap : gap));
+    s += `<text x="${x(xmax) + 10}" y="${y(last[k]) + 4 + dy}" style="fill:${col};font-weight:600">${name.split(" (")[0]} ${num(last[k], 2)}</text>`;
+  });
+  s += `</svg>`;
+  const rows = P.map((p) => `<tr><td>${num(p.train_size)}${p.full ? " (tümü)" : ""}</td><td>${num(p.micro_f1, 2)}</td><td>${num(p.macro_f1_supported, 2)}</td><td>${num(p.macro_f1, 2)}</td><td>${p.best_epoch} / ${p.epochs_run}</td></tr>`).join("");
+  return `<h3 style="font-size:15px;margin:18px 0 2px">Öğrenme eğrisi</h3>
+    <p class="note" style="margin-top:0">Aynı model, eğitim setinin büyüyen parçalarıyla eğitildi; her nokta aynı ${num(lc.val_size)} yorumluk doğrulama setinde, 0,5 eşiğiyle ölçüldü (referans: Fable). Bu büyüklükte bir sette ±0,04 civarı fark gürültü sayılır.</p>${s}
+    <details><summary>Sayılar</summary><div class="scroll"><table><tr><th>Eğitim yorumu</th><th>Micro-F1</th><th>Macro-F1 (≥${lc.min_support} örnek)</th><th>Macro-F1 (${lc.n_classes} sınıf)</th><th>En iyi epoch</th></tr>${rows}</table></div></details>`;
 }
 
 /* ---------- wiring ---------- */

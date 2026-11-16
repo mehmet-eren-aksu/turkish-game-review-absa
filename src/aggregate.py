@@ -150,7 +150,8 @@ def main() -> None:
 
     models = {}
     for key, name in (("baseline", "model_baseline.json"), ("berturk", "model_berturk.json"),
-                      ("evaluation", "evaluation.json"), ("evaluation_val", "evaluation_val.json")):
+                      ("evaluation", "evaluation.json"), ("evaluation_val", "evaluation_val.json"),
+                      ("learning_curve", "learning_curve.json")):
         path = AGG_DIR / name
         if path.exists():
             models[key] = json.loads(path.read_text(encoding="utf-8"))

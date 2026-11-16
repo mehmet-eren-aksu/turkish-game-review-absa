@@ -1,0 +1,56 @@
+{
+  "val_size": 280,
+  "n_classes": 21,
+  "min_support": 10,
+  "reference": "Fable labels on the frozen validation set",
+  "points": [
+    {
+      "train_size": 350,
+      "full": false,
+      "best_epoch": 10,
+      "epochs_run": 10,
+      "micro_f1": 0.5573,
+      "macro_f1": 0.2577,
+      "macro_f1_supported": 0.4866,
+      "micro_f1_tuned": 0.5947,
+      "macro_f1_tuned": 0.289,
+      "macro_f1_supported_tuned": 0.5524
+    },
+    {
+      "train_size": 700,
+      "full": false,
+      "best_epoch": 8,
+      "epochs_run": 10,
+      "micro_f1": 0.665,
+      "macro_f1": 0.4404,
+      "macro_f1_supported": 0.6416,
+      "micro_f1_tuned": 0.7126,
+      "macro_f1_tuned": 0.467,
+      "macro_f1_supported_tuned": 0.6973
+    },
+    {
+      "train_size": 1120,
+      "full": false,
+      "best_epoch": 9,
+      "epochs_run": 10,
+      "micro_f1": 0.7278,
+      "macro_f1": 0.514,
+      "macro_f1_supported": 0.6856,
+      "micro_f1_tuned": 0.7555,
+      "macro_f1_tuned": 0.5306,
+      "macro_f1_supported_tuned": 0.7204
+    },
+    {
+      "train_size": 2346,
+      "full": true,
+      "best_epoch": 9,
+      "epochs_run": 10,
+      "micro_f1": 0.7957,
+      "macro_f1": 0.586,
+      "macro_f1_supported": 0.7688,
+      "micro_f1_tuned": 0.8147,
+      "macro_f1_tuned": 0.5995,
+      "macro_f1_supported_tuned": 0.7972
+    }
+  ]
+}

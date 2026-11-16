@@ -69,9 +69,18 @@ def to_matrix(examples: list[dict], classes: list[str]) -> np.ndarray:
     return y
 
 
-def load_split() -> tuple[list[dict], list[dict], list[str], np.ndarray, np.ndarray]:
+def load_split(train_size: int | None = None) -> tuple[list[dict], list[dict], list[str], np.ndarray, np.ndarray]:
+    """train_size keeps only the first N training reviews (learning curve).
+
+    Training reviews are in labeling order and the pool was shuffled before labeling, so a prefix
+    is a random, game-mixed subset and smaller prefixes are nested in larger ones (the first 1,120
+    are the training set from before upgrade 1). The class list always comes from the full
+    training set, so every point of the curve is scored on the same classes.
+    """
     train, val = split(load_examples())
     classes = build_classes(train)
+    if train_size is not None:
+        train = train[:train_size]
     return train, val, classes, to_matrix(train, classes), to_matrix(val, classes)
 
 

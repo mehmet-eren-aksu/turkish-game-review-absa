@@ -1,0 +1,412 @@
+{
+  "model": "dbmdz/bert-base-turkish-cased",
+  "trial": false,
+  "device": "mps",
+  "max_epochs": 10,
+  "epochs_run": 10,
+  "best_epoch": 10,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.8942,
+      "val_macro_f1": 0.0816,
+      "val_micro_f1": 0.2334
+    },
+    {
+      "epoch": 2,
+      "loss": 0.7478,
+      "val_macro_f1": 0.0941,
+      "val_micro_f1": 0.3263
+    },
+    {
+      "epoch": 3,
+      "loss": 0.6829,
+      "val_macro_f1": 0.1197,
+      "val_micro_f1": 0.3877
+    },
+    {
+      "epoch": 4,
+      "loss": 0.6234,
+      "val_macro_f1": 0.1733,
+      "val_micro_f1": 0.4438
+    },
+    {
+      "epoch": 5,
+      "loss": 0.5559,
+      "val_macro_f1": 0.1923,
+      "val_micro_f1": 0.5021
+    },
+    {
+      "epoch": 6,
+      "loss": 0.4968,
+      "val_macro_f1": 0.2417,
+      "val_micro_f1": 0.5279
+    },
+    {
+      "epoch": 7,
+      "loss": 0.4526,
+      "val_macro_f1": 0.2452,
+      "val_micro_f1": 0.5332
+    },
+    {
+      "epoch": 8,
+      "loss": 0.4199,
+      "val_macro_f1": 0.2543,
+      "val_micro_f1": 0.5459
+    },
+    {
+      "epoch": 9,
+      "loss": 0.3982,
+      "val_macro_f1": 0.2555,
+      "val_micro_f1": 0.5559
+    },
+    {
+      "epoch": 10,
+      "loss": 0.3896,
+      "val_macro_f1": 0.2577,
+      "val_micro_f1": 0.5573
+    }
+  ],
+  "batch_size": 16,
+  "max_len": 128,
+  "lr": 3e-05,
+  "train_size": 350,
+  "val_size": 280,
+  "classes": [
+    "can_enerji/istek",
+    "can_enerji/sikayet",
+    "etkinlik_sosyal/istek",
+    "etkinlik_sosyal/ovgu",
+    "etkinlik_sosyal/sikayet",
+    "genel/ovgu",
+    "genel/sikayet",
+    "hesap_destek/sikayet",
+    "monetizasyon/istek",
+    "monetizasyon/sikayet",
+    "oynanis_icerik/istek",
+    "oynanis_icerik/ovgu",
+    "oynanis_icerik/sikayet",
+    "reklam/istek",
+    "reklam/ovgu",
+    "reklam/sikayet",
+    "teknik/sikayet",
+    "yaniltici_reklam/sikayet",
+    "zorluk_adalet/ovgu",
+    "zorluk_adalet/sikayet",
+    "diger"
+  ],
+  "train_texts_truncated": 1,
+  "epoch_seconds": [
+    17.6,
+    14.0,
+    14.1,
+    13.9,
+    13.8,
+    13.8,
+    14.2,
+    19.6,
+    19.2,
+    21.2
+  ],
+  "train_loss": [
+    0.8942,
+    0.7478,
+    0.6829,
+    0.6234,
+    0.5559,
+    0.4968,
+    0.4526,
+    0.4199,
+    0.3982,
+    0.3896
+  ],
+  "val_reviews_per_second": 84.8,
+  "memory_mb": 5652.7,
+  "val_at_0.5": {
+    "micro_f1": 0.5573,
+    "macro_f1": 0.2577,
+    "per_label": {
+      "can_enerji/istek": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "can_enerji/sikayet": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "etkinlik_sosyal/istek": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3
+      },
+      "etkinlik_sosyal/ovgu": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "etkinlik_sosyal/sikayet": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 7
+      },
+      "genel/ovgu": {
+        "precision": 0.339,
+        "recall": 0.864,
+        "f1": 0.487,
+        "support": 22
+      },
+      "genel/sikayet": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "hesap_destek/sikayet": {
+        "precision": 0.636,
+        "recall": 0.368,
+        "f1": 0.467,
+        "support": 19
+      },
+      "monetizasyon/istek": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "monetizasyon/sikayet": {
+        "precision": 0.424,
+        "recall": 0.735,
+        "f1": 0.538,
+        "support": 34
+      },
+      "oynanis_icerik/istek": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "oynanis_icerik/ovgu": {
+        "precision": 0.344,
+        "recall": 0.78,
+        "f1": 0.478,
+        "support": 41
+      },
+      "oynanis_icerik/sikayet": {
+        "precision": 0.214,
+        "recall": 0.4,
+        "f1": 0.279,
+        "support": 15
+      },
+      "reklam/istek": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3
+      },
+      "reklam/ovgu": {
+        "precision": 0.6,
+        "recall": 0.5,
+        "f1": 0.545,
+        "support": 6
+      },
+      "reklam/sikayet": {
+        "precision": 0.667,
+        "recall": 0.96,
+        "f1": 0.787,
+        "support": 50
+      },
+      "teknik/sikayet": {
+        "precision": 0.641,
+        "recall": 0.794,
+        "f1": 0.709,
+        "support": 63
+      },
+      "yaniltici_reklam/sikayet": {
+        "precision": 0.353,
+        "recall": 0.857,
+        "f1": 0.5,
+        "support": 14
+      },
+      "zorluk_adalet/ovgu": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "zorluk_adalet/sikayet": {
+        "precision": 0.5,
+        "recall": 0.82,
+        "f1": 0.621,
+        "support": 50
+      },
+      "diger": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 14
+      }
+    }
+  },
+  "val_tuned_thresholds_optimistic": {
+    "micro_f1": 0.5947,
+    "macro_f1": 0.289,
+    "per_label": {
+      "can_enerji/istek": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "can_enerji/sikayet": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "etkinlik_sosyal/istek": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3
+      },
+      "etkinlik_sosyal/ovgu": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "etkinlik_sosyal/sikayet": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 7
+      },
+      "genel/ovgu": {
+        "precision": 0.432,
+        "recall": 0.727,
+        "f1": 0.542,
+        "support": 22
+      },
+      "genel/sikayet": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "hesap_destek/sikayet": {
+        "precision": 0.636,
+        "recall": 0.368,
+        "f1": 0.467,
+        "support": 19
+      },
+      "monetizasyon/istek": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "monetizasyon/sikayet": {
+        "precision": 0.622,
+        "recall": 0.676,
+        "f1": 0.648,
+        "support": 34
+      },
+      "oynanis_icerik/istek": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "oynanis_icerik/ovgu": {
+        "precision": 0.5,
+        "recall": 0.561,
+        "f1": 0.529,
+        "support": 41
+      },
+      "oynanis_icerik/sikayet": {
+        "precision": 0.214,
+        "recall": 0.4,
+        "f1": 0.279,
+        "support": 15
+      },
+      "reklam/istek": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3
+      },
+      "reklam/ovgu": {
+        "precision": 0.6,
+        "recall": 0.5,
+        "f1": 0.545,
+        "support": 6
+      },
+      "reklam/sikayet": {
+        "precision": 0.667,
+        "recall": 0.96,
+        "f1": 0.787,
+        "support": 50
+      },
+      "teknik/sikayet": {
+        "precision": 0.641,
+        "recall": 0.794,
+        "f1": 0.709,
+        "support": 63
+      },
+      "yaniltici_reklam/sikayet": {
+        "precision": 0.889,
+        "recall": 0.571,
+        "f1": 0.696,
+        "support": 14
+      },
+      "zorluk_adalet/ovgu": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "zorluk_adalet/sikayet": {
+        "precision": 0.582,
+        "recall": 0.78,
+        "f1": 0.667,
+        "support": 50
+      },
+      "diger": {
+        "precision": 0.188,
+        "recall": 0.214,
+        "f1": 0.2,
+        "support": 14
+      }
+    }
+  },
+  "thresholds": {
+    "can_enerji/istek": 0.5,
+    "can_enerji/sikayet": 0.5,
+    "etkinlik_sosyal/istek": 0.5,
+    "etkinlik_sosyal/ovgu": 0.5,
+    "etkinlik_sosyal/sikayet": 0.5,
+    "genel/ovgu": 0.7,
+    "genel/sikayet": 0.5,
+    "hesap_destek/sikayet": 0.5,
+    "monetizasyon/istek": 0.5,
+    "monetizasyon/sikayet": 0.65,
+    "oynanis_icerik/istek": 0.5,
+    "oynanis_icerik/ovgu": 0.65,
+    "oynanis_icerik/sikayet": 0.5,
+    "reklam/istek": 0.5,
+    "reklam/ovgu": 0.5,
+    "reklam/sikayet": 0.45,
+    "teknik/sikayet": 0.5,
+    "yaniltici_reklam/sikayet": 0.7,
+    "zorluk_adalet/ovgu": 0.5,
+    "zorluk_adalet/sikayet": 0.55,
+    "diger": 0.35
+  }
+}

@@ -2,6 +2,8 @@
 
   python src/train_bert.py --trial        1 epoch, nothing saved: memory and speed check
   python src/train_bert.py                full run, saves models/berturk/ (git-ignored)
+  python src/train_bert.py --train-size N learning-curve point, nothing saved but the metrics
+                                          (data/aggregates/model_berturk_curve_N.json)
 
 Built for a MacBook Air M3 with 8 GB RAM: MPS, max_len 128, small batches.
 Metrics (numbers only) go to data/aggregates/model_berturk[_trial].json.
@@ -63,13 +65,16 @@ def main() -> None:
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--max-len", type=int, default=128)
     ap.add_argument("--lr", type=float, default=3e-5)
+    ap.add_argument("--train-size", type=int, default=None,
+                    help="learning-curve point: train on the first N training reviews, do not save the model")
     args = ap.parse_args()
     epochs = 1 if args.trial else args.epochs
 
     torch.manual_seed(SEED)
     rng = np.random.default_rng(SEED)
     device = pick_device()
-    train, val, classes, y_train, y_val = load_split()
+    train, val, classes, y_train, y_val = load_split(args.train_size)
+    save_model = not args.trial and args.train_size is None
 
     tok = AutoTokenizer.from_pretrained(MODEL_NAME)
     encode = lambda rows: tok([e["text"] for e in rows], truncation=True, max_length=args.max_len,  # noqa: E731
@@ -121,7 +126,7 @@ def main() -> None:
               flush=True)
         if scores["macro_f1"] > best_macro:
             best_macro, best_epoch, best_prob, stale = scores["macro_f1"], epoch + 1, prob, 0
-            if not args.trial:
+            if save_model:
                 out_dir.mkdir(parents=True, exist_ok=True)
                 model.save_pretrained(out_dir)
                 tok.save_pretrained(out_dir)
@@ -148,9 +153,11 @@ def main() -> None:
         "thresholds": {c: round(float(t), 2) for c, t in zip(classes, thresholds)},
     }
     name = "model_berturk_trial.json" if args.trial else "model_berturk.json"
+    if args.train_size is not None:
+        name = f"model_berturk_curve_{args.train_size}.json"
     (ROOT / "data" / "aggregates" / name).write_text(json.dumps(result, indent=2, ensure_ascii=False),
                                                      encoding="utf-8")
-    if not args.trial:
+    if save_model:
         # The weights of the best epoch were saved during training.
         (out_dir / "classes.json").write_text(
             json.dumps({"classes": classes, "thresholds": result["thresholds"], "max_len": args.max_len}),
