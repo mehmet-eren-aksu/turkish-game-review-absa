@@ -9,6 +9,10 @@ Add `--gold` as the last argument to label the gold-set reviews instead: reads
 data/samples/gold_pool.jsonl (text only, no stars) and writes data/labels/fable_gold.jsonl, which
 never enters training and is read only by src/evaluate.py.
 
+Add `--audit` instead to label the natural-distribution audit sample (src/audit_sample.py):
+reads data/samples/audit_pool.jsonl and writes data/labels/fable_audit.jsonl, which never enters
+training either and is read only by src/audit.py.
+
 Compact codes: whitespace-separated tokens `N:Xp[d],Xp[d]` where N is the number in the batch
 view, X a category letter (LETTERS below), p the polarity (s/o/i) and d an optional 1-based index
 into that category's sub list in plan/taxonomy.md. A `?` after N marks an unsure label.
@@ -156,6 +160,13 @@ if __name__ == "__main__":
         VIEW = ROOT / "data" / "samples" / "gold_batch_view.txt"
         STATE = ROOT / "data" / "samples" / "gold_batch_state.json"
         TMP = ROOT / "data" / "samples" / "gold_batch_tmp.jsonl"
+    elif sys.argv[-1] == "--audit":
+        sys.argv.pop()
+        POOL = ROOT / "data" / "samples" / "audit_pool.jsonl"
+        LABELS = ROOT / "data" / "labels" / "fable_audit.jsonl"
+        VIEW = ROOT / "data" / "samples" / "audit_batch_view.txt"
+        STATE = ROOT / "data" / "samples" / "audit_batch_state.json"
+        TMP = ROOT / "data" / "samples" / "audit_batch_tmp.jsonl"
     if len(sys.argv) >= 2 and sys.argv[1] == "next":
         cmd_next()
     elif len(sys.argv) == 3 and sys.argv[1] == "commit":

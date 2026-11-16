@@ -154,7 +154,7 @@ def main() -> None:
     models = {}
     for key, name in (("baseline", "model_baseline.json"), ("berturk", "model_berturk.json"),
                       ("evaluation", "evaluation.json"), ("evaluation_val", "evaluation_val.json"),
-                      ("learning_curve", "learning_curve.json")):
+                      ("learning_curve", "learning_curve.json"), ("audit", "audit_natural.json")):
         path = AGG_DIR / name
         if path.exists():
             models[key] = json.loads(path.read_text(encoding="utf-8"))
@@ -165,6 +165,10 @@ def main() -> None:
             print(f"WARNING: {key}.json was made with a different class list than the predictions; "
                   "left out of the dashboard. Rerun src/evaluate.py.")
             del models[key]
+    # Same rule for the natural-distribution audit (src/audit.py): it describes one specific model.
+    if "audit" in models and list(models["audit"]["classes"]) != classes:
+        print("WARNING: audit_natural.json was made with a different class list; left out. Rerun src/audit.py.")
+        del models["audit"]
     if any(isinstance(b, dict) and "warning" in b for b in models.get("evaluation", {}).values()):
         print("WARNING: evaluation.json covers only part of the gold set; left out of the dashboard.")
         del models["evaluation"]

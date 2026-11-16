@@ -99,6 +99,7 @@ Bu tabloyu `src/label_batch.py` okur; id eklerken ya da değiştirirken biçimi 
 - Tanım: takımlar, sohbet, turnuvalar, ligler ve arkadaş özellikleri.
 - Girer: takım/sohbet övgüsü ya da şikâyeti, diğer oyuncuların davranışı, turnuva ödüllerinin paylaşımı, etkinliklere zorlanma, sosyal özellik istekleri.
 - Girmez: bozuk çalışan sosyal özellik (`teknik`); sohbet banı (`hesap_destek`).
+- Kural: sohbetin ya da mesajlaşmanın bilerek kapatılması veya bölgeye göre kısıtlanması bozukluk sayılmaz; `etkinlik_sosyal`/`sikayet` yazılır (Eren, 16 Kasım 2026).
 - Örnek 1: Takım arkadaşlarından kimin çevrimiçi olduğunu görebilmeyi isteyen yorum.
 - Örnek 2: Sohbette başka oyuncuların hakaret ettiğini ve bir şey yapılamadığını söyleyen yorum.
 

@@ -1,14 +1,14 @@
 # İlerleme
 
 ## Şu an
-Aşama 8 — pano v1 hazır (`docs/index.html`, öğrenme eğrisi eklendi). 1. yükseltme bitti: Fable havuzu 2.626 yorum (hepsi etiketli), BERTurk 2.346 eğitim yorumuyla yeniden eğitildi, tüm temiz yorumlar (59.852) yeni modelle etiketlendi, toplu sayılar ve pano yenilendi. Fable'ın altın set etiketleri hazır (`data/labels/fable_gold.jsonl`, 240 yorum). Eksikler: Eren'in altın seti, README.
+Aşama 8 — pano hazır (`docs/index.html`): Dream–Peak bölümünde oyun noktaları, farkın güven aralığı ve 533 yorumluk Fable denetiminin sonuçları var. Fable havuzu 2.626 yorum (hepsi etiketli), BERTurk 2.346 eğitim yorumuyla eğitildi, 59.852 temiz yorum modelle etiketli. Fable'ın altın set etiketleri hazır (`data/labels/fable_gold.jsonl`, 240 yorum). Denetim seti (`data/labels/fable_audit.jsonl`, 533 yorum) eğitime KATILMAZ, bağımsız test olarak kalır (Eren, 16 Kasım 2026). Bilinen sınır: model son dönemde çıkan konuları (sohbetin kapatılması) teknik sayıyor. Eksikler: Eren'in altın seti, README.
 
 ## Sıradaki adım
 1. Eren altın seti etiketler: `tools/label_gold.html` → `data/samples/gold_pool.jsonl` → "Dışa aktar" → dosyalar `data/labels/` altına (`gold_puzzle.jsonl`, `gold_okey.jsonl`).
 2. Altın set gelince tek komut: `.venv/bin/python src/evaluate.py` (Aşama 5 ve 7; öğretmen doğruluğu da artık hesaplanır), sonra `.venv/bin/python src/aggregate.py` (pano karnesi güncellenir).
 3. README (Aşama 8).
-4. Eren, 16 Kasım akşamki genel kontrolün orta ve küçük bulgularına karar verir (Notlar'ın sonunda).
-5. Push edilmemiş commit'ler var; Eren onaylarsa push.
+4. Karar bekleyen: modelin son dönem hatasını düzeltmek için son dönemden yaklaşık 300 yeni yorum etiketleyip yeniden eğitmek (denetim seti test olarak kalır; kotanın yaklaşık %20–25'i). Yapılmazsa sınır README'ye yazılır (`plan/plan.md`, README notları).
+5. Kalan öneriler: Pixel Flow ve Magic Sort'ta model yerine Fable etiketlerini göstermek; az örnekli sınıfları panoda birleştirmek; 3 seed ile eğitim. Genel kontrolün orta/küçük bulguları Oturum günlüğü'nün sonunda.
 
 ## Aşamalar
 - [x] 0 Kurulum
@@ -63,6 +63,16 @@ Aşama 8 — pano v1 hazır (`docs/index.html`, öğrenme eğrisi eklendi). 1. y
   - Orta, Eren karar verecek: (1) stüdyo farkı iki oyuna dayanıyor ve oyunlar arası fark stüdyolar arası fark kadar büyük (teknik şikâyet: Royal Match %22, Royal Kingdom %7, Toon Blast %30, Toy Blast %24); güven aralığı yalnızca örnekleme hatasını içeriyor. (2) Paylar model hatası için düzeltilmedi; doğrulamada tahmin / gerçek sayım oranı zorluk 1,24 · oynanış övgü 1,19 · teknik 1,17 · monetizasyon 1,15 · oynanış şikâyet 0,53 · diğer 0,57. (3) Altın ve doğrulama setleri yıldızlara dengeli, doğal dağılımı temsil etmiyor; eşikler de bu sette ayarlandı. (4) 21 sınıfın 11'inin doğrulamada 10'dan az örneği var (4'ünde F1 0), panoda yine de payları gösteriliyor. (5) 4 kelime kuralı Peak'te ham yorumların yaklaşık %58'ini, Dream'de %37'sini eliyor; karşılaştırma aynı kesiti görmüyor.
   - Küçük: panodaki stüdyo güven aralığı formülü `aggregate.py`'deki Wilson tabanlı sürümle aynı değil (yalnızca payı 0'a yakın 2 sınıfta, en çok 0,4 puan fark); eğitim ve doğrulama arasında sadece noktalaması farklı 1 yorum çifti var; Pixel Flow ve Magic Sort'un bütün yorumları eğitim / doğrulama / altın sette, panodaki payları modelin eğitimde gördüğü yorumlardan geliyor; erken durdurma ölçütü az örnekli sınıflar yüzünden gürültülü (en iyi epoch 9 / 10); "oyuncular" ifadesi aslında "Android'de Türkçe yorum yazanlar".
 
+- 16 Kasım 2026 (gece) — Doğal dağılım denetimi (`src/audit_sample.py`, `src/audit.py`, `src/label_batch.py ... --audit`): Dream ve Peak'in dört oyununun son 365 gününden yıldıza bakmadan rastgele 533 yorum (Royal Match, Royal Kingdom, Toon Blast 150'şer, Toy Blast 83 = uygun olanların hepsi; altın ve Fable havuzundaki metinler hariç) Fable ile etiketlendi (`data/labels/fable_audit.jsonl`, 6 parti, 47'si `unsure`; eğitime girmez). Sonuç `data/aggregates/audit_natural.json`, panoda 2. bölümün altında.
+  - Model bu örneklemde (referans Fable): micro-F1 0,78 [0,75–0,81], en az 20 örnekli sınıfların macro-F1'i 0,76.
+  - Model fazla sayıyor: teknik şikâyet 1,57 kat [1,36–1,85], hesap/destek 1,30 kat, zorluk 1,19 kat. Eksik saydığı: etkinlik/sosyal şikâyet (F1 0,37).
+  - Sebep: Peak oyunlarında son aylarda çıkan "sohbet bölgenizde kapalı" şikâyetleri eğitim verisinde neredeyse yok (havuz 9–12 yıla yayılmış; son dönemden 2 örnek). Model bunları teknik ya da hesap/destek sayıyor; 51 yanlış teknik etiketinin 18'i bu yorumlar. Eski havuz etiketlerinde aynı tür yorumlar da etkinlik/sosyal idi, yani öğretmen tutarlı, hata öğrencide.
+  - Dream − Peak farkı, aynı yorumlarda Fable'a göre / modele göre (puan): yanıltıcı reklam +13,7 / +13,7 · etkinlik/sosyal −11,4 / −1,1 · zorluk −7,1 / −6,4 · reklam övgüsü +6,1 / +6,1 · teknik −1,8 [−8,0; +4,3] / −9,2. Yani panodaki "Peak'te teknik şikâyet daha çok" sonucu büyük ölçüde model hatası; gerçek fark sohbet/etkinlik şikâyetinde.
+  - Sınır: referans insan değil Fable; havuzdaki metinler çıkarıldığı için Royal Kingdom'da son dönem yorumlarının %12'si örneklem dışı; "bölgede sohbet kapalı" yorumları için şema kararı verildi: `etkinlik_sosyal`/`sikayet` (Eren, 16 Kasım 2026; `plan/taxonomy.md`).
+- 16 Kasım 2026 (gece) — Pano: Dream–Peak grafiğinde dört oyunun kendi noktaları; her satırda farkın %95 aralığı (sıfırı içeren satırlar soluk); denetim sonuçları ve modelin yanıldığı konular için uyarı; başlık "oyuncuları" yerine "oyunlarının yorumları"; yöntem notlarına kapsam uyarıları. Panodaki stüdyo aralığı formülü `aggregate.py` ile eşitlendi; `node tools/check_dashboard.js` iki tarafın 819 değerini karşılaştırır (`aggregate.py`'den sonra çalıştır).
+
+- 16 Kasım 2026 (akşam–gece, özet) — Yayın öncesi genel kontrol; pano düzeltmeleri (etkin örneklem, oyun noktaları, fark aralığı); 533 yorumluk doğal dağılım denetimi ve panoya eklenmesi; `tools/check_dashboard.js`; şemaya sohbet kapatma kuralı (`etkinlik_sosyal`/`sikayet`); README notlarına model sınırı; push. Sorunlar: model son dönem sohbet şikâyetlerini teknik sayıyor (düzeltilmedi, karar bekliyor); kota sayacı gecikmeli.
+
 ## Kota günlüğü
 5 saatlik limit %88 olunca yeni parti başlatılmaz. Ölçüm: partiden hemen önce ve sonra.
 
@@ -85,3 +95,10 @@ Aşama 8 — pano v1 hazır (`docs/index.html`, öğrenme eğrisi eklendi). 1. y
 | 16 Kas, 00:08 | BERTurk tam eğitim, Aşama 6, pano v1, değerlendirme script'i | %50 | %92 (sınır aşıldı) | %57 | %24 |
 | 16 Kas, 04:30 gece çalışması | Altın set (3 parti) + partiler 15–27 + eğitim | ölçülemedi | ölçülemedi (zamanlanmış oturumda ölçüm aracı yok) | – | – |
 | 16 Kas, 22:15 | Yayın öncesi genel kontrol + pano düzeltmesi | %25 | %38 | %21 | %36 |
+| 16 Kas, 22:25–22:35 | Denetim partisi 1 | %46 | %51 | %22 | %39 |
+| 16 Kas | Denetim partisi 2 | %51 | %51 (sayaç gecikmeli) | %22 | %39 |
+| 16 Kas | Denetim partisi 3 | %51 | %56 | %23 | %40 |
+| 16 Kas | Denetim partisi 4 | %56 | %56 (sayaç gecikmeli) | %23 | %40 |
+| 16 Kas | Denetim partisi 5 | %56 | %62 | %24 | %42 |
+| 16 Kas | Denetim partisi 6 (33 yorum) + karşılaştırma | %62 | %67 | %24 | %43 |
+| 16 Kas | Pano: denetim, fark aralığı, test, metinler | %67 | %76 | %26 | %46 |

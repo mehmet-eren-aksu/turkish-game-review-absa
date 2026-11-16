@@ -50,6 +50,9 @@
   .dot.a { background:var(--ink); border-radius:50%; }
   .dot.b { background:var(--surface); border:3px solid var(--c-neutral); transform:rotate(45deg); border-radius:2px; }
   .link { position:absolute; top:8px; height:2px; background:var(--line); }
+  .gdot { position:absolute; top:6px; width:6px; height:6px; margin-left:-3px; }
+  .gdot.a { background:var(--ink); border-radius:50%; opacity:.5; }
+  .gdot.b { background:var(--surface); border:1.5px solid var(--c-neutral); transform:rotate(45deg); }
   svg { display:block; width:100%; height:auto; }
   svg text { fill:var(--muted); font-size:11px; }
   table { border-collapse:collapse; width:100%; font-size:13px; }
@@ -86,13 +89,15 @@
   </section>
 
   <section>
-    <h2>2. Dream Games ve Peak oyuncuları nerede ayrışıyor?</h2>
-    <p class="sub">Her stüdyonun değeri, oyunlarının oranlarının düz ortalamasıdır; her oyun eşit ağırlıkta sayılır. Çizgiler %95 güven aralığı. Android yorumları.</p>
+    <h2>2. Dream Games ve Peak oyunlarının yorumları nerede ayrışıyor?</h2>
+    <p class="sub">Her stüdyonun değeri, oyunlarının oranlarının düz ortalamasıdır; her oyun eşit ağırlıkta sayılır. Küçük işaretler tek tek oyunlardır: aynı stüdyonun iki oyunu birbirinden uzaksa fark stüdyoya değil o oyuna aittir. Çizgiler %95 güven aralığı. Sağdaki sayı farkın kendisi ve %95 aralığıdır (yüzde puan): soluk yazılan satırlarda aralık sıfırı içerir, fark var denemez. 21 konu birlikte karşılaştırıldığı için bir tanesi yalnızca şans eseri ayrışmış görünebilir. Android yorumları.</p>
     <div class="legend"><span><span class="dot a" style="position:static;display:inline-block;margin:0 6px 0 0;box-shadow:none;vertical-align:-2px"></span>Dream Games</span>
-      <span><span class="dot b" style="position:static;display:inline-block;margin:0 8px 0 2px;box-shadow:none;vertical-align:-2px"></span>Peak</span></div>
+      <span><span class="dot b" style="position:static;display:inline-block;margin:0 8px 0 2px;box-shadow:none;vertical-align:-2px"></span>Peak</span>
+      <span><span class="gdot a" style="position:static;display:inline-block;margin:0 3px 1px 0"></span><span class="gdot b" style="position:static;display:inline-block;margin:0 7px 1px 2px"></span>tek tek oyunlar</span></div>
     <div class="meta" id="s2meta"></div>
     <div id="s2warn"></div>
     <div id="dumb"></div>
+    <div id="s2audit"></div>
   </section>
 
   <section>
@@ -166,8 +171,10 @@ function studioShares(members) {
   const parts = members.map(gameShares), shares = {};
   for (const c of D.classes) {
     const ps = parts.map((g) => g.shares[c.id].p), p = ps.reduce((a, b) => a + b, 0) / ps.length;
-    const se = Math.sqrt(parts.reduce((a, g, i) => a + ps[i] * (1 - ps[i]) / Math.max(g.neff, 1), 0)) / ps.length;
-    shares[c.id] = { p, lo: Math.max(0, p - 1.96 * se), hi: Math.min(1, p + 1.96 * se) };
+    // Standard error from each game's Wilson interval, exactly as in src/aggregate.py, so a share
+    // of 0 still carries uncertainty (p * (1 - p) / n would give a zero-width interval there).
+    const se = Math.sqrt(parts.reduce((a, g) => a + ((g.shares[c.id].hi - g.shares[c.id].lo) / 3.92) ** 2, 0)) / ps.length;
+    shares[c.id] = { p, se, lo: Math.max(0, p - 1.96 * se), hi: Math.min(1, p + 1.96 * se) };
   }
   return { parts, shares };
 }
@@ -208,19 +215,54 @@ function drawBars() {
       <div class="bar" style="width:${100 * r.p / max}%;background:${colorOf(r.c)}"></div>
       <div class="ci" style="left:${100 * r.lo / max}%;width:${100 * (r.hi - r.lo) / max}%"></div></div>
       <div class="val">${pct(r.p, 1)}</div>`;
-    bindTip(el, `<strong>${r.c.label}</strong><br>Pay: ${pct(r.p, 1)}<br>%95 güven aralığı: ${pct(r.lo, 1)} – ${pct(r.hi, 1)}`);
+    bindTip(el, `<strong>${r.c.label}</strong><br>Pay: ${pct(r.p, 1)}<br>%95 güven aralığı: ${pct(r.lo, 1)} – ${pct(r.hi, 1)}` + auditNote(r.c.id));
     box.appendChild(el);
   }
   $("s1table").innerHTML = `<table><tr><th>Konu</th><th>Pay</th><th>Alt sınır</th><th>Üst sınır</th></tr>` +
     rows.map((r) => `<tr><td>${r.c.label}</td><td>${pct(r.p, 1)}</td><td>${pct(r.lo, 1)}</td><td>${pct(r.hi, 1)}</td></tr>`).join("") + `</table>`;
 }
 
+/* ---------- audit: model vs Fable on a random sample of recent reviews (src/audit.py) ---------- */
+const AUDIT = (D.models || {}).audit || null;
+const signed = (v, d = 1) => (v >= 0 ? "+" : "−") + num(Math.abs(100 * v), d);
+// A class is "off" when the model's count is outside the interval around the Fable count.
+function auditNote(cid) {
+  const e = AUDIT && AUDIT.classes[cid];
+  if (!e || !e.ratio_ci || (e.ratio_ci[0] <= 1 && e.ratio_ci[1] >= 1)) return "";
+  return `<br>Doğrulama: model bu konuyu Fable'ın ${num(e.ratio, 2)} katı sayıyor; gerçek pay büyük olasılıkla daha ${e.ratio > 1 ? "düşük" : "yüksek"}.`;
+}
+function drawAudit() {
+  const box = $("s2audit");
+  if (!AUDIT) { box.innerHTML = ""; return; }
+  const S = AUDIT.studios.dream_minus_peak, n = AUDIT.sample.reviews;
+  const rows = D.classes.map((c) => ({ c, e: S[c.id], k: AUDIT.classes[c.id] })).filter((r) => r.e)
+    .sort((x, y) => Math.abs(y.e.diff_fable) - Math.abs(x.e.diff_fable));
+  const range = (e) => `${signed(e.diff_fable_ci[0])} … ${signed(e.diff_fable_ci[1])}`;
+  // The model is wrong about a difference when its value falls outside Fable's interval.
+  const wrong = rows.filter((r) => r.e.diff_model < r.e.diff_fable_ci[0] || r.e.diff_model > r.e.diff_fable_ci[1]);
+  const real = rows.filter((r) => r.e.fable_ci_excludes_zero);
+  let h = `<h3 style="margin:18px 0 4px;font-size:15px">Bu farklar doğru mu? Doğrulama örneklemi</h3>
+    <p class="note" style="margin-top:0">Dört oyunun son ${AUDIT.sample.window_days} gününden yıldıza bakılmadan rastgele ${num(n)} yorum çekildi ve Fable 5.2 ile ayrıca etiketlendi. Aşağıda aynı yorumlarda Fable'ın bulduğu fark ile modelin bulduğu fark yan yana. Bu örneklem ağırlıksızdır, bu yüzden sayılar yukarıdaki grafikle birebir aynı olmaz. Referans insan değil Fable'dır.</p>`;
+  if (wrong.length) h += `<div class="warn"><strong>Model şu konularda yanılıyor:</strong> ` + wrong.map((r) =>
+    `${r.c.label} (model ${signed(r.e.diff_model)} puan, Fable ${signed(r.e.diff_fable)} puan, aralık ${range(r.e)})`).join("; ") +
+    `. Yukarıdaki grafikte bu konuların farkına güvenmeyin.</div>`;
+  h += `<p class="note"><strong>Fable'a göre fark görülen konular</strong> (aralık sıfırı içermiyor): ` +
+    (real.length ? real.map((r) => `${r.c.label} ${signed(r.e.diff_fable)} puan`).join(", ") : "yok") + `.</p>`;
+  h += `<details><summary>Tablo olarak göster</summary><div class="scroll"><table><tr><th>Konu</th><th>Fable'a göre fark (Dream − Peak)</th><th>%95 aralık</th><th>Modele göre fark</th><th>Model / Fable sayım oranı</th></tr>` +
+    rows.map((r) => `<tr><td>${r.c.label}</td><td>${signed(r.e.diff_fable)}</td><td>${range(r.e)}</td><td>${signed(r.e.diff_model)}</td><td>${r.k.fable >= AUDIT.scores.min_support ? num(r.k.ratio, 2) : "örnek az"}</td></tr>`).join("") + `</table></div></details>`;
+  box.innerHTML = h;
+}
+
 /* ---------- 2. Dream vs Peak ---------- */
 function drawDumbbell() {
   const a = studioShares(studios["Dream Games"]), b = studioShares(studios["Peak"]);
-  const rows = D.classes.map((c) => ({ c, a: a.shares[c.id], b: b.shares[c.id] }))
+  // Per-game shares are drawn next to the studio means: with two games per studio, a studio
+  // "difference" can come from a single game, and the reader has to be able to see that.
+  const games = (name, s, c) => studios[name].map((g, i) => ({ title: gameById[g].title, p: s.parts[i].shares[c.id].p }));
+  const rows = D.classes.map((c) => ({ c, a: a.shares[c.id], b: b.shares[c.id],
+                                       ga: games("Dream Games", a, c), gb: games("Peak", b, c) }))
     .sort((x, y) => Math.abs(y.a.p - y.b.p) - Math.abs(x.a.p - x.b.p));
-  const max = niceMax(Math.max(...rows.map((r) => Math.max(r.a.hi, r.b.hi))));
+  const max = niceMax(Math.max(...rows.map((r) => Math.max(r.a.hi, r.b.hi, ...r.ga.map((g) => g.p), ...r.gb.map((g) => g.p)))));
   // Show the effective sample next to n: with recency weighting a game with thousands of old
   // reviews can rest on a few hundred recent ones, and the comparison is only as strong as that.
   const list = (name, s) => `<strong>${name}</strong>: ` + studios[name].map((g, i) =>
@@ -232,14 +274,19 @@ function drawDumbbell() {
   const box = $("dumb"); box.innerHTML = "";
   for (const r of rows) {
     const x = (v) => 100 * v / max, lo = Math.min(r.a.p, r.b.p), hi = Math.max(r.a.p, r.b.p), diff = r.a.p - r.b.p;
+    // Interval of the difference itself (the two studios are independent samples). Eyeballing
+    // whether two intervals overlap is stricter than this and easy to misread.
+    const half = 1.96 * Math.hypot(r.a.se, r.b.se), clear = Math.abs(diff) > half;
     const el = document.createElement("div"); el.className = "row";
     el.innerHTML = `<div class="lab">${r.c.label}</div><div class="track">
       <div class="link" style="left:${x(lo)}%;width:${x(hi - lo)}%"></div>
       <div class="ci plain" style="left:${x(r.a.lo)}%;width:${x(r.a.hi - r.a.lo)}%;top:5px"></div>
       <div class="ci plain" style="left:${x(r.b.lo)}%;width:${x(r.b.hi - r.b.lo)}%;top:11px;opacity:.3"></div>
+      ${r.ga.map((g) => `<div class="gdot a" style="left:${x(g.p)}%"></div>`).join("")}${r.gb.map((g) => `<div class="gdot b" style="left:${x(g.p)}%"></div>`).join("")}
       <div class="dot a" style="left:${x(r.a.p)}%"></div><div class="dot b" style="left:${x(r.b.p)}%"></div></div>
-      <div class="val">${diff >= 0 ? "+" : "−"}${num(Math.abs(100 * diff), 1)} puan</div>`;
-    bindTip(el, `<strong>${r.c.label}</strong><br>Dream Games: ${pct(r.a.p, 1)} (${pct(r.a.lo, 1)} – ${pct(r.a.hi, 1)})<br>Peak: ${pct(r.b.p, 1)} (${pct(r.b.lo, 1)} – ${pct(r.b.hi, 1)})<br>Fark (Dream − Peak): ${num(100 * diff, 1)} puan`);
+      <div class="val" style="${clear ? "color:var(--ink);font-weight:600" : "opacity:.55"}">${diff >= 0 ? "+" : "−"}${num(Math.abs(100 * diff), 1)} ± ${num(100 * half, 1)}</div>`;
+    bindTip(el, `<strong>${r.c.label}</strong><br>Dream Games: ${pct(r.a.p, 1)} (${pct(r.a.lo, 1)} – ${pct(r.a.hi, 1)})<br>Peak: ${pct(r.b.p, 1)} (${pct(r.b.lo, 1)} – ${pct(r.b.hi, 1)})<br>Fark (Dream − Peak): ${num(100 * diff, 1)} puan, %95 aralık ${num(100 * (diff - half), 1)} … ${num(100 * (diff + half), 1)}${clear ? "" : "<br>Aralık sıfırı içeriyor: fark var denemez."}<br>` +
+      [...r.ga, ...r.gb].map((g) => `${g.title}: ${pct(g.p, 1)}`).join(" · "));
     box.appendChild(el);
   }
 }
@@ -363,7 +410,7 @@ function chips(id, redraw) {
 }
 function drawAll() {
   $("halfVal").textContent = state.half + " gün";
-  drawBars(); drawDumbbell(); chips("s3games"); chips("s4games"); drawTrend(); drawHeat();
+  drawBars(); drawDumbbell(); drawAudit(); chips("s3games"); chips("s4games"); drawTrend(); drawHeat();
 }
 function init() {
   const total = D.games.reduce((a, g) => a + g.n, 0);
@@ -376,10 +423,12 @@ function init() {
   $("trendClass").innerHTML = D.classes.map((c) => `<option value="${c.id}">${c.label}</option>`).join("");
   $("method").innerHTML = [
     "Yalnızca Android: yorumlar Google Play'den, Türkçe (lang=tr) olarak toplandı. iOS yorumları yok.",
-    "Analiz 4 kelime ve üzeri yorumlarla yapıldı; daha kısa yorumlar kapsam dışı.",
+    "Analiz 4 kelime ve üzeri yorumlarla yapıldı; daha kısa yorumlar kapsam dışı. Bu kural Peak oyunlarında ham yorumların yaklaşık %58'ini, Dream Games oyunlarında yaklaşık %37'sini dışarıda bırakır (15 Kasım 2026 verisi), yani iki stüdyoda aynı kesit görülmez.",
+    "Sonuçlar oyuncuların tamamını değil, Android'de Türkçe yorum yazanları anlatır. Stüdyo karşılaştırması ikişer oyuna dayanır; stüdyolar hakkında genel bir yargı değildir.",
     "Etiketler bir modelin tahminidir (BERTurk; Fable 5.2'nin etiketlediği yorumlarla eğitildi). Oranlar model hatası için düzeltilmedi.",
     `Güncellik ağırlığı: w = 0,5 ^ (yaş / yarılanma). Ağırlık ay bazında uygulanır. Aylık trend ve yıldız tablosu ağırlıksızdır.`,
     "Etkin örneklem, ağırlıklandırma sonrası yorum sayısının karşılığıdır; güven aralıkları buna göre hesaplanır (Wilson).",
+    "Güven aralıkları yalnızca örnekleme belirsizliğini gösterir; modelin yanlış etiketlemesinden gelen hata bu aralıkların içinde değildir. Bu hata doğrulama örneklemiyle ayrıca ölçüldü (2. bölümün altı).",
     "Eğitimde 15'ten az örneği olan konu ve yön çiftleri \"Diğer\" içinde toplanır; bu yüzden bazı konuların övgü ya da istek yönü ayrı görünmez.",
   ].map((t) => `<li>${t}</li>`).join("");
   $("entity").onchange = (e) => { state.entity = e.target.value; state.sub = null; drawAll(); };

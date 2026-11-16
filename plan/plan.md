@@ -74,4 +74,5 @@ BERTurk'ü Okey altın setinde ölç. F1 ne kadar düşüyor, hangi kategoriler 
 - README'de belirtilecek notlar (yöntem ve sınırlılıklar bölümüne):
   - Analiz 4 kelime ve üzeri yorumlarla yapıldı; daha kısa yorumlar ("güzel oyun" gibi) kapsam dışı.
   - Altın set rastgele değil, yıldızlara dengeli seçildi (her yıldızdan eşit sayıda); bu yüzden altın setteki kategori dağılımı gerçek dağılımı yansıtmaz.
+  - Eğitim verisi uzun bir döneme yayıldığı için model yeni çıkan konuları (ör. sohbetin kapatılması) yanlış sınıflayabiliyor; güncel dönem için 533 yorumluk Fable denetimi referans alındı (`data/aggregates/audit_natural.json`).
 - README: en üstte tek cümlelik özet, 3 ana sayı, pano linki, yöntem, sınırlılıklar.

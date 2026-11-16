@@ -1,0 +1,533 @@
+{"review_id": "836135d1-a8b8-4486-990b-99acdfa65afe", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "9f243407-9b04-4a47-9770-c75bdf86631c", "game": "toy_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "a3016710-db7d-4ac9-972f-c564def080ec", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "e360108c-4b06-4545-860e-6eafb81a5426", "game": "toy_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "9d035ccd-0042-4ff0-9455-f3f39d90c053", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "9aa8357f-de13-4031-9772-c05bcd5288f4", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "8a041b96-a1e5-41ce-9b12-485d01cb495c", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "68a27d1e-cae2-4296-93fd-5a590332f9cc", "game": "toon_blast", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "f1258178-d5bc-48fb-9a67-1af8e8a4893b", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "78fa4aae-4fac-4551-ac5d-0da94ac692a5", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "14b12bfc-ccac-42e6-a8ed-15240469ff2a", "game": "toy_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "e169b402-5e22-401d-85d3-2d38cf4bda04", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_icerigi"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "c241e9e7-743d-45f0-8927-e6278a7dc07b", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "f37d8ecb-ad5c-497e-911c-923d4f918f62", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "357f55ba-961f-490d-b2d8-ffb06ded54fc", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "b525f691-93ef-4f4a-8228-6f19f2b96853", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "71db524f-de77-48b7-badb-c2889ebc37aa", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 1, "unsure": true}
+{"review_id": "41979a38-1f48-4485-89fd-10153ac733ec", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "f67fd076-c19a-4436-9905-c07516e48c36", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "c65710f4-3941-4a5d-a34a-c66bf0e6d05b", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "turnuva_etkinlik"}], "labeler": "fable-5.2", "batch": 1, "unsure": true}
+{"review_id": "02ac4b26-f194-4290-9283-8ac393c07ddd", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "f7df125a-3c6b-4bec-a3a4-fe6562bb0e39", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "49c588ec-7b06-42a4-bd33-301363bfa5b1", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "donma_kasma"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "65faf6b3-1aae-4716-b5b8-50c7769e620d", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 1, "unsure": true}
+{"review_id": "590c169d-e84f-40f8-90e3-c779a89003fc", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet", "sub": "gorsel_ses"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "aca6196a-ea09-4afa-8a2f-2b0a8b6abce4", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "oynanis_icerik", "pol": "sikayet", "sub": "sikici_tekrar"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "90b8c71c-0a0c-4421-8350-9c390c61550e", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "f19d9373-dabf-4393-b68d-672ec8576293", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "bcbcf7a0-1ae8-4237-ae4a-189185fd817a", "game": "toy_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "c0877128-0fc8-4705-ac46-929342dc1888", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "3f71099e-7fc0-4291-becc-7658a4f77d28", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "fb5a9c0c-7c95-4761-94f9-f92eaf34a9fd", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet", "sub": "sikici_tekrar"}, {"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "1502b2be-028d-4b21-b4de-18a9f44f3d3a", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "sikayet", "sub": "reklam_odulu"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "e96d6090-140f-4bfd-9282-11d65a725f8b", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ban"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "a34dc63b-7e59-4515-b631-feae2c8466dc", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "f2fcd6e0-98df-4e08-8bc0-a7d3bce6d6c2", "game": "toon_blast", "labels": [{"cat": "hesap_destek", "pol": "istek", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "b5234516-9160-47c4-92fb-f832f49d27c7", "game": "toy_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "8b4c1a77-a99f-4557-b70e-b97b162dd398", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "787b53dd-7d03-4097-a3ca-42075024406c", "game": "royal_match", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "0a0fbc4c-d8f4-427b-a87a-95d60b856c0e", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "c9ec2213-1b40-4b07-a783-dd364aa1155f", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "94c511f2-4450-474c-bebb-db95a624cdfd", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "c66512df-43da-47b5-b798-9fe9ee8e110d", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 1, "unsure": true}
+{"review_id": "e4c6d17c-a45d-4157-881b-694e3889cb21", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "fe944893-ef20-47aa-807f-de44f8c4c54e", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "b5bf437f-3f21-405c-8f67-f202bb08a013", "game": "toy_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "899c8582-e8be-4160-bfb6-4e97abd4d8ca", "game": "toon_blast", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "6a3edef3-1888-4f7e-b47b-cb6638c604a2", "game": "royal_match", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ban"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "d7d3f67e-e6bf-440f-83fc-983b72b8dfcb", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "ce239ce0-8d5c-450d-bdb2-621a1825e3be", "game": "royal_kingdom", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "6681c358-5ecf-46cc-bf1e-26bbee6d8942", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "6c4e57f6-a3a2-4978-b7db-d33b585730d9", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "b464b7ea-b925-4428-9281-541239b54d25", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "8f4f8474-d93d-4eb4-b009-4d5c9886fa53", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "f377804c-5d75-4e97-8409-ccc00655804e", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "52b3f3d0-edec-45aa-b47a-aeea04b1b0ee", "game": "royal_kingdom", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "3fde10d0-5681-41a5-a12a-ea38cdf317d7", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "6e9b056e-9be6-4ffe-bfb7-fb523d7e643c", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "turnuva_etkinlik"}], "labeler": "fable-5.2", "batch": 1, "unsure": true}
+{"review_id": "a6ef46b9-62ae-4ebc-a509-adcfe66ba829", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "7ea6c50f-b001-44ef-b657-755b630fd5b8", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "26cba381-77e1-4e81-abfa-48324d3f1ffb", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet", "sub": "sikici_tekrar"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "87db95d5-9d8d-410b-8704-d706fa04c387", "game": "toy_blast", "labels": [{"cat": "teknik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "257903ac-fb70-46d0-b96f-8fedfb09c513", "game": "toy_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "fd0f57e2-1b95-4e64-a011-699f6a3e51e7", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "cf21554c-3110-4f7c-ac7e-115c6079e91f", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "b671af34-9bb2-425d-bb5f-6fdfa9f22c0f", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "2ae4befd-66d6-49e8-946e-730c0d933e64", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}, {"cat": "etkinlik_sosyal", "pol": "ovgu", "sub": "turnuva_etkinlik"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "6bd75696-2478-487e-ab08-8fef93db42bf", "game": "royal_match", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}, {"cat": "teknik", "pol": "sikayet", "sub": "cevrimdisi"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "73fbe80a-7007-4104-9381-c76e2085010b", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 1, "unsure": true}
+{"review_id": "1426b73b-01d6-4265-b157-a43b6d5f8f9f", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "istek", "sub": "reklam_odulu"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "0e5ac00e-bb29-4332-b930-e990c0639c19", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "istek", "sub": "gorsel_ses"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "6c6998d5-d79b-4207-88b4-0adc30876132", "game": "royal_match", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "90c5a003-0328-4a9a-b0b9-d18d7246847b", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "f845044c-bad3-4381-9fc7-9c1f576bfec0", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet", "sub": "yeni_bolum"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "55cb7f1a-633f-4761-a936-6d036305bcda", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "81404bc2-9a40-4c43-a785-86acdec6e399", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "219175e8-f51b-46c5-a2ff-fd7b39f9cc8a", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "d46dde47-8d5e-4169-adb7-683ad686cdf6", "game": "royal_kingdom", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "9eb3ed3f-2058-4f5e-84b6-ce91f22115bf", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "1c2414c9-0cb9-44a3-bb0d-f98892159891", "game": "royal_kingdom", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "a8cf45fc-7e27-47c9-b8c9-f62fd866ccee", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "49bb6023-cd77-4782-bfb6-fbb1994fe7cb", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "4837b30f-c213-4a72-bb97-1fc9df179f8b", "game": "royal_match", "labels": [{"cat": "genel", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "db064d3f-2534-400f-9d32-112da4ccd767", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}, {"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "8586bd7a-5b85-44e6-946a-0edd91849062", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "b344f6d0-7dd3-4384-9d06-eb59f48be921", "game": "toy_blast", "labels": [{"cat": "hesap_destek", "pol": "istek"}], "labeler": "fable-5.2", "batch": 1, "unsure": true}
+{"review_id": "15e8ae55-d71d-4d73-9cf3-1e21a1f84500", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "fe325485-7ac4-49e5-9850-b08ea0582b78", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet"}, {"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "7d41c300-8ac1-46ad-9bb0-ea326ff50998", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "odul_hatasi"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "2f3147e0-3a62-444a-8ceb-5a279b0f8b79", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "fiyat_pahali"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "151842d7-7009-4e76-8cb4-2ce95e7ca0d7", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "336929cd-245c-4154-a084-578c78351131", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "7d94e539-cf61-4059-ab3c-f5e0b046d62c", "game": "toy_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "odeme_sorunu"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "517737e5-e488-47ea-9bbd-cae1b5aee855", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "istek"}], "labeler": "fable-5.2", "batch": 1, "unsure": true}
+{"review_id": "e7e1242c-b1b4-4ff2-ade0-a5d10439263b", "game": "royal_match", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "45a2540c-71d9-4352-8e26-b192de3584fd", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "4df688cc-dad9-4e8b-863d-600138f16e90", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "bcaa15c9-8c2b-4bbf-945a-19b2f47cec88", "game": "toy_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "22c49691-f6c1-4e7f-9dd5-39173fc72be0", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}, {"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 1}
+{"review_id": "b8ef1ee1-be15-4a92-a090-1351cade8a5c", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 1, "unsure": true}
+{"review_id": "1140319b-4b26-491c-992b-d65dc7ff5ba2", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "63cdf5b2-4e43-489f-8c0a-757dbcbe55a1", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "aa27e0fb-d613-4e3c-aa84-221a87615de1", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "cc2d3aaf-2123-4f0a-801f-1baf59e2dc0c", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "df1950ee-f335-42da-9b92-7b871cfe2039", "game": "toy_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "d5b66491-a53a-49a5-931f-05619d9059e3", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet", "sub": "sikici_tekrar"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "6cb2be44-f99f-40df-8036-d7d2a2fb0702", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "2c7eecab-9e2f-4bbd-b942-782818543994", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "oynanis_icerik", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "671b00c4-403f-49d0-855f-dc3c939524dd", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "ca83a340-1db2-40ee-b1ad-548f8f38c6d8", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "06c09828-ea94-4b23-b9b6-82ef6a368d11", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "7b89981c-6466-4eb0-9f7e-5014d625c3d2", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "fiyat_pahali"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "6f869e78-3b9d-4921-b411-8312fc138c45", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "64906ddf-0d2f-41ab-9fb8-0af74b1552d7", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "bd6b46ed-9137-4ce7-a8d1-250967e46cfb", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "2b8ed11f-2a1d-4e6c-988a-8a8a0e9aeadd", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "ac3ecea3-cebe-4dcb-a8a6-ccae9c823f39", "game": "toon_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "odeme_sorunu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "896cb27c-1956-46d5-99c9-ff673c0f5f29", "game": "toy_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "7390dba8-063c-4ca1-90f4-c0f00257770f", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "d424bfc9-8e8a-4340-9e53-017027263bee", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "c1a96601-9564-4c82-a215-d083c6485d40", "game": "toy_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "donma_kasma"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "f150f7bb-f4e6-4ace-9af0-f08aba3ecae9", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "ebc682df-46d5-41c7-afb6-087afae78b7f", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "ebd7b52d-1a4c-4575-815a-567ced29ea01", "game": "toon_blast", "labels": [{"cat": "diger", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "6807838c-0cde-46e9-82eb-c4c3b0dc08c0", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "018097b3-8499-453c-97d4-23eafeafc636", "game": "toy_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "5dcb2c71-d8be-4680-ac29-1cea914383b4", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet", "sub": "sikici_tekrar"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "24b959b7-6686-45bb-9e03-a8691e8d6c5c", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "59bafa9d-6934-45d9-a051-52eb0f14e320", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "a9326cba-a99e-4261-aef6-727e770f4c48", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "fe051fc6-81cc-4d5e-bc09-ee470f9d8e20", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "4d9f0ac6-1d2f-40e0-836b-d201a8894cfc", "game": "royal_kingdom", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "2a829ac0-6642-4124-9632-ee9ad59c0d3c", "game": "toy_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "a558681d-9c1c-4b3d-a9f0-5ed62984eef2", "game": "toy_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 2, "unsure": true}
+{"review_id": "f4b31ecc-209b-4b2e-995f-43572060f51c", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "26b81cd5-a768-41ad-b796-edcba35ce965", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "df076437-e7f8-4c23-9445-f0e9ab319bd8", "game": "royal_match", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "hesap_destek", "pol": "sikayet", "sub": "odeme_sorunu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "18c57180-3fd4-4065-9506-32350adb4421", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "5159c10e-4c58-4f5d-9392-f24f848ff9ae", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "09b095aa-3af8-4c0b-80bb-62f66881403b", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "b7b83a3d-ebc5-4a8f-badd-29c8578d0b45", "game": "toy_blast", "labels": [{"cat": "can_enerji", "pol": "sikayet", "sub": "bekleme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "d9306aad-4504-4059-a73f-33e084043e54", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "80250e4f-6479-48b6-9ffc-cc55c2de25c6", "game": "toy_blast", "labels": [{"cat": "diger", "pol": "istek"}], "labeler": "fable-5.2", "batch": 2, "unsure": true}
+{"review_id": "d38789b9-e517-4036-a2f9-5e06d0a29413", "game": "toon_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "afd5fb15-f8cd-45be-8b30-c95ded55b990", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "c0959010-c915-4b71-aa29-6b2c4d9ee6c8", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "c7745112-1d74-450b-bad4-27849dd75d55", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}, {"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "monetizasyon", "pol": "ovgu", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "bcd970d6-36e4-4eb7-918e-39ff177638f8", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "9712924f-fc22-4c57-87a1-2ff17a9c1112", "game": "toy_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}, {"cat": "can_enerji", "pol": "sikayet", "sub": "bekleme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "87a6f7dc-9212-4573-9ab4-9ac8824fb883", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "sikayet", "sub": "cok_sik"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "f5375d97-4b36-4659-9159-d48be63a101a", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "347e3808-e795-40c7-89f5-76c7f5ceda28", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "57609181-0f46-45db-950c-784d2aea1d47", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "40e98b26-f2d8-4351-a4bb-9f55600f85ca", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}, {"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "0a8b6814-2ece-4fd1-b8e9-5abcca67cdc3", "game": "royal_match", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "6ab3b1d1-89e6-47a8-b5cc-40037667972b", "game": "royal_match", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ban"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "1b3e96f2-e01c-4a59-b970-b17395c93940", "game": "royal_kingdom", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "7a57d235-bf7e-4cf8-ab21-5832de712217", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "d5e9387b-e8d3-4013-b24e-eabe51b3f158", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "odul_hatasi"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "3151bfba-b9f5-476f-a905-0fb7a4657015", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "962349d9-1949-49ee-b87e-33f4de07113f", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "19a53a2d-0334-4b5c-ae6f-b222e0918d5f", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "9c4e940e-3427-41e8-8611-4df60155148a", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "cdb847dc-82d5-4d4b-b98b-7b71fd6b2006", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2, "unsure": true}
+{"review_id": "2a804f52-c042-4701-8572-bcb5535cf10a", "game": "royal_match", "labels": [{"cat": "genel", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "a954ef90-8bbf-4a08-a8fa-b280d3d1ef81", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "66d930b2-071d-484e-bb72-7642f466df76", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "e56c523d-905d-46f6-b1a4-1bbfc115c55c", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "cbb96236-d2f2-4e9f-8dda-98c69766ec3b", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "ebe3c2d0-c29a-487a-9efa-5d3f4d3e54fa", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "fiyat_pahali"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "8d909c8e-b5df-4cf9-9fff-f29a9634fefb", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "2f8bacc4-d300-4b36-9360-7643519138c4", "game": "royal_kingdom", "labels": [{"cat": "teknik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2, "unsure": true}
+{"review_id": "4c63ded1-a59a-4166-a5a7-6357859957e6", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "fc8c5841-9d29-4063-ad33-d68a2f47a0e6", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet"}, {"cat": "can_enerji", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "762d71c1-1181-49fa-a6d4-06053bcc47d1", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "0e1b3619-63ab-43ce-9df2-099801dd61a9", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "2597ab88-7532-4561-85b8-16c0bb4b22c7", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "b03799e4-d135-42d0-9e08-acf26f5f980d", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "fiyat_pahali"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "265923c8-91ca-4f9c-9c7a-254db4ddf2e5", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "49094a02-e69a-4a34-8a9b-740cf7ab70a7", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "48768057-2ce0-4cf2-acc1-dbc6fe8981bd", "game": "royal_kingdom", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "90fe13ba-dc98-4151-8314-b14e0fcdbc53", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "a14ca3fb-2261-4343-bd4d-7d5456896568", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "46a3fbd3-c72c-4dcf-90ab-583b2d36a327", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "c568a0bc-cd19-4391-8263-a7ea9ce326f6", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "istek", "sub": "ozellik_istegi"}], "labeler": "fable-5.2", "batch": 2, "unsure": true}
+{"review_id": "b17f1f15-a892-406f-b9d2-40b1235bfa5c", "game": "royal_kingdom", "labels": [{"cat": "etkinlik_sosyal", "pol": "istek"}], "labeler": "fable-5.2", "batch": 2, "unsure": true}
+{"review_id": "ebf4594b-c312-4c09-adc4-6fbc8f7bc253", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "348c2ead-8cd5-48c3-96f9-0929a1d2eea0", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "6db4f21b-c5b6-4139-8e29-0043588bc3e3", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "c99ef83b-b673-4bfd-b118-bb8690a83107", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "c9c2700b-5771-49fe-af56-225ac30365a2", "game": "toon_blast", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "etkinlik_sosyal", "pol": "ovgu", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "8963326f-be4b-412c-873a-17a4333efd0e", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "c874c221-d8f8-4c9c-9bf0-0a0ad0706a0e", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "9b648f7f-8539-4b1e-bab9-b339bd1426e0", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "3cbc6a06-93d5-4870-b266-277eaba0798d", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "a5d47800-5ad5-4cb8-90d5-418fe37b4671", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "dec4d9b5-2bfe-4b76-a261-c23a4a0e0adf", "game": "royal_kingdom", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "d2edab1f-4409-4a1c-9777-f2af6844131a", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}, {"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "teknik", "pol": "ovgu", "sub": "cevrimdisi"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "4f7fc690-b445-4207-9373-70be6d930d0a", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "3da1a423-5c54-4308-aaef-404949dbbe8b", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 2}
+{"review_id": "f959a2c1-573e-4ce7-b33a-22c6841f060a", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "869bb2be-f114-43dc-8910-c89c1060574a", "game": "toy_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "3d137439-b31c-414e-9093-e89cf664b3e6", "game": "royal_match", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "odeme_sorunu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "1d24f2d4-958f-4d7f-8956-0d0d428b52d1", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "odul_hatasi"}], "labeler": "fable-5.2", "batch": 3, "unsure": true}
+{"review_id": "78ad4416-5a57-467d-ab1c-b9d5f712af0e", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "828a866b-fb3f-4d7f-90f7-530ccbe13fb1", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "0c67b947-a327-4616-b25a-bf16ea60c31e", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ban"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "69c39b21-5ee4-4ee2-9e0d-eae364fb7baf", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "733c3bb4-bb2e-487e-be1a-98e0a5266909", "game": "toy_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "ceb51e78-eaea-4d4c-8b7b-c9d168a1f3de", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "d9303ce7-218f-4924-80f5-128d3703cefb", "game": "royal_kingdom", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "cfab84d0-16fb-4070-9587-1e9615d7a407", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "odul_hatasi"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "9d50a452-ba6d-41d4-9134-6a03ce56a2e7", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "0823cd39-bad3-4bbb-b495-c8ae92ce12e4", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "4928c841-0b3b-4a55-ba5b-028b564ad2ef", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "f4bcfacb-57f4-4822-a88c-02fcd9932f9b", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "5d9dcfe9-8644-4b6b-88bd-a8814810ae3b", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "75329df3-d93d-4549-874a-77d64425d999", "game": "royal_match", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ban"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "630dc230-2677-4ac5-a494-0d7117a8e4c2", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu"}, {"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "60abfa3a-ef1f-4ff1-b2df-80052e06870b", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "5f5363bd-cccb-49be-9bab-3c02a3728ab2", "game": "royal_kingdom", "labels": [{"cat": "diger", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3, "unsure": true}
+{"review_id": "7f2bc2de-0bca-4ac7-aedf-1ee1814122af", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "4166cb73-426d-46ca-93c8-875420edff19", "game": "royal_kingdom", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "7b22929c-7ae4-4ed5-8c1f-7431468ceeba", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "226163e6-fbae-48c8-aa9e-40a8c80fcf07", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "378dbd70-5b4b-4a6a-a327-c704d1af6c3e", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "5c67c99a-6d6d-4459-be57-fc9e639a392e", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 3, "unsure": true}
+{"review_id": "f4e22450-85bf-46c2-846f-3508b45a6819", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "ae549c6f-ab78-448a-8097-cf72ec612778", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 3, "unsure": true}
+{"review_id": "8eba5aea-4298-4d55-9bce-36a82904f6e0", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "7f67d8d8-221d-4c3e-8683-61c4414c3766", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "808c5921-029e-4bc4-af56-63c037595255", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "dafc8bc5-e5d5-4248-8cd8-83208c1b7960", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "ec5d721a-3c0e-4913-a14b-11cd2859a8f1", "game": "royal_kingdom", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "0cd0a040-81ba-4ce9-9518-74ed306e9660", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "istek", "sub": "turnuva_etkinlik"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "fiyat_pahali"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "99fd0200-d1a2-4d4d-a717-9319d406fc93", "game": "toy_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "4fecbe67-b190-4daa-b494-023ec353e4e3", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "486cca0c-911b-4a29-9100-a8fa33b0fd73", "game": "royal_match", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "dff86bb9-5217-4fae-b718-667e578194f0", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "cihaz_uyum"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "bdb2d70b-91f5-4855-b4e6-edf095d551b1", "game": "royal_kingdom", "labels": [{"cat": "can_enerji", "pol": "sikayet", "sub": "bekleme"}, {"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "de7e813a-b9cf-49b6-b810-a6193a800d2c", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "3da9f3b8-8704-4c65-bbcc-02ab962a6f71", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "f15caaf0-16b5-428e-aa51-7557ed7755c3", "game": "toon_blast", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "3c384b2f-1416-4e5e-ad89-49fff98f8100", "game": "royal_match", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "47077f2f-4cd6-4f10-99ad-bcb9b140fe2a", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "eeea05ed-6068-437c-8886-4ecc98d6d250", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}, {"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "f782469f-07e3-4a74-9190-f6b1b5a217f1", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3, "unsure": true}
+{"review_id": "95a8d69a-50d5-4590-9f73-25c3954b473a", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "2a1434eb-6243-4d48-8b74-b344f9bfab33", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "6af792c5-1a31-4af7-ab0d-15d0db67e40a", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "3eb20e1f-2a56-4aca-8aae-254d4f0a8786", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "f83bab82-5698-4745-90d4-25fd19c272a1", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "7dbfb599-9ae5-4b2c-82ac-660b767506d1", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "aa4aadd2-c6f7-4a07-8774-e406c42b830f", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}, {"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "turnuva_etkinlik"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "c4f94697-fbc7-449f-a421-80886b686f8f", "game": "toy_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "turnuva_etkinlik"}, {"cat": "oynanis_icerik", "pol": "sikayet", "sub": "sikici_tekrar"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "bd7a22ab-3745-49ab-b120-781ffa299e91", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "f2c8d850-616a-429a-9479-a19aae11bb9a", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "baf78b5c-9e94-4955-9be9-1e01cdf14781", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "b368e3e4-d533-42e6-84d4-396e4ea72188", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "a41f8979-0e00-4c82-af5c-2821bc446ddd", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "9b3a53ca-7459-4d42-b3fd-4a973ee325dd", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "c53eecff-ef6a-47f9-be00-570642721fd1", "game": "royal_kingdom", "labels": [{"cat": "diger", "pol": "istek"}], "labeler": "fable-5.2", "batch": 3, "unsure": true}
+{"review_id": "60b57e8d-cc34-459c-bb47-b5a655eab0bc", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "05a7efd8-f505-407a-90e4-04969f3a1665", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "c8172140-3c50-4a71-9019-7f66ec006e2f", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "istek", "sub": "yeni_bolum"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "c70d7d3d-6d1a-4653-88cb-cd4cfecd068c", "game": "royal_kingdom", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "b9e52fba-03bd-4f2e-9104-a13deb10e391", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "f67244c2-bab7-4e8a-a075-fa9f42b30ce9", "game": "royal_kingdom", "labels": [{"cat": "can_enerji", "pol": "sikayet", "sub": "sinirsiz_can"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "b895b5fb-6eda-4340-8848-5e250748a722", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "194f3e98-214c-4d43-894d-295d6f52e274", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "2f9a037f-8ec9-4330-8aec-7663fb6d695d", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "b70e14fe-db83-4cb9-9416-9e3045c56fdd", "game": "toon_blast", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}, {"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "74599676-b298-423c-97c5-c2f7544dcda9", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "09833bec-1b7c-491f-8f93-78e67a303447", "game": "toon_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "bedea619-afa7-4a75-9cfe-bfa2c0ad2ec7", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "6812b1a4-640f-4ad9-af49-43bfeac44b4c", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}, {"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "651bbbd0-bacc-49ba-acc4-a2f6bf89e515", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "de4792c2-0513-4b0e-8225-5c15c05855cb", "game": "toon_blast", "labels": [{"cat": "hesap_destek", "pol": "istek"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "907075c7-b6d1-41f5-9e28-61d7d20bc3a6", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "4d5e79e8-7ca2-4d65-8fde-16e951c27037", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3, "unsure": true}
+{"review_id": "34db27f7-258f-4b4c-9687-747b90993d79", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "3538ce0e-c72d-4ee6-a343-e4c03f207428", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "odul_hatasi"}], "labeler": "fable-5.2", "batch": 3, "unsure": true}
+{"review_id": "7149a026-17bf-45e4-93f0-9918ed4995ae", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "5958a1ad-218f-4f2a-946a-ed6ea2eb6316", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 3, "unsure": true}
+{"review_id": "2ed5c77c-638d-4ed2-ac08-48668e36b45f", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}, {"cat": "can_enerji", "pol": "sikayet", "sub": "can_az"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "2c969e5d-ff80-4d84-add2-ec7785dccfe3", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "ce173cc7-099b-4feb-b638-7b5a74853b3a", "game": "toy_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "54b17c7a-d06a-4a99-8dba-edf9bedba678", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "2e5affcb-b60a-4a15-81b1-3000a13ea2dc", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet", "sub": "gorsel_ses"}], "labeler": "fable-5.2", "batch": 3, "unsure": true}
+{"review_id": "74f5e3d1-9d0e-4270-8f8a-9be77d93a063", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 3, "unsure": true}
+{"review_id": "0e649cca-e9f0-42ed-a99e-2a7be222e337", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "e3864c2d-50bb-41d1-aacd-862703d1d27f", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "ef6a1abe-0432-43ea-a44c-1b103403424e", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "21a80b3f-45ba-4350-8d44-725fbcb2d8a2", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "53d635e9-cfe8-44eb-b5bd-06df96b39eb6", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "97db1bb9-a3d7-4f73-8158-bb3ae4b42f24", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "fiyat_pahali"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "ef03a810-8563-456d-a23c-bc1eaa1fb3e4", "game": "toon_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "99ef6adb-1c5c-40c4-ae42-4ddf84fde97a", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "1add968b-b0d0-4f05-bc51-ce1f5b3db83c", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "c3a48117-255c-4a13-999c-ed97c58a63cf", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "ovgu", "sub": "cevrimdisi"}], "labeler": "fable-5.2", "batch": 3}
+{"review_id": "1193f6d8-96c9-46e4-95a8-90589bac05ec", "game": "royal_match", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ban"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "48318669-77f2-4583-8373-6bb33d197a34", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "0aafc9e1-7c01-4232-85c7-10a600e4dc16", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "648cab29-45c8-45d1-86f0-c03b5f844602", "game": "toy_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "turnuva_etkinlik"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "f82efe30-2064-4871-b4d2-30be713aa2f9", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "1ed7eea7-1650-4b2a-ab3a-c0e81b4d5bbb", "game": "royal_match", "labels": [{"cat": "diger", "pol": "istek"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "67155bef-be72-4606-aae7-89a94d4e76db", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet", "sub": "yeni_bolum"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "8f1f2830-404e-4f41-9e02-ec6cbb003efd", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "04098723-dc90-4026-8c9e-e45e15fe7de1", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4, "unsure": true}
+{"review_id": "b48c5a76-5e3d-469e-9142-6f2e6bf5e530", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "30a50a00-cf28-44b1-86dd-3b2071775198", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}, {"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "8cee3972-b718-4304-9e6f-af2e2d66ce0a", "game": "toon_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "odeme_sorunu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "95932f6d-dc62-4019-bb7f-2012e9136285", "game": "toon_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "688210dd-54af-4802-87db-858712c4ee39", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "4c73e41b-6986-4917-84d3-238dfdecb2e5", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "36eac963-3afe-47bc-b15b-41bcc5415a7c", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "2b8e9df1-b442-4a79-b2c9-f49eefcf502e", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "cihaz_uyum"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "3d624f96-47d8-4da7-8601-a68bc389706c", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "3b352087-a4c3-4e8e-ae33-b7b5cf975dee", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4, "unsure": true}
+{"review_id": "266dc45b-5966-41f8-b1fb-021a98f1d30c", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "1df84d28-5e75-4e2a-ac4a-5152afe40c81", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "8d86bf22-9a7d-45ff-85b8-a5de3d5c5bc7", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "cihaz_uyum"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "2f1859bc-3b34-4082-b472-849ae58d52bc", "game": "royal_kingdom", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "9da155c9-b530-483b-ba9a-13d5fb902783", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "c4866db0-fb99-494b-adba-ad5e5810d8df", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 4, "unsure": true}
+{"review_id": "8e3ce307-d7d6-4ed0-922a-78347d0c7cfb", "game": "toy_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "fiyat_pahali"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "6fadd46a-9e60-48aa-90bd-e9274cb1120b", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "701d3475-b78b-48ae-9075-e4d7b7a72893", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "3586ff92-dc36-4657-869d-1040ce045a13", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "803e3971-9f8e-40b5-8cbc-f09121727bba", "game": "royal_match", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "d3d53bcb-9013-4f0b-937d-2a9b0402199c", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "0ec9431f-83a7-47bd-a024-a33b740cb556", "game": "royal_kingdom", "labels": [{"cat": "diger", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4, "unsure": true}
+{"review_id": "9c6fe8cd-c557-470c-bddf-6f4c65dd88ff", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "sikayet", "sub": "reklam_odulu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "a4dde56b-7196-4b91-b718-ea502f3fc89e", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "dc702e6f-5c90-4f31-83cb-bcec5a6219a5", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "odul_hatasi"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "6feeb157-a314-47cf-8be8-7c46d702479b", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "1137a4ca-b537-44f8-90c8-786bd9a5cae8", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4, "unsure": true}
+{"review_id": "6adb9e8f-5b5d-4204-95a7-eb3070987527", "game": "toy_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "596620fa-813d-4402-b19f-36b090c909b6", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "7f75ae11-7fc1-4df0-a338-2086105e33f3", "game": "royal_match", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "3d8e78b0-ba88-418f-9284-77c7b91e78af", "game": "toy_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "eb203ec3-2c33-4ac0-b9ce-97932444a4fe", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "cc74f074-2b6d-4087-8b96-633a1fb63e5c", "game": "toy_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "43815c7b-afdc-448e-b1b0-b639bda97778", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "5f58f07e-dc61-44c2-973f-60cf9aaeb111", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "0951719a-eb67-4dc2-9251-781becc03d64", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "cihaz_uyum"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "6e819450-2159-4df7-a167-122ac6ad9ffd", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "75f98b3b-92cf-4a0b-a683-2e5e931a6e6f", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet", "sub": "sikici_tekrar"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "fiyat_pahali"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "d1a36c97-7510-4fa0-ae47-e3f82ebc798f", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "0bc93abc-5898-4b98-beec-ce67d468f571", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "1dd47bba-de8a-4b6f-8a6b-4f435b9abd98", "game": "toy_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "55976409-deec-4173-ad7c-866f89ac851b", "game": "royal_match", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ban"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "be2717d5-6d8f-4f9c-a13f-f9e8ad026cb9", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "1e8d51f0-7340-46c0-8b33-0978481bdc4c", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 4, "unsure": true}
+{"review_id": "e2415301-ea77-415b-8d4e-5337c2b77c92", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}, {"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "can_enerji", "pol": "ovgu", "sub": "bekleme"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "759ccdd6-673a-4f2c-95e2-34c33a3c0406", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "7cddca78-2365-4046-8e8f-7e910295828d", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "5ee119d6-84cf-43f3-a2e8-46d8f571357b", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "6bb11a62-7a7b-4fee-b887-1406af7eb7a7", "game": "royal_match", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "c667c5eb-6a8f-4e4b-a0ba-3f8530fcd760", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "5a586d00-16e0-4165-96fe-f587c37ab75a", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "2355e8f9-ea9e-4e79-ae88-dd67dacf0e0d", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "de8b618f-cf0b-4e2e-9df7-e7eaf76ec53e", "game": "royal_match", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "odeme_sorunu"}], "labeler": "fable-5.2", "batch": 4, "unsure": true}
+{"review_id": "a198aa58-b6ab-4650-b63f-67b0925b5a14", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "donma_kasma"}, {"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "ad10bc02-7906-45ea-81dd-4a12f2f88f1f", "game": "toon_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ban"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "895a587c-8648-4f41-bee1-1c9ac12cafaf", "game": "royal_kingdom", "labels": [{"cat": "zorluk_adalet", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "d68d868d-6776-4b77-8d0c-46887a4e2471", "game": "royal_match", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "4bffa472-af6c-4913-ac61-55a8d0f7476c", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "023fbc2c-47e5-4f9f-9720-e5ca3c4a42d2", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "sikayet", "sub": "kapanmiyor"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "4367bc56-f8d4-41ed-bf49-d631055cf810", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 4, "unsure": true}
+{"review_id": "feaada60-ab89-42a1-acfc-1eb87f2c6b9e", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "31296919-69b2-4358-8d18-1f446d633dbd", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "b935bad1-ca64-4370-a2c1-f3fb78f35be6", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "b22ed94e-ffec-455b-aca6-8f44567d7946", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "9beea74f-822d-4ff7-9cfe-f64338289319", "game": "toy_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "0f72775c-d968-4c94-9bfa-4de994f098ce", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "76e73c53-aa2c-40bb-9818-a11ae0e1344e", "game": "royal_kingdom", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "fbb2a679-4ce6-4be4-85e5-0619cc3ff134", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "e4436786-c6ef-4476-8d40-1f17ad3b18bc", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "d29884d3-aaf9-4d24-af07-64f7c411ef14", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "556337fd-2809-45c3-860f-4e6bce002a55", "game": "toy_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "donma_kasma"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "1a7477be-fe35-4b41-bede-c8e6f6099610", "game": "royal_match", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "turnuva_etkinlik"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "bad9ad92-ef31-4686-b325-48584df75b74", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "ef6772ef-c1bf-450b-ac1a-e6c73046807d", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "52dc7041-6a55-4e29-bfc0-6c50f99a0e52", "game": "royal_match", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "275d7673-1446-4266-88b3-85edd63d39e7", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "2b19552c-786d-43b8-90e0-08092a456747", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet", "sub": "sikici_tekrar"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "7453d7d5-ef02-4269-8d0a-a6f70b05902a", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "ee446f8a-20e4-4776-a889-2d0d2c93075b", "game": "toy_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}, {"cat": "can_enerji", "pol": "sikayet", "sub": "bekleme"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "e1df4268-fbf0-4fe6-baf2-25ed11abd89a", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "8d98940e-1bbb-4783-8c77-0410f0859974", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 4, "unsure": true}
+{"review_id": "f3813aa4-315c-438e-9a4f-559a950faaa4", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "1d6e987d-54f1-4d22-a545-9bf6a4a4dd63", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "a3e5c179-689b-4eed-b65e-c1d87c5523d1", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "cihaz_uyum"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "a0cd0376-6cb8-4db6-9c67-e3caf3c59e0b", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "306a2c5e-069a-41ad-81b3-005931eb35d5", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "ea3d0af4-45a3-4704-9f00-18e9ce10ce7a", "game": "royal_kingdom", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}, {"cat": "can_enerji", "pol": "sikayet", "sub": "can_az"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "09beb96b-1fc2-4150-8a90-c1028596ba99", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "53b4d67d-6c57-4a68-b124-f2587952ce15", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "odeme_sorunu"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "e817102b-020a-4331-a332-0ef58fcb5da7", "game": "toy_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 4}
+{"review_id": "29500cc5-1178-4d93-a731-fe3bd6b4892f", "game": "royal_match", "labels": [{"cat": "can_enerji", "pol": "sikayet", "sub": "bekleme"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "a502857a-7c2b-46f2-9bbd-a636a82daa7f", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "693edfd1-3cdb-44c3-adf6-97398e56aa77", "game": "royal_kingdom", "labels": [{"cat": "zorluk_adalet", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "c110d19b-6019-4b6b-a310-388e8cf36ae5", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ban"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "ca408e74-c561-4bc2-b120-d98f2bb77b1b", "game": "toon_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "odeme_sorunu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "2d5c9c01-2d49-4963-9e45-071aa2a85b45", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "984af2f9-25bd-4359-987b-074da2ed9068", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ban"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "01035f22-7a46-43b3-a7b1-7ddccde7f97d", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "fiyat_pahali"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "9dab9dc4-e616-4303-8083-a9e68d1933af", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "cb6f4446-ecdc-46e8-b1a3-957791825e90", "game": "royal_match", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "turnuva_etkinlik"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "e310476b-a2ea-497f-bb28-8a5d4c863197", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 5, "unsure": true}
+{"review_id": "81dbcc32-75ba-4f9d-a6a3-a56c2a186997", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "cihaz_uyum"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "c67296a0-3bff-43af-8825-dedf1694fe17", "game": "royal_match", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "765e3dd3-a16f-441e-86af-2e080ed476f9", "game": "toy_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "cihaz_uyum"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "1848a2d7-8ca1-4777-b353-eb2572de37bb", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "b85d01a9-1917-464c-b8af-edcb03863cc7", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "55423132-1c47-439c-98bb-5bcff9b326ed", "game": "toy_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}, {"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "6a15c1ad-68ab-44a2-8fff-a889e878f11a", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "989d226f-f5d0-4c2e-97d3-064d6cd4b368", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "f38d29dd-1ace-4525-88d8-adf27471d4d1", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "fiyat_pahali"}, {"cat": "zorluk_adalet", "pol": "istek", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "f0600be6-3487-430f-afea-f57125af3584", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "75e40373-9f69-4760-bc0c-befabbd62d56", "game": "royal_match", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "79c85cf3-b7dc-4665-a3ff-2625a38214b0", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "ovgu", "sub": "turnuva_etkinlik"}, {"cat": "zorluk_adalet", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "abd7ad87-9ad9-4c2c-9fb3-696c1f937299", "game": "toy_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "dac90b88-4f59-493b-a6c6-ccd8a9603428", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}, {"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "ce890d15-4cf0-4152-a23d-692f2db078ee", "game": "royal_kingdom", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "oyuncu_davranisi"}, {"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "5490c573-dc60-43d0-bcd0-d7328b6307b5", "game": "toon_blast", "labels": [{"cat": "can_enerji", "pol": "sikayet", "sub": "can_az"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "fiyat_pahali"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "36408b99-e2eb-410d-ab3d-55c4cbb16fed", "game": "royal_kingdom", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "f6e245c7-d934-40fb-b17b-751ce8dd649a", "game": "toy_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "405417a5-38dd-4a14-92ce-4d5ea0831186", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "c140d225-4953-4e51-a5e8-b53431ce95b4", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}, {"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "19e488dd-ce6f-4f34-a2c6-9bfb182d5cc4", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "2433b80a-7a87-4238-af2a-002797aff5b2", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "776f1c00-77e6-482a-b764-1988257b6c32", "game": "royal_kingdom", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "f9a569cf-92df-4ed2-a4c6-413e9b8c5ce5", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "c359c22c-ded5-40ff-be0a-d9c6ffea0040", "game": "toy_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "a0d38154-a069-4531-89f4-9810aabba62a", "game": "royal_kingdom", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "bbf25d6d-44be-4f79-a0b7-2d9bc3159f6c", "game": "toy_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "80f214e6-a40a-4d7c-b837-07a8ffaf22a3", "game": "toy_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "donma_kasma"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "a797363e-c0cb-46ed-a864-2b50192d41c1", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "4138c50c-3667-4d5d-8e9e-d58dc2ec3f4f", "game": "toon_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "2197cc7c-a9f4-4f63-8ffe-0d98696c7b6f", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ban"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "501efb28-89e1-4105-90f2-f5164b598bf8", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "819f214c-d747-4b22-9db7-6fee64e3a303", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "068e6f72-7589-43d1-8872-985ae19d9849", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "618ddf75-f457-4f3e-a46b-bc2999dd8be9", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "dec1e342-afc1-4cdd-ac19-d0b964af8579", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "fa13d64a-eaa2-4e2d-9d89-312e4bea154a", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "2682f8a5-b91c-44bf-8bce-713a3e1cc9c8", "game": "toon_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "109dda9a-4d9f-4386-9ec9-b25b771f5cda", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}, {"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "19c05dd1-676f-4351-acc7-d834918040bd", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 5, "unsure": true}
+{"review_id": "f217d3aa-34bb-48ca-9f51-73644bffd875", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 5, "unsure": true}
+{"review_id": "63c5e07b-dbd1-443e-a394-e31247e87900", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}, {"cat": "teknik", "pol": "ovgu", "sub": "cevrimdisi"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "3f2b0d5c-a3e8-4cc1-a7e2-5bf622d35ff6", "game": "royal_match", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "8c1f584e-babb-40e7-8b1d-5cd58c6c10d1", "game": "toy_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}, {"cat": "teknik", "pol": "sikayet", "sub": "odul_hatasi"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "b8405662-997c-4c1d-b820-9ae3cc23c03b", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "ab622aea-c5aa-4fbd-9460-16e88ba44e2b", "game": "royal_match", "labels": [{"cat": "genel", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "d2acdcbb-44ee-41db-b486-3469df8a5478", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "istek", "sub": "turnuva_etkinlik"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "f478bd06-381f-48a2-8291-a6e9706b6240", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "4a3f407a-b3b6-4117-8148-68c2e4496e80", "game": "royal_kingdom", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "donma_kasma"}, {"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "12a355c4-edcd-48b9-af24-bf662b4c3b45", "game": "royal_match", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "e4c70c74-b04e-473e-9e14-761a366aae38", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "23813c9a-e6a4-4446-ad74-287dcb2ff09d", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "07240249-66aa-42b8-8802-1b2a3bd44081", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "51cdb103-f94c-4626-a0e2-6026edd58e61", "game": "toy_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "12ce5d9d-a913-4ead-a438-8841e3e27273", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "974ef7cf-08be-4a79-aed7-ce6ea0470c4a", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "bb6e72c8-3bad-4853-b3c3-063510ffd6b4", "game": "royal_match", "labels": [{"cat": "diger", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 5, "unsure": true}
+{"review_id": "5dee1524-b8d9-49d1-8b8b-cd262dc5636d", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "4c6efbb2-f225-432c-bb53-3c7926d64c81", "game": "toy_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}, {"cat": "can_enerji", "pol": "sikayet", "sub": "can_az"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "43c6f65f-264b-4c7f-836c-4500578e8561", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 5, "unsure": true}
+{"review_id": "e849c20a-1f29-4825-a6c4-4fa300c957d3", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "8491c5c2-5bc7-4238-83b1-2426c7412581", "game": "royal_kingdom", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}, {"cat": "etkinlik_sosyal", "pol": "ovgu", "sub": "takim_sohbet"}, {"cat": "monetizasyon", "pol": "istek"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "ed432c18-542f-4e27-9b47-e7d47e7bd703", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "2c3a964b-26b6-48e9-b90f-51259b4f3fcc", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "48b910c5-1e42-4e1d-90b8-5e1eda9c394c", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "turnuva_etkinlik"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "b5e733d7-7b78-47c2-8985-61a30b7e25d3", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "c7076595-af56-4f4c-9cdc-3e0714d19531", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}, {"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "2362aa42-e940-44ee-b1fe-4004b89b3cf7", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "f1717c4a-bb61-4505-a8e4-9ad77fac5230", "game": "royal_kingdom", "labels": [{"cat": "diger", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 5, "unsure": true}
+{"review_id": "82eaa090-2ee4-4880-8edc-24de54752ecc", "game": "toon_blast", "labels": [{"cat": "reklam", "pol": "ovgu", "sub": "reklam_yok"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "79d73b1b-e487-461d-95cd-8a746a0ad449", "game": "toy_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "donma_kasma"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "46dfb4b3-a7da-4884-93e6-02dd19fc3edc", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "ovgu", "sub": "cevrimdisi"}, {"cat": "can_enerji", "pol": "sikayet", "sub": "bekleme"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "ef44845f-84b7-47dd-8b09-0e013becc4af", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "84a258f0-42cf-48d3-af06-7a8f7c11aa4c", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet", "sub": "sikici_tekrar"}], "labeler": "fable-5.2", "batch": 5, "unsure": true}
+{"review_id": "ce11af21-09d3-4d34-b64d-906651e81af2", "game": "toy_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "49051e95-9fca-43d8-b44b-e5c8816c1c9e", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "turnuva_etkinlik"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "cc43a051-af60-464a-bdd1-8dfe51541efa", "game": "royal_kingdom", "labels": [{"cat": "monetizasyon", "pol": "ovgu", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "a3017109-2339-4d0f-9191-d6177ca88ff8", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "4b78a257-7e83-4d43-b5f4-5d0a5c8e5dcf", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5, "unsure": true}
+{"review_id": "e98a29ad-555a-435a-992f-01ae90b6049e", "game": "royal_match", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "375e682b-70b1-4d67-bcb1-99800abc2830", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "bf6353da-872e-4a78-90fa-ea706590dca3", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "872d94d3-5990-4bf3-bd9b-a9b2f0170a3e", "game": "toon_blast", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ilerleme_kaybi"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "395737c5-2a6b-4e82-8687-fead39e9f1b1", "game": "royal_kingdom", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "128579a3-98e9-420d-90e7-088684cd5642", "game": "toy_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "525a954b-223b-4f1f-a77c-373e7f113fe0", "game": "toy_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 5, "unsure": true}
+{"review_id": "5c73b0d7-56ee-4bfc-b494-bd8a3776575a", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "af1819a0-5a76-4758-a813-02b99e45c809", "game": "toy_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "03123bcc-b0e3-40e4-81db-55c9b54337a0", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}], "labeler": "fable-5.2", "batch": 5}
+{"review_id": "a949b797-bfad-4400-b55d-ccbf1c7b6fbf", "game": "royal_match", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "554c124a-27fe-4fd2-99ac-15e16920b27e", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "2c8bcb80-1a88-4f2c-aa19-dd77147db2de", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "6b476f5f-2b18-4d9e-a682-c60fe870c9e7", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "hesap_destek", "pol": "sikayet", "sub": "destek"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "8a1e4bed-b370-4e18-a626-d10b5eea6101", "game": "royal_kingdom", "labels": [{"cat": "hesap_destek", "pol": "sikayet", "sub": "ban"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "8d108d6d-475e-422f-8d13-5520a25443ee", "game": "royal_kingdom", "labels": [{"cat": "can_enerji", "pol": "sikayet", "sub": "can_az"}], "labeler": "fable-5.2", "batch": 6, "unsure": true}
+{"review_id": "30419623-93ee-429e-b7c4-1427e5110b7c", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "0bb42644-a9c3-48b8-b75f-0ed373da8bb4", "game": "toon_blast", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "119a03da-0717-457b-9eaa-ff3e7314960f", "game": "toy_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 6, "unsure": true}
+{"review_id": "bca9c2ed-9056-4b6a-86e4-6995e71062cd", "game": "royal_kingdom", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "90f12296-dcdf-4417-aefb-88d5e48b9ed6", "game": "royal_kingdom", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "df9120b0-ac0f-4f38-87e9-72f46de0b2ef", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "59ede617-ff69-406e-9de6-b56780a7c8fc", "game": "royal_kingdom", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "2da602c7-9ae1-4931-b988-228873fe5f5a", "game": "toon_blast", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "8c1bcf94-4cb0-4db8-a302-01c385fb7b8a", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "484cf830-2189-4d08-ba83-e664e6e5d5a7", "game": "toy_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "guncelleme"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "6a3cf1f8-7ee4-48fe-a1b4-8a502f2a7ec6", "game": "toon_blast", "labels": [{"cat": "teknik", "pol": "sikayet", "sub": "acilmama_cokme"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "7952dfa9-7807-484c-9cd0-34ad3520835c", "game": "toon_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "6697a8e5-ec2d-43e2-8e76-a026d8fa5a07", "game": "royal_match", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "efefd417-1654-4125-82a9-b0de2c2e86fa", "game": "royal_match", "labels": [{"cat": "yaniltici_reklam", "pol": "sikayet"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "ee6820d1-c897-4a43-817c-b65c7f4440bd", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "87c6517d-c604-4a01-bcf7-94046e2c109f", "game": "royal_match", "labels": [{"cat": "genel", "pol": "ovgu"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "4f16799f-36c2-4f29-ae36-21f0011a842d", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "0d9631e0-600b-4608-a29a-50a0a314443c", "game": "toon_blast", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hamle_az"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "e3900fc9-705e-4e03-9417-825bdbb1aed8", "game": "royal_kingdom", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "7ce62295-d129-4c6c-bfb4-6f92aae4265e", "game": "toy_blast", "labels": [{"cat": "oynanis_icerik", "pol": "ovgu", "sub": "eglenceli"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "a60a5a94-e5f1-4f3c-bde0-2c301e8c29b6", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "9440f00f-f706-4c9c-b9eb-d900ff110d7a", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "8c1f1837-c165-4071-afb1-79423e4d6bdd", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 6, "unsure": true}
+{"review_id": "9d707e30-8485-4206-8ee6-c515424ec65e", "game": "royal_match", "labels": [{"cat": "zorluk_adalet", "pol": "sikayet", "sub": "hileli_his"}, {"cat": "monetizasyon", "pol": "sikayet", "sub": "odul_az"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "b5a270ed-639b-4255-b265-af9804c34679", "game": "royal_kingdom", "labels": [{"cat": "oynanis_icerik", "pol": "sikayet", "sub": "sikici_tekrar"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "46b1e2d2-36f2-4b5f-9586-69829389418c", "game": "toon_blast", "labels": [{"cat": "etkinlik_sosyal", "pol": "sikayet", "sub": "takim_sohbet"}], "labeler": "fable-5.2", "batch": 6}
+{"review_id": "f8038cde-d515-4814-b530-901ec0953f51", "game": "royal_match", "labels": [{"cat": "monetizasyon", "pol": "sikayet", "sub": "paraya_zorlama"}, {"cat": "zorluk_adalet", "pol": "sikayet", "sub": "bolum_zor"}], "labeler": "fable-5.2", "batch": 6}

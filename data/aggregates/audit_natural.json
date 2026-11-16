@@ -1,0 +1,825 @@
+{
+  "reference": "Fable 5.2 labels (teacher), not human labels",
+  "sample": {
+    "reviews": 533,
+    "unsure": 47,
+    "window_days": 365,
+    "ref_date": "2026-11-14",
+    "per_game": {
+      "royal_match": 150,
+      "royal_kingdom": 150,
+      "toon_blast": 150,
+      "toy_blast": 83
+    },
+    "note": "random draw of recent reviews, not balanced by star; texts in the gold pool or the Fable pool were skipped"
+  },
+  "labels_per_review": {
+    "fable": 1.229,
+    "model": 1.388
+  },
+  "scores": {
+    "micro_f1": 0.7785,
+    "micro_f1_ci": [
+      0.75,
+      0.805
+    ],
+    "macro_f1_all_classes": 0.5971,
+    "macro_f1_supported": 0.7643,
+    "supported_classes": 10,
+    "min_support": 20,
+    "exact_match": 0.6529,
+    "micro_f1_without_unsure": 0.8081
+  },
+  "classes": {
+    "can_enerji/istek": {
+      "fable": 0,
+      "model": 1,
+      "ratio": null,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "can_enerji/sikayet": {
+      "fable": 13,
+      "model": 17,
+      "ratio": 1.308,
+      "precision": 0.647,
+      "recall": 0.846,
+      "f1": 0.733
+    },
+    "etkinlik_sosyal/istek": {
+      "fable": 3,
+      "model": 3,
+      "ratio": 1.0,
+      "precision": 0.333,
+      "recall": 0.333,
+      "f1": 0.333
+    },
+    "etkinlik_sosyal/ovgu": {
+      "fable": 4,
+      "model": 1,
+      "ratio": 0.25,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4
+    },
+    "etkinlik_sosyal/sikayet": {
+      "fable": 37,
+      "model": 28,
+      "ratio": 0.757,
+      "precision": 0.429,
+      "recall": 0.324,
+      "f1": 0.369,
+      "ratio_ci": [
+        0.5,
+        1.115
+      ]
+    },
+    "genel/ovgu": {
+      "fable": 71,
+      "model": 66,
+      "ratio": 0.93,
+      "precision": 0.939,
+      "recall": 0.873,
+      "f1": 0.905,
+      "ratio_ci": [
+        0.83,
+        1.03
+      ]
+    },
+    "genel/sikayet": {
+      "fable": 8,
+      "model": 5,
+      "ratio": 0.625,
+      "precision": 0.8,
+      "recall": 0.5,
+      "f1": 0.615
+    },
+    "hesap_destek/sikayet": {
+      "fable": 57,
+      "model": 74,
+      "ratio": 1.298,
+      "precision": 0.703,
+      "recall": 0.912,
+      "f1": 0.794,
+      "ratio_ci": [
+        1.115,
+        1.52
+      ]
+    },
+    "monetizasyon/istek": {
+      "fable": 1,
+      "model": 2,
+      "ratio": 2.0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667
+    },
+    "monetizasyon/sikayet": {
+      "fable": 104,
+      "model": 113,
+      "ratio": 1.087,
+      "precision": 0.85,
+      "recall": 0.923,
+      "f1": 0.885,
+      "ratio_ci": [
+        0.991,
+        1.193
+      ]
+    },
+    "oynanis_icerik/istek": {
+      "fable": 3,
+      "model": 5,
+      "ratio": 1.667,
+      "precision": 0.4,
+      "recall": 0.667,
+      "f1": 0.5
+    },
+    "oynanis_icerik/ovgu": {
+      "fable": 68,
+      "model": 72,
+      "ratio": 1.059,
+      "precision": 0.847,
+      "recall": 0.897,
+      "f1": 0.871,
+      "ratio_ci": [
+        0.941,
+        1.2
+      ]
+    },
+    "oynanis_icerik/sikayet": {
+      "fable": 17,
+      "model": 23,
+      "ratio": 1.353,
+      "precision": 0.522,
+      "recall": 0.706,
+      "f1": 0.6
+    },
+    "reklam/istek": {
+      "fable": 1,
+      "model": 2,
+      "ratio": 2.0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667
+    },
+    "reklam/ovgu": {
+      "fable": 31,
+      "model": 31,
+      "ratio": 1.0,
+      "precision": 0.968,
+      "recall": 0.968,
+      "f1": 0.968,
+      "ratio_ci": [
+        0.903,
+        1.094
+      ]
+    },
+    "reklam/sikayet": {
+      "fable": 4,
+      "model": 17,
+      "ratio": 4.25,
+      "precision": 0.235,
+      "recall": 1.0,
+      "f1": 0.381
+    },
+    "teknik/sikayet": {
+      "fable": 79,
+      "model": 124,
+      "ratio": 1.57,
+      "precision": 0.589,
+      "recall": 0.924,
+      "f1": 0.719,
+      "ratio_ci": [
+        1.36,
+        1.846
+      ]
+    },
+    "yaniltici_reklam/sikayet": {
+      "fable": 47,
+      "model": 43,
+      "ratio": 0.915,
+      "precision": 0.953,
+      "recall": 0.872,
+      "f1": 0.911,
+      "ratio_ci": [
+        0.804,
+        1.028
+      ]
+    },
+    "zorluk_adalet/ovgu": {
+      "fable": 3,
+      "model": 1,
+      "ratio": 0.333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "zorluk_adalet/sikayet": {
+      "fable": 84,
+      "model": 100,
+      "ratio": 1.19,
+      "precision": 0.72,
+      "recall": 0.857,
+      "f1": 0.783,
+      "ratio_ci": [
+        1.043,
+        1.368
+      ]
+    },
+    "diger": {
+      "fable": 20,
+      "model": 12,
+      "ratio": 0.6,
+      "precision": 0.583,
+      "recall": 0.35,
+      "f1": 0.438,
+      "ratio_ci": [
+        0.321,
+        1.0
+      ]
+    }
+  },
+  "games": {
+    "royal_match": {
+      "n": 150,
+      "shares": {
+        "can_enerji/istek": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "can_enerji/sikayet": {
+          "fable": 0.02,
+          "model": 0.02
+        },
+        "etkinlik_sosyal/istek": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "etkinlik_sosyal/ovgu": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "etkinlik_sosyal/sikayet": {
+          "fable": 0.02,
+          "model": 0.0667
+        },
+        "genel/ovgu": {
+          "fable": 0.1133,
+          "model": 0.1133
+        },
+        "genel/sikayet": {
+          "fable": 0.02,
+          "model": 0.0067
+        },
+        "hesap_destek/sikayet": {
+          "fable": 0.06,
+          "model": 0.0867
+        },
+        "monetizasyon/istek": {
+          "fable": 0.0,
+          "model": 0.0067
+        },
+        "monetizasyon/sikayet": {
+          "fable": 0.28,
+          "model": 0.3133
+        },
+        "oynanis_icerik/istek": {
+          "fable": 0.0133,
+          "model": 0.0067
+        },
+        "oynanis_icerik/ovgu": {
+          "fable": 0.1,
+          "model": 0.1
+        },
+        "oynanis_icerik/sikayet": {
+          "fable": 0.0133,
+          "model": 0.04
+        },
+        "reklam/istek": {
+          "fable": 0.0,
+          "model": 0.0067
+        },
+        "reklam/ovgu": {
+          "fable": 0.0333,
+          "model": 0.04
+        },
+        "reklam/sikayet": {
+          "fable": 0.0,
+          "model": 0.0067
+        },
+        "teknik/sikayet": {
+          "fable": 0.24,
+          "model": 0.3
+        },
+        "yaniltici_reklam/sikayet": {
+          "fable": 0.0867,
+          "model": 0.0733
+        },
+        "zorluk_adalet/ovgu": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "zorluk_adalet/sikayet": {
+          "fable": 0.1667,
+          "model": 0.1867
+        },
+        "diger": {
+          "fable": 0.0333,
+          "model": 0.0133
+        }
+      }
+    },
+    "royal_kingdom": {
+      "n": 150,
+      "shares": {
+        "can_enerji/istek": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "can_enerji/sikayet": {
+          "fable": 0.0267,
+          "model": 0.02
+        },
+        "etkinlik_sosyal/istek": {
+          "fable": 0.0067,
+          "model": 0.0067
+        },
+        "etkinlik_sosyal/ovgu": {
+          "fable": 0.0067,
+          "model": 0.0067
+        },
+        "etkinlik_sosyal/sikayet": {
+          "fable": 0.0133,
+          "model": 0.0267
+        },
+        "genel/ovgu": {
+          "fable": 0.1333,
+          "model": 0.1333
+        },
+        "genel/sikayet": {
+          "fable": 0.02,
+          "model": 0.0067
+        },
+        "hesap_destek/sikayet": {
+          "fable": 0.12,
+          "model": 0.1267
+        },
+        "monetizasyon/istek": {
+          "fable": 0.0067,
+          "model": 0.0067
+        },
+        "monetizasyon/sikayet": {
+          "fable": 0.1,
+          "model": 0.1133
+        },
+        "oynanis_icerik/istek": {
+          "fable": 0.0067,
+          "model": 0.0067
+        },
+        "oynanis_icerik/ovgu": {
+          "fable": 0.1867,
+          "model": 0.1933
+        },
+        "oynanis_icerik/sikayet": {
+          "fable": 0.0267,
+          "model": 0.0533
+        },
+        "reklam/istek": {
+          "fable": 0.0067,
+          "model": 0.0067
+        },
+        "reklam/ovgu": {
+          "fable": 0.1333,
+          "model": 0.1267
+        },
+        "reklam/sikayet": {
+          "fable": 0.0267,
+          "model": 0.08
+        },
+        "teknik/sikayet": {
+          "fable": 0.04,
+          "model": 0.08
+        },
+        "yaniltici_reklam/sikayet": {
+          "fable": 0.2067,
+          "model": 0.2067
+        },
+        "zorluk_adalet/ovgu": {
+          "fable": 0.0133,
+          "model": 0.0
+        },
+        "zorluk_adalet/sikayet": {
+          "fable": 0.08,
+          "model": 0.12
+        },
+        "diger": {
+          "fable": 0.0467,
+          "model": 0.0067
+        }
+      }
+    },
+    "toon_blast": {
+      "n": 150,
+      "shares": {
+        "can_enerji/istek": {
+          "fable": 0.0,
+          "model": 0.0067
+        },
+        "can_enerji/sikayet": {
+          "fable": 0.0133,
+          "model": 0.04
+        },
+        "etkinlik_sosyal/istek": {
+          "fable": 0.0133,
+          "model": 0.0133
+        },
+        "etkinlik_sosyal/ovgu": {
+          "fable": 0.02,
+          "model": 0.0
+        },
+        "etkinlik_sosyal/sikayet": {
+          "fable": 0.1533,
+          "model": 0.0667
+        },
+        "genel/ovgu": {
+          "fable": 0.1267,
+          "model": 0.1133
+        },
+        "genel/sikayet": {
+          "fable": 0.0133,
+          "model": 0.02
+        },
+        "hesap_destek/sikayet": {
+          "fable": 0.12,
+          "model": 0.1867
+        },
+        "monetizasyon/istek": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "monetizasyon/sikayet": {
+          "fable": 0.26,
+          "model": 0.26
+        },
+        "oynanis_icerik/istek": {
+          "fable": 0.0,
+          "model": 0.0133
+        },
+        "oynanis_icerik/ovgu": {
+          "fable": 0.0933,
+          "model": 0.1
+        },
+        "oynanis_icerik/sikayet": {
+          "fable": 0.0267,
+          "model": 0.0133
+        },
+        "reklam/istek": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "reklam/ovgu": {
+          "fable": 0.0333,
+          "model": 0.0333
+        },
+        "reklam/sikayet": {
+          "fable": 0.0,
+          "model": 0.0267
+        },
+        "teknik/sikayet": {
+          "fable": 0.16,
+          "model": 0.3
+        },
+        "yaniltici_reklam/sikayet": {
+          "fable": 0.02,
+          "model": 0.0067
+        },
+        "zorluk_adalet/ovgu": {
+          "fable": 0.0067,
+          "model": 0.0067
+        },
+        "zorluk_adalet/sikayet": {
+          "fable": 0.22,
+          "model": 0.2667
+        },
+        "diger": {
+          "fable": 0.0333,
+          "model": 0.04
+        }
+      }
+    },
+    "toy_blast": {
+      "n": 83,
+      "shares": {
+        "can_enerji/istek": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "can_enerji/sikayet": {
+          "fable": 0.0482,
+          "model": 0.0602
+        },
+        "etkinlik_sosyal/istek": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "etkinlik_sosyal/ovgu": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "etkinlik_sosyal/sikayet": {
+          "fable": 0.1084,
+          "model": 0.0482
+        },
+        "genel/ovgu": {
+          "fable": 0.1807,
+          "model": 0.1446
+        },
+        "genel/sikayet": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "hesap_destek/sikayet": {
+          "fable": 0.1446,
+          "model": 0.1687
+        },
+        "monetizasyon/istek": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "monetizasyon/sikayet": {
+          "fable": 0.0964,
+          "model": 0.1205
+        },
+        "oynanis_icerik/istek": {
+          "fable": 0.0,
+          "model": 0.012
+        },
+        "oynanis_icerik/ovgu": {
+          "fable": 0.1325,
+          "model": 0.1566
+        },
+        "oynanis_icerik/sikayet": {
+          "fable": 0.0843,
+          "model": 0.0843
+        },
+        "reklam/istek": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "reklam/ovgu": {
+          "fable": 0.012,
+          "model": 0.012
+        },
+        "reklam/sikayet": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "teknik/sikayet": {
+          "fable": 0.1566,
+          "model": 0.2651
+        },
+        "yaniltici_reklam/sikayet": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "zorluk_adalet/ovgu": {
+          "fable": 0.0,
+          "model": 0.0
+        },
+        "zorluk_adalet/sikayet": {
+          "fable": 0.1687,
+          "model": 0.1687
+        },
+        "diger": {
+          "fable": 0.0361,
+          "model": 0.0361
+        }
+      }
+    }
+  },
+  "studios": {
+    "members": {
+      "Dream Games": [
+        "royal_match",
+        "royal_kingdom"
+      ],
+      "Peak": [
+        "toon_blast",
+        "toy_blast"
+      ]
+    },
+    "dream_minus_peak": {
+      "can_enerji/istek": {
+        "diff_fable": 0.0,
+        "diff_fable_ci": [
+          -0.0155,
+          0.0155
+        ],
+        "diff_model": -0.0033,
+        "fable_ci_excludes_zero": false,
+        "same_sign": false
+      },
+      "can_enerji/sikayet": {
+        "diff_fable": -0.0074,
+        "diff_fable_ci": [
+          -0.0403,
+          0.0255
+        ],
+        "diff_model": -0.0301,
+        "fable_ci_excludes_zero": false,
+        "same_sign": true
+      },
+      "etkinlik_sosyal/istek": {
+        "diff_fable": -0.0033,
+        "diff_fable_ci": [
+          -0.0223,
+          0.0156
+        ],
+        "diff_model": -0.0033,
+        "fable_ci_excludes_zero": false,
+        "same_sign": true
+      },
+      "etkinlik_sosyal/ovgu": {
+        "diff_fable": -0.0067,
+        "diff_fable_ci": [
+          -0.0266,
+          0.0133
+        ],
+        "diff_model": 0.0033,
+        "fable_ci_excludes_zero": false,
+        "same_sign": false
+      },
+      "etkinlik_sosyal/sikayet": {
+        "diff_fable": -0.1142,
+        "diff_fable_ci": [
+          -0.1617,
+          -0.0668
+        ],
+        "diff_model": -0.0108,
+        "fable_ci_excludes_zero": true,
+        "same_sign": true
+      },
+      "genel/ovgu": {
+        "diff_fable": -0.0304,
+        "diff_fable_ci": [
+          -0.0919,
+          0.0312
+        ],
+        "diff_model": -0.0056,
+        "fable_ci_excludes_zero": false,
+        "same_sign": true
+      },
+      "genel/sikayet": {
+        "diff_fable": 0.0133,
+        "diff_fable_ci": [
+          -0.0103,
+          0.037
+        ],
+        "diff_model": -0.0033,
+        "fable_ci_excludes_zero": false,
+        "same_sign": false
+      },
+      "hesap_destek/sikayet": {
+        "diff_fable": -0.0423,
+        "diff_fable_ci": [
+          -0.0986,
+          0.0141
+        ],
+        "diff_model": -0.071,
+        "fable_ci_excludes_zero": false,
+        "same_sign": true
+      },
+      "monetizasyon/istek": {
+        "diff_fable": 0.0033,
+        "diff_fable_ci": [
+          -0.0134,
+          0.0201
+        ],
+        "diff_model": 0.0067,
+        "fable_ci_excludes_zero": false,
+        "same_sign": true
+      },
+      "monetizasyon/sikayet": {
+        "diff_fable": 0.0118,
+        "diff_fable_ci": [
+          -0.0523,
+          0.0759
+        ],
+        "diff_model": 0.0231,
+        "fable_ci_excludes_zero": false,
+        "same_sign": true
+      },
+      "oynanis_icerik/istek": {
+        "diff_fable": 0.01,
+        "diff_fable_ci": [
+          -0.009,
+          0.029
+        ],
+        "diff_model": -0.006,
+        "fable_ci_excludes_zero": false,
+        "same_sign": false
+      },
+      "oynanis_icerik/ovgu": {
+        "diff_fable": 0.0304,
+        "diff_fable_ci": [
+          -0.0283,
+          0.0891
+        ],
+        "diff_model": 0.0184,
+        "fable_ci_excludes_zero": false,
+        "same_sign": true
+      },
+      "oynanis_icerik/sikayet": {
+        "diff_fable": -0.0355,
+        "diff_fable_ci": [
+          -0.0736,
+          0.0026
+        ],
+        "diff_model": -0.0022,
+        "fable_ci_excludes_zero": false,
+        "same_sign": true
+      },
+      "reklam/istek": {
+        "diff_fable": 0.0033,
+        "diff_fable_ci": [
+          -0.0134,
+          0.0201
+        ],
+        "diff_model": 0.0067,
+        "fable_ci_excludes_zero": false,
+        "same_sign": true
+      },
+      "reklam/ovgu": {
+        "diff_fable": 0.0606,
+        "diff_fable_ci": [
+          0.0224,
+          0.0989
+        ],
+        "diff_model": 0.0606,
+        "fable_ci_excludes_zero": true,
+        "same_sign": true
+      },
+      "reklam/sikayet": {
+        "diff_fable": 0.0133,
+        "diff_fable_ci": [
+          -0.0066,
+          0.0333
+        ],
+        "diff_model": 0.03,
+        "fable_ci_excludes_zero": false,
+        "same_sign": true
+      },
+      "teknik/sikayet": {
+        "diff_fable": -0.0183,
+        "diff_fable_ci": [
+          -0.0799,
+          0.0433
+        ],
+        "diff_model": -0.0925,
+        "fable_ci_excludes_zero": false,
+        "same_sign": true
+      },
+      "yaniltici_reklam/sikayet": {
+        "diff_fable": 0.1367,
+        "diff_fable_ci": [
+          0.0938,
+          0.1795
+        ],
+        "diff_model": 0.1367,
+        "fable_ci_excludes_zero": true,
+        "same_sign": true
+      },
+      "zorluk_adalet/ovgu": {
+        "diff_fable": 0.0033,
+        "diff_fable_ci": [
+          -0.0156,
+          0.0223
+        ],
+        "diff_model": -0.0033,
+        "fable_ci_excludes_zero": false,
+        "same_sign": false
+      },
+      "zorluk_adalet/sikayet": {
+        "diff_fable": -0.071,
+        "diff_fable_ci": [
+          -0.1347,
+          -0.0073
+        ],
+        "diff_model": -0.0643,
+        "fable_ci_excludes_zero": true,
+        "same_sign": true
+      },
+      "diger": {
+        "diff_fable": 0.0053,
+        "diff_fable_ci": [
+          -0.0304,
+          0.0409
+        ],
+        "diff_model": -0.0281,
+        "fable_ci_excludes_zero": false,
+        "same_sign": false
+      }
+    }
+  }
+}
