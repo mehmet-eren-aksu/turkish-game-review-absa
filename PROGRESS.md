@@ -1,12 +1,13 @@
 # İlerleme
 
 ## Şu an
-Aşama 8 — Eren'in altın seti geldi (`data/labels/gold_puzzle.jsonl` 140, `gold_okey.jsonl` 100) ve değerlendirildi (`data/aggregates/evaluation.json`); pano karnesi artık Eren'e göre skorları gösteriyor. README yazıldı (`README.md`). Fable havuzu 2.626 yorum, BERTurk 2.346 eğitim yorumuyla eğitildi, 59.852 temiz yorum modelle etiketli. Denetim seti (`data/labels/fable_audit.jsonl`, 533 yorum) eğitime KATILMAZ, bağımsız test olarak kalır. Bilinen sınır: model son dönemde çıkan konuları (sohbetin kapatılması) teknik sayıyor. Eksik: yayın (depo şu an herkese kapalı, GitHub Pages adresi 404).
+Proje tamamlandı (7 Aralık 2026). Depo herkese açık, pano yayında (https://mehmet-eren-aksu.github.io/turkish-game-review-absa/). README İngilizce (`README.md`) ve Türkçe (`README.tr.md`), MIT lisansı, testler ve GitHub Actions kontrolü var. Fable havuzu 2.626 yorum, BERTurk 2.346 eğitim yorumuyla eğitildi, 59.852 temiz yorum modelle etiketli. Altın set 140 puzzle + 100 Okey. Denetim seti (533 yorum) eğitime KATILMAZ, bağımsız test olarak kalır.
 
 ## Sıradaki adım
-1. Yayın (Eren'in kararı): depo herkese açık yapılır (ya da GitHub Pro ile özel depoda Pages açılır), Settings → Pages → Branch `main`, klasör `/docs`. Pano adresi README'de: https://mehmet-eren-aksu.github.io/turkish-game-review-absa/
-2. Karar bekleyen: modelin son dönem hatasını düzeltmek için son dönemden yaklaşık 300 yeni yorum etiketleyip yeniden eğitmek (denetim seti test olarak kalır). Yapılırsa `evaluate.py`, `infer.py`, `audit.py`, `aggregate.py` yeniden çalışır.
-3. Kalan öneriler: Pixel Flow ve Magic Sort'ta model yerine Fable etiketlerini göstermek; az örnekli sınıfları panoda birleştirmek; 3 seed ile eğitim. Genel kontrolün orta/küçük bulguları Oturum günlüğü'nün sonunda.
+Zorunlu iş yok. İsteğe bağlı geliştirmeler:
+1. Son dönemden yaklaşık 300 yeni yorum etiketleyip yeniden eğitmek (sohbet kapatma gibi yeni konular için; denetim seti test olarak kalır). Yapılırsa `evaluate.py`, `infer.py`, `audit.py`, `aggregate.py` yeniden çalışır.
+2. 3 seed ile eğitim; az örnekli sınıfları birleştirmek; Pixel Flow ve Magic Sort'ta Fable etiketlerini göstermek.
+3. İkinci bir etiketleyiciyle altın setin bir kısmını yeniden etiketleyip insan tutarlılığını ölçmek.
 
 ## Aşamalar
 - [x] 0 Kurulum
@@ -17,7 +18,7 @@ Aşama 8 — Eren'in altın seti geldi (`data/labels/gold_puzzle.jsonl` 140, `go
 - [x] 5 Değerlendirme
 - [x] 6 Analiz
 - [x] 7 Okey genelleme testi
-- [ ] 8 Pano + README (bitti) + yayın (bekleniyor)
+- [x] 8 Pano + README + yayın
 
 ## Notlar
 - Fable 5.2 ile yapılacak işler (1–4'ün kodu, 2, 3) 16 Kasım'a kadar bitmeli. Öncelik bunlarda.
@@ -83,6 +84,8 @@ Aşama 8 — Eren'in altın seti geldi (`data/labels/gold_puzzle.jsonl` 140, `go
 - 7 Aralık 2026 (gece, 2) — Karar (Eren): genel övgü ile oynanış övgüsü raporlarda tek satır ("Genel ve oynanış · övgü", `aggregate.MERGED`). Model hâlâ ikisini ayrı tahmin eder; genel skorlar (21 model sınıfı) değişmedi. Birleşik satırın F1'i: puzzle BERTurk–Eren 0,69, Fable–Eren 0,75; Okey BERTurk–Eren 0,77; denetimde model/Fable sayım oranı 0,99. evaluate, audit, aggregate yeniden çalıştırıldı; pano kontrolü 780 değer tuttu. Commit edilmedi.
 
 - 7 Aralık 2026 (gece, 3) — README düzenlemeleri (Eren): "Üç sayı" tablosu yerine "Kısaca" (Dream–Peak satırı çıktı), "Hangi sorulara cevap aradık", sürüm sorusu çıktı, F1/bootstrap açıklaması, denetimin nedeni ve sonuçları, yıldız dengesinin nedeni; alt kategorilerden bahsedilmiyor. Sohbet kapatma: kural sosyal kalır, ama sınırın tartışmalı olduğu ve teknik sayılırsa Dream–Peak farklarının (teknik −8,7, sosyal −4,6) README ve panoda yazıldı. Commit edilmedi.
+
+- 7 Aralık 2026 (gece, 4) — İngilizce README, MIT lisansı, pano ekran görüntüsü, testler (16) ve GitHub Actions eklendi; ilk CI çalışması geçti. Proje tamamlandı olarak işaretlendi.
 
 ## Kota günlüğü
 5 saatlik limit %88 olunca yeni parti başlatılmaz. Ölçüm: partiden hemen önce ve sonra.
