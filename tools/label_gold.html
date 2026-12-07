@@ -161,8 +161,15 @@ function persist() {
 }
 
 function loadText(text) {
-  items = text.split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l))
-    .map((r) => ({ review_id: r.review_id, game: r.game, content: r.content }));  // score is dropped on purpose
+  try {
+    // pandas writes NaN/Infinity for missing numbers (e.g. app_version); that is not valid JSON.
+    items = text.split("\n").filter((l) => l.trim())
+      .map((l) => JSON.parse(l.replace(/(:\s*)(NaN|-?Infinity)(?=\s*[,}])/g, "$1null")))
+      .map((r) => ({ review_id: r.review_id, game: r.game, content: r.content }));  // score is dropped on purpose
+  } catch (e) {
+    alert("Dosya okunamadı: " + e.message);
+    return;
+  }
   $("loader").hidden = true; $("app").hidden = false;
   applyFilter(); goFirstOpen();
 }
