@@ -1,10 +1,10 @@
 # İlerleme
 
 ## Şu an
-Aşama 8 — Eren'in altın seti geldi (`data/labels/gold_puzzle.jsonl` 140, `gold_okey.jsonl` 100) ve değerlendirildi (`data/aggregates/evaluation.json`); pano karnesi artık Eren'e göre skorları gösteriyor. Fable havuzu 2.626 yorum, BERTurk 2.346 eğitim yorumuyla eğitildi, 59.852 temiz yorum modelle etiketli. Denetim seti (`data/labels/fable_audit.jsonl`, 533 yorum) eğitime KATILMAZ, bağımsız test olarak kalır. Bilinen sınır: model son dönemde çıkan konuları (sohbetin kapatılması) teknik sayıyor. Eksik: README.
+Aşama 8 — Eren'in altın seti geldi (`data/labels/gold_puzzle.jsonl` 140, `gold_okey.jsonl` 100) ve değerlendirildi (`data/aggregates/evaluation.json`); pano karnesi artık Eren'e göre skorları gösteriyor. README yazıldı (`README.md`). Fable havuzu 2.626 yorum, BERTurk 2.346 eğitim yorumuyla eğitildi, 59.852 temiz yorum modelle etiketli. Denetim seti (`data/labels/fable_audit.jsonl`, 533 yorum) eğitime KATILMAZ, bağımsız test olarak kalır. Bilinen sınır: model son dönemde çıkan konuları (sohbetin kapatılması) teknik sayıyor. Eksik: yayın (depo şu an herkese kapalı, GitHub Pages adresi 404).
 
 ## Sıradaki adım
-1. README (Aşama 8): tek cümlelik özet, 3 ana sayı, pano linki, yöntem, sınırlılıklar (`plan/plan.md`, README notları). Ana sayılar Notlar'ın sonundaki 7 Aralık maddesinde.
+1. Yayın (Eren'in kararı): depo herkese açık yapılır (ya da GitHub Pro ile özel depoda Pages açılır), Settings → Pages → Branch `main`, klasör `/docs`. Pano adresi README'de: https://mehmet-eren-aksu.github.io/turkish-game-review-absa/
 2. Karar bekleyen: modelin son dönem hatasını düzeltmek için son dönemden yaklaşık 300 yeni yorum etiketleyip yeniden eğitmek (denetim seti test olarak kalır). Yapılırsa `evaluate.py`, `infer.py`, `audit.py`, `aggregate.py` yeniden çalışır.
 3. Kalan öneriler: Pixel Flow ve Magic Sort'ta model yerine Fable etiketlerini göstermek; az örnekli sınıfları panoda birleştirmek; 3 seed ile eğitim. Genel kontrolün orta/küçük bulguları Oturum günlüğü'nün sonunda.
 
@@ -15,9 +15,9 @@ Aşama 8 — Eren'in altın seti geldi (`data/labels/gold_puzzle.jsonl` 140, `go
 - [x] 3 Örneklem + Fable etiketleri + Eren'in altın seti
 - [x] 4 Eğitim (baseline + BERTurk)
 - [x] 5 Değerlendirme
-- [ ] 6 Analiz (toplu sayılar ve pano hazır; README'deki yorum kaldı)
+- [x] 6 Analiz
 - [x] 7 Okey genelleme testi
-- [ ] 8 Pano + README + yayın
+- [ ] 8 Pano + README (bitti) + yayın (bekleniyor)
 
 ## Notlar
 - Fable 5.2 ile yapılacak işler (1–4'ün kodu, 2, 3) 16 Kasım'a kadar bitmeli. Öncelik bunlarda.
@@ -74,6 +74,7 @@ Aşama 8 — Eren'in altın seti geldi (`data/labels/gold_puzzle.jsonl` 140, `go
 - 16 Kasım 2026 (akşam–gece, özet) — Yayın öncesi genel kontrol; pano düzeltmeleri (etkin örneklem, oyun noktaları, fark aralığı); 533 yorumluk doğal dağılım denetimi ve panoya eklenmesi; `tools/check_dashboard.js`; şemaya sohbet kapatma kuralı (`etkinlik_sosyal`/`sikayet`); README notlarına model sınırı; push. Sorunlar: model son dönem sohbet şikâyetlerini teknik sayıyor (düzeltilmedi, karar bekliyor); kota sayacı gecikmeli.
 
 - 7 Aralık 2026 — Eren'in altın seti (140 + 100) `data/labels/` altına alındı; `evaluate.py` ve `aggregate.py` hatasız çalıştı, pano karnesi Eren'e göre güncellendi; `tools/label_gold.html`'de NaN içeren satırların okunamaması düzeltildi (Eren). Sorun yok.
+- 7 Aralık 2026 — README yazıldı (özet, 3 ana sayı, veri, yöntem, sonuçlar, Okey hata analizi, Dream–Peak denetim tablosu, sınırlılıklar, yeniden üretme). Sorun: GitHub Pages adresi 404, depo herkese kapalı.
 
 ## Kota günlüğü
 5 saatlik limit %88 olunca yeni parti başlatılmaz. Ölçüm: partiden hemen önce ve sonra.
