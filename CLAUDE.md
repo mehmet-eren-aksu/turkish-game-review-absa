@@ -36,6 +36,8 @@ Fable 5.2'yi öğretmen olarak kullanıp Türkçe oyun yorumlarını etiketliyor
 - `tools/label_gold.html` Eren'in altın set etiketleme aracı (Fable etiketlerini göstermez)
 - `data/raw`, `data/clean`, `data/samples` → git dışı · `data/labels`, `data/aggregates` → commit edilir
 - `models/` → git dışı
+- `tests/` pytest testleri (CI: `.github/workflows/checks.yml`) · `assets/` README görseli
+- `README.md` İngilizce, `README.tr.md` Türkçe: biri değişince öbürü de güncellenir.
 - `plan/` plan.md, taxonomy_draft.md, taxonomy.md
 - `docs/` SADECE pano (GitHub Pages buradan yayınlanır). Başka belge koyma.
 

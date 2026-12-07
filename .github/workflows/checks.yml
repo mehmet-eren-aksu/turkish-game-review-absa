@@ -1,0 +1,26 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The tests need the data and statistics packages only, not torch or transformers.
+      - name: Install
+        run: |
+          grep -E '^(numpy|pandas|pyarrow|PyYAML|scikit-learn|joblib|google-play-scraper)==' requirements.txt > /tmp/ci-requirements.txt
+          pip install -r /tmp/ci-requirements.txt -r requirements-dev.txt
+      - name: Unit and privacy tests
+        run: pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Dashboard numbers match aggregate.py
+        run: node tools/check_dashboard.js
