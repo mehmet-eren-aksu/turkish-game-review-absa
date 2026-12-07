@@ -209,7 +209,7 @@ Tests (`tests/`) cover the statistics (Wilson interval, recency weighting, F1, t
 Store reviews change over time, so re-collected data will not be identical. The labels and aggregates in the repository belong to this run's data.
 
 ## How it was built
-The research questions, labelling rules and every decision listed above (game choice, taxonomy, gold-set labels, what to keep and what to report) are the project owner's. Most of the code was written with Claude Code as a pair programmer; [`CLAUDE.md`](CLAUDE.md) holds the working rules it followed and [`PROGRESS.md`](PROGRESS.md) the session log (both in Turkish).
+The research questions, labelling rules and every decision listed above (game choice, taxonomy, gold-set labels, what to keep and what to report) are the project owner's. Most of the code was written with Claude Code as a pair programmer; [`CLAUDE.md`](CLAUDE.md) holds the working rules it followed (in Turkish).
 
 ## Folders
 - `src/`: data, training, evaluation and analysis code

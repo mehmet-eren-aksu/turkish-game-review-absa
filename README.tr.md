@@ -212,7 +212,7 @@ Testler (`tests/`): istatistik fonksiyonları (Wilson aralığı, güncellik ağ
 Mağazadaki yorumlar zamanla değiştiği için yeniden çekilen veri aynı olmayacaktır. Depodaki etiketler ve toplu sayılar bu çalışmanın verisine aittir.
 
 ## Nasıl geliştirildi
-Araştırma soruları, etiketleme kuralları ve yukarıdaki bütün kararlar (oyun seçimi, şema, altın set etiketleri, neyin tutulup neyin raporlanacağı) proje sahibine aittir. Kodun büyük kısmı Claude Code ile birlikte yazıldı; uyduğu çalışma kuralları [`CLAUDE.md`](CLAUDE.md)'de, oturum günlüğü [`PROGRESS.md`](PROGRESS.md)'de.
+Araştırma soruları, etiketleme kuralları ve yukarıdaki bütün kararlar (oyun seçimi, şema, altın set etiketleri, neyin tutulup neyin raporlanacağı) proje sahibine aittir. Kodun büyük kısmı Claude Code ile birlikte yazıldı; uyduğu çalışma kuralları [`CLAUDE.md`](CLAUDE.md)'de.
 
 ## Klasörler
 - `src/`: veri, eğitim, değerlendirme ve analiz kodu
