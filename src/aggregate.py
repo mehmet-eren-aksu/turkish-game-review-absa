@@ -44,6 +44,15 @@ CAT_NAMES = {
     "genel_oynanis": "Genel ve oynanış",
 }
 POL_NAMES = {"sikayet": "şikâyet", "ovgu": "övgü", "istek": "istek"}
+# English names for the English dashboard (docs/index.html?lang=en).
+CAT_NAMES_EN = {
+    "teknik": "Technical", "oynanis_icerik": "Gameplay and content", "reklam": "Ads",
+    "yaniltici_reklam": "Misleading ads", "zorluk_adalet": "Difficulty and fairness",
+    "monetizasyon": "Monetisation", "hesap_destek": "Account and support", "can_enerji": "Lives and waiting",
+    "etkinlik_sosyal": "Events and social", "genel": "General", "diger": "Other",
+    "genel_oynanis": "General and gameplay",
+}
+POL_NAMES_EN = {"sikayet": "complaint", "ovgu": "praise", "istek": "request"}
 # Reporting-only merge (Eren, 2026-12-07): where praise is about the game as a whole or about its
 # gameplay is unclear even for a human labeler, so the reports show one praise class.
 MERGED = {"genel_oynanis/ovgu": ("genel/ovgu", "oynanis_icerik/ovgu")}
@@ -83,7 +92,8 @@ def class_meta(classes: list[str]) -> list[dict]:
     for c in classes:
         cat, _, pol = c.partition("/")
         label = CAT_NAMES.get(cat, cat) + (f" · {POL_NAMES[pol]}" if pol else "")
-        meta.append({"id": c, "cat": cat, "pol": pol or None, "label": label})
+        label_en = CAT_NAMES_EN.get(cat, cat) + (f" · {POL_NAMES_EN[pol]}" if pol else "")
+        meta.append({"id": c, "cat": cat, "pol": pol or None, "label": label, "label_en": label_en})
     return meta
 
 

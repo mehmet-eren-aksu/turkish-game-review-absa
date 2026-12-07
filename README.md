@@ -10,13 +10,13 @@ We used a large language model (Claude Fable 5.2) as a teacher to label Turkish 
 - **39,364** Turkish reviews of 7 puzzle games from 5 studios were labelled by the model. In addition, 20,488 reviews of 101 Okey Plus were used to test the model on a genre it never saw.
 - Agreement with the hand-labelled gold set (micro-F1): student BERTurk **0.66**, teacher Fable **0.73**. The student trails the teacher by 0.07 [0.02–0.11].
 
-**Dashboard (in Turkish):** https://mehmet-eren-aksu.github.io/turkish-game-review-absa/
+**Dashboard:** https://mehmet-eren-aksu.github.io/turkish-game-review-absa/?lang=en (also in [Turkish](https://mehmet-eren-aksu.github.io/turkish-game-review-absa/))
 To open it locally, double-click `docs/index.html`.
 
-![Dashboard: share of topics in Royal Match reviews](assets/dashboard.png)
+![Dashboard: share of each topic in each game's reviews](assets/dashboard_en.png)
 
 ## Questions
-- On which topics do reviews of Dream Games and Peak games differ?
+- On which topics do the games' reviews differ?
 - Which topics are behind 1-star reviews?
 - How close to a human can a small model distilled from a large language model get, and how much does it drop on a game genre it has never seen?
 
@@ -84,17 +84,23 @@ Definitions and boundary rules (in Turkish): [`plan/taxonomy.md`](plan/taxonomy.
    - The model labelled all clean reviews.
    - Shares are recency-weighted: `w = 0.5 ^ (age / 365 days)`. The half-life can be changed on the dashboard.
    - The half-life is a trade-off. With a shorter one, Peak games rest on a few hundred recent reviews (at 180 days Toy Blast's effective sample is 189). With a longer one, Peak's older years dominate: at 365 days the weighted mean age of reviews is 3.2 years for Toy Blast and 1.3 years for Royal Match.
-   - A studio's value is the plain mean of its games' shares, so a game with many reviews does not dominate its studio.
    - Confidence intervals use the weighted effective sample size (Σw)² / Σw² (Wilson).
 7. **Natural-distribution audit** (`src/audit_sample.py`, `src/audit.py`)
-   - **Why:** the gold and validation sets are balanced by star rating (equal numbers per star). In reality 60% of puzzle reviews are 5-star and 24% are 1-star; 2–4 stars make up 16%. The model's thresholds were tuned on the balanced set, while the dashboard shares come from the real distribution. We needed to see separately which topics the model over- or under-counts on the real distribution, and whether model error leaks into the Dream–Peak differences.
-   - **How:** 533 reviews were drawn at random, regardless of star rating, from the last 365 days of the four Dream and Peak games and labelled by Fable. The model was compared with Fable on the same reviews. The reference is Fable, not a human (the labeller closest to the human, 0.73). This set was not used for training and stays an independent test.
+   - **Why:** the gold and validation sets are balanced by star rating (equal numbers per star). In reality 60% of puzzle reviews are 5-star and 24% are 1-star; 2–4 stars make up 16%. The model's thresholds were tuned on the balanced set, while the dashboard shares come from the real distribution. We needed to see separately which topics the model over- or under-counts on the real distribution.
+   - **How:** 533 reviews were drawn at random, regardless of star rating, from the last 365 days of the four games with the most reviews (Royal Match, Royal Kingdom, Toon Blast, Toy Blast) and labelled by Fable. The model was compared with Fable on the same reviews. The reference is Fable, not a human (the labeller closest to the human, 0.73). This set was not used for training and stays an independent test.
    - **What we learned:**
      - On the real distribution the model agrees well with Fable: micro-F1 0.78 [0.75–0.81].
-     - But it gives more labels per review (1.65 vs 1.49). It counts technical complaints 1.57×, account and support complaints 1.30× and difficulty complaints 1.19× as often as Fable; these shares are inflated on the dashboard. General and gameplay praise it counts correctly (0.99×).
-     - In the Dream–Peak comparison the model measures the misleading-ads difference correctly (+13.7 / +13.7), but differs from Fable on events-and-social and technical complaints. The cause is the chat-closure complaints of recent months: our schema counts them as events and social, the model counts them as technical (see "Technical and chat closure" below). The studio comparison below therefore rests on the audit's numbers, not the model's.
+     - But it over-counts complaints: 1.65 labels per review vs 1.49. It counts technical complaints 1.57×, account and support complaints 1.30× and difficulty complaints 1.19× as often as Fable; these shares are inflated on the dashboard. A likely cause: the thresholds were tuned on a star-balanced set where complaints are far more common than in reality. General and gameplay praise it counts correctly (0.99×).
+     - Part of the technical gap is a definition boundary. Complaints about in-game chat, which was closed in some regions in recent months, are events and social in our schema but technical for the model. That rule was added after training; the only similar example in the training data was labelled technical by Fable too, so the model follows its teacher. With the chat reviews removed, the model still counts technical complaints 1.36× as often, so the inflation does not come from this boundary. General lesson: if category rules change after training, the model has to be retrained or the reports read accordingly.
 
 ## Results
+
+### Across games (model estimates, 365-day half-life)
+
+- **Ad complaints follow the business model:** they are among the most frequent topics for Pixel Flow (45%), Magic Sort (59%) and Color Block Jam (32%), and at most 6% for the four large, purchase-driven games.
+- **Misleading-ad complaints concentrate in one game:** Royal Kingdom 23%; at most 8% elsewhere (Royal Match).
+- **1-star reviews (whole period):** in the large games difficulty, monetisation and technical complaints lead (difficulty 32% in Royal Match, technical 45% in Toy Blast); misleading ads in Royal Kingdom (38%); ads in the small games (Magic Sort 78%).
+- Technical-complaint shares are inflated (the model counts them 1.57× as often, step 7); Pixel Flow and Magic Sort have few reviews, so their shares are uncertain.
 
 ### Model scorecard (reference: 140 hand-labelled puzzle reviews)
 
@@ -110,36 +116,6 @@ The reference is one person's labels; the scores show agreement with that person
 - Ranking: Fable > BERTurk > baseline.
 - **Learning curve:** validation micro-F1 is 0.56 with 350 training reviews, 0.67 with 700, 0.73 with 1,120 and 0.80 with 2,346. The curve is still rising, so more labels would most likely still help.
 - **Strengths and weaknesses by topic:** BERTurk is strong on ad complaints (F1 0.98) and technical complaints (0.83). The weakest common class is "gameplay praise" (0.48). The human labeller marked 47 reviews in this class, Fable 29, BERTurk 24. The gap mostly does not come from the boundary between "general praise" and "gameplay praise": of the 43 reviews where both saw praise, only 9 were split differently. The real gap is passing praise inside complaints ("the game is fun but ..."): in 23 of the 26 reviews where the human labelled praise and Fable did not, the review also contains a complaint. The schema did not define this case explicitly; Fable labelled only the complaint, the human labelled both. Merging the two praise classes raises agreement a little (BERTurk 0.69, Fable 0.75), but the gap on praise inside complaints stays.
-
-### Dream Games vs Peak (last year, 533-review audit)
-
-This comparison covers not the whole studios but **two games from each**, chosen among their top-grossing puzzle games: Royal Match and Royal Kingdom from Dream Games, Toon Blast and Toy Blast from Peak. Peak's listed game Match Factory had too few Turkish reviews and was replaced by Toy Blast.
-
-The difference is the Dream Games share minus the Peak share (percentage points), with games weighted equally. The reference is Fable's labels on these reviews; next to it is the difference the model finds on the same reviews.
-
-| Topic | Difference (Fable) | 95% interval | Difference (model) |
-|---|---:|---|---:|
-| Misleading-ad complaints | +13.7 | +9.4 … +17.9 | +13.7 |
-| Events and social complaints | −11.4 | −16.2 … −6.7 | −1.1 |
-| Difficulty and fairness complaints | −7.1 | −13.5 … −0.7 | −6.4 |
-| Ad praise | +6.1 | +2.2 … +9.9 | +6.1 |
-| Account and support complaints | −4.2 | −9.9 … +1.4 | −7.1 |
-| Technical complaints | −1.8 | −8.0 … +4.3 | −9.2 |
-
-- **Misleading ads:** clearly more frequent in Dream Games reviews, especially Royal Kingdom. The model measures this correctly.
-- **Events and social:** more frequent in Peak reviews. Two thirds of these complaints (21 of 32) are about chat being closed in some regions in recent months.
-- **Technical and chat closure:** the model counts chat-closure complaints as technical problems; our schema ([`plan/taxonomy.md`](plan/taxonomy.md)) counts them as events and social. The boundary is debatable. The schema's reasoning: chat did not break, it was deliberately closed by region, and the game says so with a notice. On the other hand, some players write "I can't type, is something wrong?" without knowing it was closed; to them it is a malfunction. If the 19 chat-closure reviews found by keyword (17 Toon Blast, 2 Toy Blast) are counted as technical, the differences change as follows:
-
-  | Topic (Dream − Peak, points) | Counted as social (schema) | Counted as technical | Model |
-  |---|---:|---:|---:|
-  | Technical complaints | −1.8 | −8.7 | −9.2 |
-  | Events and social complaints | −11.4 | −4.6 | −1.1 |
-
-  Whichever rule is chosen, the finding is the same: Peak players, mostly in Toon Blast, have been complaining about chat being closed in recent months. Only the topic the complaint is filed under changes. The rule was not changed in the model's favour after seeing the results.
-- **Ad praise:** "no ads" praise is more frequent in Dream Games reviews.
-- With 20 topics compared at once, one of them may look different by chance alone.
-
-Details: `data/aggregates/audit_natural.json`, and on the dashboard below section 2.
 
 ## Appendix: a genre the model never saw (101 Okey Plus)
 
@@ -163,11 +139,9 @@ The model was trained on puzzle reviews only. 101 Okey Plus is a tile game; this
 - **Praise shares are conservative:** because the model follows Fable, it mostly does not count passing praise inside complaints ("fun but ..."), so praise shares on the dashboard stay low. The boundary between general and gameplay praise is unclear even for a human, so the two are one row in the reports.
 - **Human labels:** the gold set is one person's labels; there was no second labeller and no relabelling by the same person, so human error was not measured.
 - **Balanced sampling:** the gold set was not drawn at random but balanced by star rating (equal numbers per star). Its topic distribution therefore does not reflect the real one. The model's thresholds and early stopping were also tuned on a star-balanced validation set.
-- **New topics:** because the training data spans a long period, the model can misclassify topics that appeared recently (e.g. chat closure). The 533-review Fable audit is the reference for the recent period (`data/aggregates/audit_natural.json`). The audit measures against Fable, not a human.
 - **Model error:** shares are model estimates and are not corrected for model error. Confidence intervals cover sampling uncertainty only. In the last-year audit the model counts technical complaints 1.57×, account and support complaints 1.30× and difficulty complaints 1.19× as often as Fable.
 - **Games with few reviews:** Peak games have very few reviews in the last 180 days (Toy Blast 41, Toon Blast 117). With a 365-day half-life their effective sample is about 1,000, but the shares then rest mostly on reviews 2–3 years old. Almost all Pixel Flow (257) and Magic Sort (415) reviews are in the training or test sets; their dashboard shares are uncertain.
 - **Rare classes:** 11 of the 21 classes have fewer than 10 examples in the validation set. Their scores and shares are not reliable.
-- **The studio comparison** rests on two games each, and the difference between games is often as large as the difference between studios. It is not a general judgement about the studios.
 - **Single run:** each model was trained once with a single seed (42).
 
 ## Privacy

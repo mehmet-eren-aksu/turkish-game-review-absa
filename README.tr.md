@@ -10,13 +10,13 @@ Büyük bir dil modelini (Claude Fable 5.2) öğretmen olarak kullanıp Türkçe
 - 5 stüdyonun 7 puzzle oyunundan **39.364** Türkçe yorum modelle etiketlendi. Ek olarak 101 Okey Plus'ın 20.488 yorumu, modelin hiç görmediği bir türde denendi.
 - Elle etiketlenmiş altın setle uyum (micro-F1): öğrenci BERTurk **0,66**, öğretmen Fable **0,73**. Öğrenci öğretmenin 0,07 [0,02–0,11] gerisinde.
 
-**Pano:** https://mehmet-eren-aksu.github.io/turkish-game-review-absa/
+**Pano:** https://mehmet-eren-aksu.github.io/turkish-game-review-absa/ ([English](https://mehmet-eren-aksu.github.io/turkish-game-review-absa/?lang=en))
 Yerelde açmak için `docs/index.html` dosyasına çift tıklamak yeterli.
 
-![Pano: Royal Match yorumlarında konuların payı](assets/dashboard.png)
+![Pano: her oyunun yorumlarında konuların payı](assets/dashboard.png)
 
 ## Hangi sorulara cevap aradık
-- Dream Games ve Peak oyunlarının yorumları hangi konularda ayrışıyor?
+- Oyunların yorumları hangi konularda ayrışıyor?
 - 1 yıldızlı yorumların arkasında hangi konular var?
 - Büyük bir dil modelinden damıtılan küçük bir model, bu işi insana ne kadar yakın yapabiliyor; hiç görmediği bir oyun türünde ne kadar düşüyor?
 
@@ -84,17 +84,23 @@ Tanımlar ve sınır kuralları: [`plan/taxonomy.md`](plan/taxonomy.md). Model, 
    - Model bütün temiz yorumları etiketledi.
    - Paylar güncellik ağırlığıyla hesaplandı: `w = 0,5 ^ (yaş / 365 gün)`. Panoda yarılanma süresi değiştirilebilir.
    - Yarılanma bir ödünleşimdir. Daha kısa yarılanmada Peak oyunları birkaç yüz güncel yoruma dayanır (180 günde Toy Blast'ın etkin örneklemi 189). Daha uzunda Peak'in eski yılları baskın olur: 365 günde Toy Blast'taki yorumların ağırlıklı ortalama yaşı 3,2 yıl, Royal Match'te 1,3 yıl.
-   - Stüdyo değeri, oyunlarının paylarının düz ortalamasıdır; yorumu çok olan oyun stüdyoya baskın gelmez.
    - Güven aralıkları ağırlıklı etkin örneklemle (Σw)² / Σw² hesaplanır (Wilson).
 7. **Doğal dağılım denetimi** (`src/audit_sample.py`, `src/audit.py`)
-   - **Neden:** altın set ve doğrulama seti yıldızlara dengeli seçildi (her yıldızdan eşit sayıda). Gerçekte ise puzzle yorumlarının %60'ı 5 yıldız, %24'ü 1 yıldız; 2–4 yıldız toplam %16. Modelin eşikleri dengeli sette ayarlandı, panodaki paylar ise gerçek dağılımdan hesaplanıyor. Modelin gerçek dağılımda hangi konuları fazla ya da az saydığını ve Dream–Peak farklarına model hatası karışıp karışmadığını ayrıca görmek gerekiyordu.
-   - **Nasıl:** Dream ve Peak'in dört oyununun son 365 gününden yıldıza bakmadan rastgele 533 yorum çekildi ve Fable ile etiketlendi. Model aynı yorumlarda Fable'la karşılaştırıldı. Referans insan değil Fable'dır (insana en yakın etiketleyici, 0,73). Bu set eğitime katılmadı, bağımsız test olarak duruyor.
+   - **Neden:** altın set ve doğrulama seti yıldızlara dengeli seçildi (her yıldızdan eşit sayıda). Gerçekte ise puzzle yorumlarının %60'ı 5 yıldız, %24'ü 1 yıldız; 2–4 yıldız toplam %16. Modelin eşikleri dengeli sette ayarlandı, panodaki paylar ise gerçek dağılımdan hesaplanıyor. Modelin gerçek dağılımda hangi konuları fazla ya da az saydığını ayrıca görmek gerekiyordu.
+   - **Nasıl:** en çok yorumu olan dört oyunun (Royal Match, Royal Kingdom, Toon Blast, Toy Blast) son 365 gününden yıldıza bakmadan rastgele 533 yorum çekildi ve Fable ile etiketlendi. Model aynı yorumlarda Fable'la karşılaştırıldı. Referans insan değil Fable'dır (insana en yakın etiketleyici, 0,73). Bu set eğitime katılmadı, bağımsız test olarak duruyor.
    - **Ne öğrendik:**
      - Model gerçek dağılımda Fable'la iyi uyumlu: micro-F1 0,78 [0,75–0,81].
-     - Ama yorum başına daha çok etiket veriyor (1,65'e karşı 1,49). Teknik şikâyeti 1,57 kat, hesap ve destek şikâyetini 1,30 kat, zorluk şikâyetini 1,19 kat fazla sayıyor; panoda bu konuların payları şişkin. Genel ve oynanış övgüsünü ise doğru sayıyor (0,99 kat).
-     - Dream–Peak karşılaştırmasında model yanıltıcı reklam farkını doğru ölçüyor (+13,7 / +13,7), ama etkinlik ve sosyal şikâyetinde ve teknik şikâyette Fable'dan farklı sonuç veriyor. Sebebi son aylarda çıkan sohbet kapatma şikâyetleri: şemamız bunları etkinlik ve sosyal sayıyor, model teknik sayıyor (aşağıda, "Teknik ve sohbet kapatma"). Bu yüzden aşağıdaki stüdyo karşılaştırması modelin değil, bu denetimin sayılarına dayanır.
+     - Ama şikâyetleri fazla sayıyor: yorum başına 1,65 etikete karşı 1,49. Teknik şikâyeti 1,57 kat, hesap ve destek şikâyetini 1,30 kat, zorluk şikâyetini 1,19 kat fazla sayıyor; panoda bu konuların payları şişkin. Olası neden: eşikler, şikâyetlerin gerçekte olduğundan çok daha sık olduğu yıldızlara dengeli bir sette ayarlandı. Genel ve oynanış övgüsünü ise doğru sayıyor (0,99 kat).
+     - Teknik şikâyetteki farkın bir kısmı bir tanım sınırından geliyor. Son aylarda bazı bölgelerde kapatılan oyun içi sohbetle ilgili şikâyetleri şemamız etkinlik ve sosyal sayıyor, model teknik sayıyor. Bu kural eğitimden sonra eklendi; eğitim verisindeki tek benzer örneği Fable da teknik diye etiketlemişti, yani model öğretmenini izliyor. Sohbet yorumları çıkarılınca da model teknik şikâyeti 1,36 kat fazla sayıyor; şişkinlik bu sınırdan bağımsız. Genel ders: kategori kuralları eğitimden sonra değişirse model yeniden eğitilmeli ya da raporlar buna göre okunmalı.
 
 ## Sonuçlar
+
+### Oyunlar arasında (model tahmini, yarılanma 365 gün)
+
+- **Reklam şikâyeti oyunun gelir modelini izliyor:** Pixel Flow (%45), Magic Sort (%59) ve Color Block Jam (%32) yorumlarında en sık konulardan biri; satın alma ağırlıklı dört büyük oyunda en fazla %6.
+- **Yanıltıcı reklam şikâyeti tek bir oyunda yoğun:** Royal Kingdom %23; diğer oyunlarda en fazla %8 (Royal Match).
+- **1 yıldızlı yorumlar (tüm dönem):** büyük oyunlarda zorluk, monetizasyon ve teknik şikâyetler önde (Royal Match'te zorluk %32, Toy Blast'ta teknik %45); Royal Kingdom'da yanıltıcı reklam (%38); küçük oyunlarda reklam (Magic Sort %78).
+- Teknik şikâyet payları şişkindir (model 1,57 kat fazla sayıyor, 7. madde); Pixel Flow ve Magic Sort'un yorumu az olduğu için payları belirsizdir.
 
 ### Model karnesi (referans: elle etiketlenmiş 140 puzzle yorumu)
 
@@ -110,36 +116,6 @@ Referans tek bir kişinin etiketidir; skorlar o kişiyle uyumu gösterir.
 - Sıralama: Fable > BERTurk > baseline.
 - **Öğrenme eğrisi:** doğrulama setinde micro-F1, 350 eğitim yorumunda 0,56; 700'de 0,67; 1.120'de 0,73; 2.346'da 0,80. Eğri hâlâ yükseliyor, yani daha fazla etiket büyük olasılıkla yine kazandırır.
 - **Konu bazında güçlü ve zayıf yanlar:** BERTurk reklam şikâyetinde (F1 0,98) ve teknik şikâyette (0,83) güçlü. En zayıf yaygın sınıf "oynanış övgüsü" (0,48). Bu sınıfta insan etiketleyici 47 yorum işaretledi, Fable 29, BERTurk 24. Farkın kaynağı çoğunlukla "genel övgü" ile "oynanış övgüsü" sınırı değil: ikisinin de övgü gördüğü 43 yorumun yalnızca 9'unda bu ikisi farklı seçildi. Asıl fark şikâyet yorumlarındaki geçerken söylenen övgüde ("oyun eğlenceli ama ..."): insan etiketleyicinin övgü yazıp Fable'ın yazmadığı 26 yorumun 23'ünde yorum aynı zamanda bir şikâyet içeriyor. Şema bu durumu açıkça tanımlamıyordu; Fable yalnızca şikâyeti, insan ikisini birden etiketledi. İki övgü sınıfı birleştirilince uyum biraz yükseliyor (BERTurk 0,69, Fable 0,75), ama şikâyet içindeki övgü farkı olduğu gibi kalıyor.
-
-### Dream Games ve Peak (son bir yıl, 533 yorumluk denetim)
-
-Bu karşılaştırma stüdyoların tamamını değil, her stüdyonun en çok kazanan puzzle oyunları arasından seçilen **ikişer oyununu** kapsar: Dream Games'ten Royal Match ve Royal Kingdom, Peak'ten Toon Blast ve Toy Blast. Peak'in listedeki Match Factory oyununun Türkçe yorumu çok az olduğu için yerine Toy Blast alındı.
-
-Fark, Dream Games oyunlarının payından Peak oyunlarının payının çıkarılmasıdır (yüzde puan); oyunlar eşit ağırlıkta. Referans Fable'ın aynı yorumlardaki etiketleri; yanında modelin aynı yorumlarda bulduğu fark.
-
-| Konu | Fark (Fable) | %95 aralık | Fark (model) |
-|---|---:|---|---:|
-| Yanıltıcı reklam şikâyeti | +13,7 | +9,4 … +17,9 | +13,7 |
-| Etkinlik ve sosyal şikâyeti | −11,4 | −16,2 … −6,7 | −1,1 |
-| Zorluk ve adalet şikâyeti | −7,1 | −13,5 … −0,7 | −6,4 |
-| Reklam övgüsü | +6,1 | +2,2 … +9,9 | +6,1 |
-| Hesap ve destek şikâyeti | −4,2 | −9,9 … +1,4 | −7,1 |
-| Teknik şikâyet | −1,8 | −8,0 … +4,3 | −9,2 |
-
-- **Yanıltıcı reklam:** Dream Games yorumlarında belirgin biçimde daha çok, özellikle Royal Kingdom'da. Model bunu doğru ölçüyor.
-- **Etkinlik ve sosyal:** Peak yorumlarında daha çok. Bu şikâyetlerin üçte ikisi (32'de 21) son aylarda sohbetin bazı bölgelerde kapatılmasıyla ilgili.
-- **Teknik ve sohbet kapatma:** model sohbet kapatma şikâyetlerini teknik sorun sayıyor, şemamız ([`plan/taxonomy.md`](plan/taxonomy.md)) etkinlik ve sosyal sayıyor. Sınır tartışmalı. Şemanın gerekçesi: sohbet bozulmadı, bilerek ve bölgeye göre kapatıldı, oyun da bunu bir uyarıyla söylüyor. Öte yandan oyuncuların bir kısmı kapatıldığını bilmeden "yazamıyorum, sorun mu var?" diye yazıyor; onların gözünde bu bir arıza. Anahtar kelimeyle bulunan 19 sohbet kapatma yorumu (17'si Toon Blast, 2'si Toy Blast) teknik sayılırsa farklar şöyle değişir:
-
-  | Konu (Dream − Peak, puan) | Sosyal sayılırsa (şema) | Teknik sayılırsa | Model |
-  |---|---:|---:|---:|
-  | Teknik şikâyet | −1,8 | −8,7 | −9,2 |
-  | Etkinlik ve sosyal şikâyeti | −11,4 | −4,6 | −1,1 |
-
-  Hangi kural seçilirse seçilsin bulgu aynı: Peak oyuncuları, çoğu Toon Blast'ta, son aylarda sohbetin kapatılmasından şikâyet ediyor. Değişen yalnızca bu şikâyetin hangi konuya yazıldığı. Kural, sonuçlar görüldükten sonra modelin lehine değiştirilmedi.
-- **Reklam övgüsü:** "reklam yok" övgüsü Dream Games yorumlarında daha sık.
-- 20 konu birlikte karşılaştırıldığı için bir tanesinin yalnızca şans eseri ayrışmış görünmesi mümkündür.
-
-Ayrıntı: `data/aggregates/audit_natural.json`, panoda 2. bölümün altı.
 
 ## Ek: Model hiç görmediği bir türde (101 Okey Plus)
 
@@ -163,11 +139,9 @@ Model yalnızca puzzle yorumlarıyla eğitildi. 101 Okey Plus bir taş oyunu; bu
 - **Övgü payları muhafazakârdır:** model Fable'ı izlediği için şikâyet içinde geçerken söylenen övgüleri ("eğlenceli ama ...") çoğunlukla saymaz; panodaki övgü payları bu yüzden düşük kalır. "Genel övgü" ile "oynanış övgüsü" arasındaki sınır insan için bile net olmadığından ikisi raporlarda tek satırdır.
 - **İnsan etiketi:** altın set tek bir kişinin etiketidir; ikinci bir etiketleyici ya da aynı kişinin tekrar etiketlemesi yapılmadı, bu yüzden insan tarafındaki hata payı ölçülmedi.
 - **Dengeli seçim:** altın set rastgele değil, yıldızlara dengeli seçildi (her yıldızdan eşit sayıda). Bu yüzden altın setteki konu dağılımı gerçek dağılımı yansıtmaz. Modelin eşikleri ve erken durdurması da yıldızlara dengeli doğrulama setinde ayarlandı.
-- **Yeni konular:** eğitim verisi uzun bir döneme yayıldığı için model yeni çıkan konuları (ör. sohbetin kapatılması) yanlış sınıflayabiliyor. Güncel dönem için 533 yorumluk Fable denetimi referans alındı (`data/aggregates/audit_natural.json`). Denetim insan değil Fable'a göre ölçer.
 - **Model hatası:** paylar modelin tahminidir ve model hatası için düzeltilmedi. Güven aralıkları yalnızca örnekleme belirsizliğini içerir. Son bir yıllık denetimde model teknik şikâyeti 1,57 kat, hesap ve destek şikâyetini 1,30 kat, zorluk şikâyetini 1,19 kat fazla sayıyor.
 - **Az yorumlu oyunlar:** Peak oyunlarının son 180 günde çok az yorumu var (Toy Blast 41, Toon Blast 117). 365 günlük yarılanmayla bu oyunların etkin örneklemi yaklaşık 1.000; ama bu kez payların arkasında ağırlıklı olarak 2–3 yıllık yorumlar var. Pixel Flow (257) ve Magic Sort (415) yorumlarının neredeyse hepsi eğitim ya da test setlerinde; bu oyunların panodaki payları belirsiz.
 - **Az örnekli sınıflar:** 21 sınıfın 11'inin doğrulama setinde 10'dan az örneği var. Bu sınıfların skorları ve payları güvenilir değil.
-- **Stüdyo karşılaştırması** ikişer oyuna dayanır ve oyunlar arasındaki fark çoğu zaman stüdyolar arasındaki fark kadar büyüktür. Stüdyolar hakkında genel bir yargı değildir.
 - **Tek eğitim:** her model tek seed (42) ile bir kez eğitildi.
 
 ## Lisans
