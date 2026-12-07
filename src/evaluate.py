@@ -123,6 +123,13 @@ def score(y: np.ndarray, p: np.ndarray, classes: list[str], seed: int = SEED, pe
         "_boot": boot,
     }
     if per_label:
+        # Reporting-only merged classes (aggregate.MERGED) get a per-label row too; the overall
+        # scores above stay on the model's own classes.
+        from aggregate import merged_columns
+        ym, ids = merged_columns(y, classes)
+        pm, _ = merged_columns(p, classes)
+        y, p, classes = np.hstack([y, ym]), np.hstack([p, pm]), classes + ids
+        per = f1_scores(y, p)[0]
         # f1 is null when the label is in neither the reference nor the prediction (undefined).
         out["per_label"] = {c: {"f1": round(float(per[j]), 3) if (y[:, j].any() or p[:, j].any()) else None,
                                 "support": int(y[:, j].sum()), "predicted": int(p[:, j].sum())}

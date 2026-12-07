@@ -14,8 +14,8 @@
     "note": "random draw of recent reviews, not balanced by star; texts in the gold pool or the Fable pool were skipped"
   },
   "labels_per_review": {
-    "fable": 1.229,
-    "model": 1.388
+    "fable": 1.49,
+    "model": 1.645
   },
   "scores": {
     "micro_f1": 0.7785,
@@ -238,6 +238,18 @@
         0.321,
         1.0
       ]
+    },
+    "genel_oynanis/ovgu": {
+      "fable": 139,
+      "model": 137,
+      "ratio": 0.986,
+      "precision": 0.927,
+      "recall": 0.914,
+      "f1": 0.92,
+      "ratio_ci": [
+        0.922,
+        1.057
+      ]
     }
   },
   "games": {
@@ -327,6 +339,10 @@
         "diger": {
           "fable": 0.0333,
           "model": 0.0133
+        },
+        "genel_oynanis/ovgu": {
+          "fable": 0.2133,
+          "model": 0.2133
         }
       }
     },
@@ -416,6 +432,10 @@
         "diger": {
           "fable": 0.0467,
           "model": 0.0067
+        },
+        "genel_oynanis/ovgu": {
+          "fable": 0.32,
+          "model": 0.32
         }
       }
     },
@@ -505,6 +525,10 @@
         "diger": {
           "fable": 0.0333,
           "model": 0.04
+        },
+        "genel_oynanis/ovgu": {
+          "fable": 0.22,
+          "model": 0.2133
         }
       }
     },
@@ -594,6 +618,10 @@
         "diger": {
           "fable": 0.0361,
           "model": 0.0361
+        },
+        "genel_oynanis/ovgu": {
+          "fable": 0.3133,
+          "model": 0.3012
         }
       }
     }
@@ -819,6 +847,16 @@
         "diff_model": -0.0281,
         "fable_ci_excludes_zero": false,
         "same_sign": false
+      },
+      "genel_oynanis/ovgu": {
+        "diff_fable": 0.0,
+        "diff_fable_ci": [
+          -0.0768,
+          0.0769
+        ],
+        "diff_model": 0.0094,
+        "fable_ci_excludes_zero": false,
+        "same_sign": true
       }
     }
   }

@@ -1,7 +1,7 @@
 """Stage 6, step 2: turn model predictions into aggregate counts (numbers only, no text).
 
 Rules (plan.md, Stage 6):
-- Recency weight w = 0.5 ** (age_days / half_life), default half-life 180 days. Applied per month
+- Recency weight w = 0.5 ** (age_days / half_life), default half-life 365 days (180 until 2026-12-07). Applied per month
   (age measured from mid-month) so the dashboard can recompute it for any half-life.
 - Optional helpful-vote multiplier (1 + ln(1 + thumbs_up)), off by default.
 - Monthly trends are unweighted.
@@ -9,6 +9,8 @@ Rules (plan.md, Stage 6):
 - Every share comes with the sample size (n), the effective sample size under weighting and a
   95% Wilson interval.
 - All data is Android (Google Play, lang=tr); iOS reviews are not covered.
+- Reporting merge: general praise and gameplay praise are shown as one class (MERGED below). The
+  model still predicts the two separately; a review counts once if it has either.
 
 Outputs: data/aggregates/monthly_counts.json, star_by_category.json, versions.json,
 category_shares.json and the dashboard bundle docs/data/dashboard.js.
@@ -29,7 +31,7 @@ from scrape import ROOT, load_config  # noqa: E402
 PRED_DIR = ROOT / "data" / "predictions"
 AGG_DIR = ROOT / "data" / "aggregates"
 DOCS_DATA = ROOT / "docs" / "data"
-HALF_LIFE = 180
+HALF_LIFE = 365
 MIN_VERSION_REVIEWS = 20
 MAX_VERSIONS = 60
 PLATFORM = "Android (Google Play, lang=tr)"
@@ -39,8 +41,32 @@ CAT_NAMES = {
     "yaniltici_reklam": "Yanıltıcı reklam", "zorluk_adalet": "Zorluk ve adalet",
     "monetizasyon": "Monetizasyon", "hesap_destek": "Hesap ve destek", "can_enerji": "Can ve bekleme",
     "etkinlik_sosyal": "Etkinlik ve sosyal", "genel": "Genel", "diger": "Diğer",
+    "genel_oynanis": "Genel ve oynanış",
 }
 POL_NAMES = {"sikayet": "şikâyet", "ovgu": "övgü", "istek": "istek"}
+# Reporting-only merge (Eren, 2026-12-07): where praise is about the game as a whole or about its
+# gameplay is unclear even for a human labeler, so the reports show one praise class.
+MERGED = {"genel_oynanis/ovgu": ("genel/ovgu", "oynanis_icerik/ovgu")}
+
+
+def report_classes(classes: list[str]) -> list[str]:
+    """Model classes with each merged group replaced by its merged class (at the first member's place)."""
+    out = []
+    for c in classes:
+        for new, parts in MERGED.items():
+            if c in parts:
+                c = new if c == parts[0] else None
+                break
+        if c:
+            out.append(c)
+    return out
+
+
+def merged_columns(y: np.ndarray, classes: list[str]) -> tuple[np.ndarray, list[str]]:
+    """Boolean matrix of the merged classes (a row is true if any member is true)."""
+    ids = [new for new, parts in MERGED.items() if all(p in classes for p in parts)]
+    cols = [np.any([y[:, classes.index(p)] for p in MERGED[new]], axis=0) for new in ids]
+    return (np.stack(cols, axis=1) if cols else np.zeros((len(y), 0), dtype=bool)), ids
 
 
 def wilson(p: float, n: float, z: float = 1.96) -> tuple[float, float]:
@@ -102,6 +128,10 @@ def main() -> None:
     frames = {g: pd.read_parquet(PRED_DIR / f"{g}.parquet") for g in games}
     meta_cols = {"review_id", "game", "score", "at", "thumbs_up", "app_version"}
     classes = [c for c in next(iter(frames.values())).columns if c not in meta_cols]
+    for df in frames.values():
+        for new, parts in MERGED.items():
+            df[new] = df[list(parts)].any(axis=1)
+    model_classes, classes = classes, report_classes(classes)
     ref = max(f["at"].max() for f in frames.values()).normalize()
 
     game_meta, month_out, star_out, version_out, share_out = [], {}, {}, {}, {"games": {}, "studios": {}}
@@ -161,19 +191,19 @@ def main() -> None:
     # An evaluation made with another model (different class list) must not sit next to these predictions.
     for key in ("evaluation", "evaluation_val"):
         blocks = [b for b in models.get(key, {}).values() if isinstance(b, dict) and "classes" in b]
-        if any(b["classes"] != classes for b in blocks):
+        if any(b["classes"] != model_classes for b in blocks):
             print(f"WARNING: {key}.json was made with a different class list than the predictions; "
                   "left out of the dashboard. Rerun src/evaluate.py.")
             del models[key]
     # Same rule for the natural-distribution audit (src/audit.py): it describes one specific model.
-    if "audit" in models and list(models["audit"]["classes"]) != classes:
+    if "audit" in models and [c for c in models["audit"]["classes"] if c not in MERGED] != model_classes:
         print("WARNING: audit_natural.json was made with a different class list; left out. Rerun src/audit.py.")
         del models["audit"]
     if any(isinstance(b, dict) and "warning" in b for b in models.get("evaluation", {}).values()):
         print("WARNING: evaluation.json covers only part of the gold set; left out of the dashboard.")
         del models["evaluation"]
 
-    bundle = {**header, "classes": class_meta(classes), "games": game_meta, "monthly": month_out,
+    bundle = {**header, "classes": class_meta(classes), "model_classes": class_meta(model_classes), "games": game_meta, "monthly": month_out,
               "stars": star_out, "versions": version_out, "models": models}
     DOCS_DATA.mkdir(parents=True, exist_ok=True)
     # A .js file (not .json) so docs/index.html also works when opened straight from disk.

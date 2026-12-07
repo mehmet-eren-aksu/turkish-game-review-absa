@@ -143,6 +143,11 @@
           "f1": 0.0,
           "support": 6,
           "predicted": 1
+        },
+        "genel_oynanis/ovgu": {
+          "f1": 0.691,
+          "support": 69,
+          "predicted": 41
         }
       }
     },
@@ -264,6 +269,11 @@
           "f1": 0.111,
           "support": 6,
           "predicted": 12
+        },
+        "genel_oynanis/ovgu": {
+          "f1": 0.642,
+          "support": 69,
+          "predicted": 40
         }
       }
     },
@@ -397,6 +407,11 @@
           "f1": 0.4,
           "support": 6,
           "predicted": 4
+        },
+        "genel_oynanis/ovgu": {
+          "f1": 0.754,
+          "support": 69,
+          "predicted": 45
         }
       }
     },
@@ -518,6 +533,11 @@
           "f1": 0.4,
           "support": 4,
           "predicted": 1
+        },
+        "genel_oynanis/ovgu": {
+          "f1": 0.93,
+          "support": 45,
+          "predicted": 41
         }
       }
     },
@@ -697,6 +717,11 @@
           "f1": 0.0,
           "support": 0,
           "predicted": 1
+        },
+        "genel_oynanis/ovgu": {
+          "f1": 0.765,
+          "support": 18,
+          "predicted": 16
         }
       }
     },
@@ -818,6 +843,11 @@
           "f1": 0.0,
           "support": 0,
           "predicted": 10
+        },
+        "genel_oynanis/ovgu": {
+          "f1": 0.727,
+          "support": 18,
+          "predicted": 15
         }
       }
     },
@@ -946,6 +976,11 @@
           "f1": null,
           "support": 0,
           "predicted": 0
+        },
+        "genel_oynanis/ovgu": {
+          "f1": 0.848,
+          "support": 18,
+          "predicted": 15
         }
       }
     },
@@ -1067,6 +1102,11 @@
           "f1": 0.0,
           "support": 0,
           "predicted": 1
+        },
+        "genel_oynanis/ovgu": {
+          "f1": 0.903,
+          "support": 15,
+          "predicted": 16
         }
       }
     },
@@ -1115,10 +1155,10 @@
     ],
     "note": "macro_f1 of each set averages the labels present in that set; macro_f1_common_labels uses the same labels on both sides",
     "macro_f1_common_labels": {
-      "labels": 13,
-      "puzzle": 0.5117,
-      "okey": 0.3881,
-      "drop": 0.1236
+      "labels": 14,
+      "puzzle": 0.5245,
+      "okey": 0.415,
+      "drop": 0.1095
     },
     "per_label_f1_drop": {
       "can_enerji/istek": null,
@@ -1141,7 +1181,8 @@
       "yaniltici_reklam/sikayet": null,
       "zorluk_adalet/ovgu": null,
       "zorluk_adalet/sikayet": 0.063,
-      "diger": null
+      "diger": null,
+      "genel_oynanis/ovgu": -0.074
     },
     "per_label_support": {
       "can_enerji/istek": [
@@ -1227,6 +1268,10 @@
       "diger": [
         6,
         0
+      ],
+      "genel_oynanis/ovgu": [
+        69,
+        18
       ]
     }
   }

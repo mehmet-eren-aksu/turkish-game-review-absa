@@ -76,6 +76,14 @@ Aşama 8 — Eren'in altın seti geldi (`data/labels/gold_puzzle.jsonl` 140, `go
 - 7 Aralık 2026 — Eren'in altın seti (140 + 100) `data/labels/` altına alındı; `evaluate.py` ve `aggregate.py` hatasız çalıştı, pano karnesi Eren'e göre güncellendi; `tools/label_gold.html`'de NaN içeren satırların okunamaması düzeltildi (Eren). Sorun yok.
 - 7 Aralık 2026 — README yazıldı (özet, 3 ana sayı, veri, yöntem, sonuçlar, Okey hata analizi, Dream–Peak denetim tablosu, sınırlılıklar, yeniden üretme). Sorun: GitHub Pages adresi 404, depo herkese kapalı.
 
+- 7 Aralık 2026 (akşam) — Eren'in kararları uygulandı: (1) altın set mutlak doğru sayılmaz, skorlar "insanla uyum" diye yazıldı (pano, README); (3) varsayılan yarılanma 180 → 365 gün (`src/aggregate.py`, pano; gerekçe README Yöntem 6); (4) Dream–Peak'in stüdyo değil ikişer oyun karşılaştırması olduğu ve Toy Blast'ın Match Factory yerine geldiği açıkça yazıldı; (5) 101 Okey Plus ana seçiciden çıktı, panoda 6. bölüm ve README'de "Ek" olarak ayrı gösteriliyor. Bekleyen: (2) 4 kelime kuralının kaldırılması, kısa yorumların nasıl doğrulanacağı kararına bağlı. Commit edilmedi.
+
+- 7 Aralık 2026 (gece) — Karar (Eren): 4 kelime kuralı kalır, kısa yorumlar etiketlenmez; README'de "geriye bakınca hatalı tercih" diye yazıldı. Övgü analizi: Eren ile Fable'ın övgü farkının çoğu genel/oynanış sınırından değil (ortak övgülü 43 yorumun 9'u), şikâyet içinde geçerken söylenen övgüden geliyor (Eren'in övgü yazıp Fable'ın yazmadığı 26 yorumun 23'ü). README'deki eski açıklama düzeltildi, pano ve README'ye "övgü payları muhafazakâr" notu eklendi. Birleştirilmiş övgü sınıfında uyum: Fable–Eren 0,75, BERTurk–Eren 0,69. Commit edilmedi.
+
+- 7 Aralık 2026 (gece, 2) — Karar (Eren): genel övgü ile oynanış övgüsü raporlarda tek satır ("Genel ve oynanış · övgü", `aggregate.MERGED`). Model hâlâ ikisini ayrı tahmin eder; genel skorlar (21 model sınıfı) değişmedi. Birleşik satırın F1'i: puzzle BERTurk–Eren 0,69, Fable–Eren 0,75; Okey BERTurk–Eren 0,77; denetimde model/Fable sayım oranı 0,99. evaluate, audit, aggregate yeniden çalıştırıldı; pano kontrolü 780 değer tuttu. Commit edilmedi.
+
+- 7 Aralık 2026 (gece, 3) — README düzenlemeleri (Eren): "Üç sayı" tablosu yerine "Kısaca" (Dream–Peak satırı çıktı), "Hangi sorulara cevap aradık", sürüm sorusu çıktı, F1/bootstrap açıklaması, denetimin nedeni ve sonuçları, yıldız dengesinin nedeni; alt kategorilerden bahsedilmiyor. Sohbet kapatma: kural sosyal kalır, ama sınırın tartışmalı olduğu ve teknik sayılırsa Dream–Peak farklarının (teknik −8,7, sosyal −4,6) README ve panoda yazıldı. Commit edilmedi.
+
 ## Kota günlüğü
 5 saatlik limit %88 olunca yeni parti başlatılmaz. Ölçüm: partiden hemen önce ve sonra.
 

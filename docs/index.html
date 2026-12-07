@@ -74,7 +74,7 @@
 
   <div class="controls">
     <label>Oyun / stüdyo <select id="entity"></select></label>
-    <label>Yarılanma <input type="range" id="half" min="30" max="720" step="30" value="180"> <strong id="halfVal"></strong></label>
+    <label>Yarılanma <input type="range" id="half" min="30" max="720" step="5" value="365"> <strong id="halfVal"></strong></label>
     <label><input type="checkbox" id="thumbs"> Faydalı oy çarpanı</label>
   </div>
 
@@ -90,7 +90,7 @@
 
   <section>
     <h2>2. Dream Games ve Peak oyunlarının yorumları nerede ayrışıyor?</h2>
-    <p class="sub">Her stüdyonun değeri, oyunlarının oranlarının düz ortalamasıdır; her oyun eşit ağırlıkta sayılır. Küçük işaretler tek tek oyunlardır: aynı stüdyonun iki oyunu birbirinden uzaksa fark stüdyoya değil o oyuna aittir. Çizgiler %95 güven aralığı. Sağdaki sayı farkın kendisi ve %95 aralığıdır (yüzde puan): soluk yazılan satırlarda aralık sıfırı içerir, fark var denemez. 21 konu birlikte karşılaştırıldığı için bir tanesi yalnızca şans eseri ayrışmış görünebilir. Android yorumları.</p>
+    <p class="sub">Bu karşılaştırma stüdyoların tamamını değil, her stüdyonun en çok kazanan puzzle oyunları arasından seçilen ikişer oyununu kapsar: Dream Games'ten Royal Match ve Royal Kingdom, Peak'ten Toon Blast ve Toy Blast (Peak'in listedeki Match Factory oyununun Türkçe yorumu çok az olduğu için yerine Toy Blast alındı). Her stüdyonun değeri bu iki oyunun oranlarının düz ortalamasıdır. Küçük işaretler tek tek oyunlardır: aynı stüdyonun iki oyunu birbirinden uzaksa fark stüdyoya değil o oyuna aittir. Çizgiler %95 güven aralığı. Sağdaki sayı farkın kendisi ve %95 aralığıdır (yüzde puan): soluk yazılan satırlarda aralık sıfırı içerir, fark var denemez. 20 konu birlikte karşılaştırıldığı için bir tanesi yalnızca şans eseri ayrışmış görünebilir. Android yorumları.</p>
     <div class="legend"><span><span class="dot a" style="position:static;display:inline-block;margin:0 6px 0 0;box-shadow:none;vertical-align:-2px"></span>Dream Games</span>
       <span><span class="dot b" style="position:static;display:inline-block;margin:0 8px 0 2px;box-shadow:none;vertical-align:-2px"></span>Peak</span>
       <span><span class="gdot a" style="position:static;display:inline-block;margin:0 3px 1px 0"></span><span class="gdot b" style="position:static;display:inline-block;margin:0 7px 1px 2px"></span>tek tek oyunlar</span></div>
@@ -124,6 +124,12 @@
   </section>
 
   <section>
+    <h2>6. Ek: Model hiç görmediği bir oyun türünde (101 Okey Plus)</h2>
+    <p class="sub">Model yalnızca puzzle oyunlarının yorumlarıyla eğitildi. 101 Okey Plus bir taş oyunu; bu bölüm, modelin daha önce görmediği türdeki yorumları nasıl etiketlediğini gösterir. Okey yukarıdaki bölümlerde yer almaz.</p>
+    <div id="okey"></div>
+  </section>
+
+  <section>
     <h2>Yöntem ve sınırlılıklar</h2>
     <ul id="method"></ul>
   </section>
@@ -144,7 +150,7 @@ const classById = Object.fromEntries(D.classes.map((c) => [c.id, c]));
 const gameById = Object.fromEntries(D.games.map((g) => [g.id, g]));
 const studios = {};
 D.games.filter((g) => g.role === "main").forEach((g) => (studios[g.studio] = studios[g.studio] || []).push(g.id));
-const state = { entity: "g:" + D.games[0].id, half: 180, thumbs: false, sub: null };
+const state = { entity: "g:" + D.games[0].id, half: 365, thumbs: false, sub: null };
 
 /* ---------- statistics (same formulas as src/aggregate.py) ---------- */
 function wilson(p, n) {
@@ -243,9 +249,10 @@ function drawAudit() {
   const real = rows.filter((r) => r.e.fable_ci_excludes_zero);
   let h = `<h3 style="margin:18px 0 4px;font-size:15px">Bu farklar doğru mu? Doğrulama örneklemi</h3>
     <p class="note" style="margin-top:0">Dört oyunun son ${AUDIT.sample.window_days} gününden yıldıza bakılmadan rastgele ${num(n)} yorum çekildi ve Fable 5.2 ile ayrıca etiketlendi. Aşağıda aynı yorumlarda Fable'ın bulduğu fark ile modelin bulduğu fark yan yana. Bu örneklem ağırlıksızdır, bu yüzden sayılar yukarıdaki grafikle birebir aynı olmaz. Referans insan değil Fable'dır.</p>`;
-  if (wrong.length) h += `<div class="warn"><strong>Model şu konularda yanılıyor:</strong> ` + wrong.map((r) =>
+  if (wrong.length) h += `<div class="warn"><strong>Model şu konularda Fable'dan ayrılıyor:</strong> ` + wrong.map((r) =>
     `${r.c.label} (model ${signed(r.e.diff_model)} puan, Fable ${signed(r.e.diff_fable)} puan, aralık ${range(r.e)})`).join("; ") +
-    `. Yukarıdaki grafikte bu konuların farkına güvenmeyin.</div>`;
+    `. Yukarıdaki grafikte bu konuların farkına güvenmeyin.` +
+    (wrong.some((r) => r.c.id === "teknik/sikayet") ? ` Teknik ve etkinlik/sosyal farkının çoğu son aylardaki sohbet kapatma şikâyetlerinden geliyor: şemamız bunları etkinlik ve sosyal sayıyor, model teknik sayıyor. Sohbet bilerek kapatıldığı için şema sosyal diyor, ama oyuncuların bir kısmı bunu arıza sanıyor; sınır tartışmalı. Hangisi seçilirse seçilsin bulgu aynı: Peak oyuncuları sohbetin kapatılmasından şikâyet ediyor.` : "") + `</div>`;
   h += `<p class="note"><strong>Fable'a göre fark görülen konular</strong> (aralık sıfırı içermiyor): ` +
     (real.length ? real.map((r) => `${r.c.label} ${signed(r.e.diff_fable)} puan`).join(", ") : "yok") + `.</p>`;
   h += `<details><summary>Tablo olarak göster</summary><div class="scroll"><table><tr><th>Konu</th><th>Fable'a göre fark (Dream − Peak)</th><th>%95 aralık</th><th>Modele göre fark</th><th>Model / Fable sayım oranı</th></tr>` +
@@ -356,16 +363,19 @@ function drawModel() {
   const row = (label, b) => b ? `<tr><td>${label}</td><td>${f(b.micro_f1, b.micro_f1_ci)}</td><td>${f(b.macro_f1, b.macro_f1_ci)}</td><td>${num(b.n)}</td></tr>`
                               : `<tr><td>${label}</td><td colspan="3" style="text-align:center;color:var(--muted)">altın set bekleniyor</td></tr>`;
   let h = gold ? "" : `<div class="warn"><strong>Altın set bekleniyor.</strong> Aşağıdaki skorlar doğrulama setinde ölçüldü (280 yorum); referans Eren'in değil Fable'ın etiketleri. Eşikler ve erken durdurma aynı sette ayarlandığı için skorlar iyimserdir.</div>`;
+  if (gold) h += `<p class="note" style="margin-top:0">Referans: 7 puzzle oyunundan 140 yorum, tek bir kişi (Eren) tarafından elle etiketlendi. İnsan etiketi de hata yapabilir: skorlar mutlak doğruluk değil, bu kişinin etiketleriyle uyumdur. Fable ile insanın ayrıştığı yerlerde hangisinin haklı olduğu bilinmez.</p>`;
   h += `<div class="scroll"><table style="margin-top:12px"><tr><th>Model</th><th>Micro-F1 [%95 GA]</th><th>Macro-F1 [%95 GA]</th><th>n</th></tr>`;
   h += row("Baseline: TF-IDF + lojistik regresyon", src && src[`baseline_vs_${ref}`]);
   h += row("BERTurk (öğrenci)", src && src[`berturk_vs_${ref}`]);
-  h += row("Fable 5.2 (öğretmen), Eren'e göre", gold ? src.fable_vs_eren : null);
-  h += row("BERTurk, 101 Okey Plus'ta (genelleme testi)", gold && M.evaluation.okey ? M.evaluation.okey.berturk_vs_eren : null);
+  h += row("Fable 5.2 (öğretmen)", gold ? src.fable_vs_eren : null);
   h += `</table></div>`;
   if (src && src[`berturk_vs_${ref}`]) {
     const a = src[`berturk_vs_${ref}`].per_label, b = src[`baseline_vs_${ref}`].per_label;
     h += `<details><summary>Konu başına F1</summary><div class="scroll"><table><tr><th>Konu</th><th>BERTurk</th><th>Baseline</th><th>Örnek sayısı</th></tr>` +
-      D.classes.map((c) => a[c.id] ? `<tr><td>${c.label}</td><td>${f1(a[c.id].f1)}</td><td>${f1(b[c.id].f1)}</td><td>${a[c.id].support}</td></tr>` : "").join("") + `</table></div></details>`;
+      // The model's own classes, then the reporting-only merged praise class used in the charts above.
+      [...(D.model_classes || []), ...D.classes.filter((c) => !(D.model_classes || []).some((m) => m.id === c.id))]
+        .map((c) => a[c.id] ? `<tr><td>${c.label}</td><td>${f1(a[c.id].f1)}</td><td>${f1(b[c.id].f1)}</td><td>${a[c.id].support}</td></tr>` : "").join("") + `</table></div>` +
+      `<p class="note">Model genel övgü ile oynanış övgüsünü ayrı tahmin eder; panodaki grafiklerde ikisi tek satırda birleşik gösterilir ("Genel ve oynanış · övgü"), çünkü bu sınır insan etiketleyici için de net değil. Birleşik satır iki sınıfın herhangi birini içeren yorumları sayar.</p></details>`;
   }
   const t = M.berturk;
   if (t) h += `<p class="note">BERTurk: ${t.train_size} yorumla eğitildi, en iyi epoch ${t.best_epoch} / ${t.epochs_run}. Etiket başına eşikler doğrulama setinde ayarlandı.</p>`;
@@ -401,6 +411,37 @@ function learningCurve(lc) {
     <details><summary>Sayılar</summary><div class="scroll"><table><tr><th>Eğitim yorumu</th><th>Micro-F1</th><th>Macro-F1 (≥${lc.min_support} örnek)</th><th>Macro-F1 (${lc.n_classes} sınıf)</th><th>En iyi epoch</th></tr>${rows}</table></div></details>`;
 }
 
+/* ---------- 6. unseen genre: 101 Okey Plus ---------- */
+function drawOkey() {
+  const E = (D.models || {}).evaluation, okeyId = (D.games.find((g) => g.role !== "main") || {}).id;
+  if (!okeyId) { $("okey").innerHTML = ""; return; }
+  const f = (b, k) => b ? `${num(b[k], 2)} <span style="color:var(--muted)">[${num(b[k + "_ci"][0], 2)} – ${num(b[k + "_ci"][1], 2)}]</span>` : "–";
+  let h = "";
+  if (E && E.okey && E.puzzle) {
+    const o = E.okey, p = E.puzzle, G = E.generalization || {}, d = o.distillation || {};
+    const row = (label, bp, bo) => `<tr><td>${label}</td><td>${f(bp, "micro_f1")}</td><td>${f(bo, "micro_f1")}</td><td>${f(bo, "macro_f1")}</td></tr>`;
+    h += `<p class="note" style="margin-top:0">Altın set: ${num(o.berturk_vs_eren.n)} Okey yorumu, puzzle setindeki gibi tek bir kişi tarafından elle etiketlendi (hatasız değildir).</p>
+      <div class="scroll"><table><tr><th>Model</th><th>Puzzle micro-F1</th><th>Okey micro-F1 [%95 GA]</th><th>Okey macro-F1 [%95 GA]</th></tr>` +
+      row("Fable 5.2 (öğretmen)", p.fable_vs_eren, o.fable_vs_eren) + row("BERTurk (öğrenci)", p.berturk_vs_eren, o.berturk_vs_eren) +
+      row("Baseline: TF-IDF + lojistik regresyon", p.baseline_vs_eren, o.baseline_vs_eren) + `</table></div>`;
+    if (G.micro_f1_drop !== undefined) h += `<p class="note">Öğretmen Fable yeni türde düşmüyor; öğrencinin öğretmenden geride kalışı (damıtma kaybı, micro-F1) puzzle'da ${num(p.distillation.micro_f1_loss, 2)}, Okey'de ${num(d.micro_f1_loss, 2)}. BERTurk'ün puzzle'a göre düşüşü micro-F1'de ${num(G.micro_f1_drop, 3)} [${num(G.micro_f1_drop_ci[0], 3)} – ${num(G.micro_f1_drop_ci[1], 3)}]${G.micro_f1_drop_ci[0] <= 0 ? ": aralık sıfırı içeriyor, 100 yorumla düşüş kesinleşmiyor" : ""}.</p>`;
+    const pa = p.berturk_vs_eren.per_label, oa = o.berturk_vs_eren.per_label;
+    const rows = D.classes.filter((c) => oa[c.id] && oa[c.id].support > 0).sort((a, b) => oa[b.id].support - oa[a.id].support);
+    h += `<h3 style="margin:18px 0 4px;font-size:15px">Hangi konular yeni türe taşındı?</h3><div class="scroll"><table><tr><th>Konu</th><th>BERTurk F1, puzzle</th><th>BERTurk F1, Okey</th><th>Okey'de örnek</th></tr>` +
+      rows.map((c) => { const a = pa[c.id] && pa[c.id].f1, b = oa[c.id].f1, low = oa[c.id].support < 5;
+        return `<tr${low ? ' style="opacity:.55"' : ""}><td>${c.label}</td><td>${a === null || a === undefined ? "–" : num(a, 2)}</td><td>${b === null ? "–" : num(b, 2)}</td><td>${oa[c.id].support}</td></tr>`; }).join("") +
+      `</table></div><p class="note">Soluk satırlarda Okey'de 5'ten az örnek var; bu F1 değerleri güvenilir değil.</p>`;
+  }
+  const s = gameShares(okeyId), top = D.classes.map((c) => ({ c, ...s.shares[c.id] })).sort((a, b) => b.p - a.p).slice(0, 8);
+  const F = E && E.okey ? E.okey.berturk_vs_eren.per_label : {};
+  h += `<h3 style="margin:18px 0 4px;font-size:15px">Model Okey yorumlarını nasıl etiketledi?</h3>
+    <p class="note" style="margin-top:0">${num(s.n)} yorum, yarılanma ${state.half} gün, etkin örneklem ${num(s.neff)}. En sık 8 konu; yanında modelin Okey altın setindeki F1 değeri, yani bu payın ne kadar güvenilir olduğu.</p>
+    <div class="scroll"><table><tr><th>Konu</th><th>Pay [%95 GA]</th><th>F1 (Okey altın seti)</th></tr>` +
+    top.map((r) => `<tr><td>${r.c.label}</td><td>${pct(r.p, 1)} <span style="color:var(--muted)">[${pct(r.lo, 1)} – ${pct(r.hi, 1)}]</span></td><td>${F[r.c.id] && F[r.c.id].support ? num(F[r.c.id].f1, 2) + ` (n = ${F[r.c.id].support})` : "ölçülmedi"}</td></tr>`).join("") +
+    `</table></div>`;
+  $("okey").innerHTML = h;
+}
+
 /* ---------- wiring ---------- */
 function chips(id, redraw) {
   const ms = members(), box = $(id); box.innerHTML = "";
@@ -410,30 +451,32 @@ function chips(id, redraw) {
 }
 function drawAll() {
   $("halfVal").textContent = state.half + " gün";
-  drawBars(); drawDumbbell(); drawAudit(); chips("s3games"); chips("s4games"); drawTrend(); drawHeat();
+  drawBars(); drawDumbbell(); drawAudit(); drawOkey(); chips("s3games"); chips("s4games"); drawTrend(); drawHeat();
 }
 function init() {
-  const total = D.games.reduce((a, g) => a + g.n, 0);
-  $("lede").textContent = `${D.games.length} oyunun ${num(total)} Google Play yorumu, bir dil modeliyle konu ve yön (şikâyet, övgü, istek) bazında etiketlendi. Veri: ${D.platform}, ${D.ref_date} itibarıyla.`;
-  const main = D.games.filter((g) => g.role === "main"), other = D.games.filter((g) => g.role !== "main");
+  const mainGames = D.games.filter((g) => g.role === "main"), okeyN = D.games.filter((g) => g.role !== "main").reduce((a, g) => a + g.n, 0);
+  const total = mainGames.reduce((a, g) => a + g.n, 0);
+  $("lede").textContent = `${mainGames.length} puzzle oyununun ${num(total)} Google Play yorumu (ve ek olarak 101 Okey Plus'ın ${num(okeyN)} yorumu, 6. bölüm), bir dil modeliyle konu ve yön (şikâyet, övgü, istek) bazında etiketlendi. Veri: ${D.platform}, ${D.ref_date} itibarıyla.`;
+  const main = D.games.filter((g) => g.role === "main");
   $("entity").innerHTML = `<optgroup label="Oyunlar">${main.map((g) => `<option value="g:${g.id}">${g.title}</option>`).join("")}</optgroup>` +
-    `<optgroup label="Stüdyolar (oyunlar eşit ağırlıkta)">${Object.keys(studios).map((s) => `<option value="s:${s}">${s}</option>`).join("")}</optgroup>` +
-    `<optgroup label="Genelleme testi">${other.map((g) => `<option value="g:${g.id}">${g.title}</option>`).join("")}</optgroup>`;
+    `<optgroup label="Stüdyolar (oyunlar eşit ağırlıkta)">${Object.keys(studios).map((s) => `<option value="s:${s}">${s}</option>`).join("")}</optgroup>`;
   $("legend").innerHTML = Object.values(POL).map(([n, v]) => `<span><i style="background:var(${v})"></i>${n}</span>`).join("") + `<span><i style="background:var(--c-neutral)"></i>Diğer</span>`;
   $("trendClass").innerHTML = D.classes.map((c) => `<option value="${c.id}">${c.label}</option>`).join("");
   $("method").innerHTML = [
     "Yalnızca Android: yorumlar Google Play'den, Türkçe (lang=tr) olarak toplandı. iOS yorumları yok.",
     "Analiz 4 kelime ve üzeri yorumlarla yapıldı; daha kısa yorumlar kapsam dışı. Bu kural Peak oyunlarında ham yorumların yaklaşık %58'ini, Dream Games oyunlarında yaklaşık %37'sini dışarıda bırakır (15 Kasım 2026 verisi), yani iki stüdyoda aynı kesit görülmez.",
+    "Övgü payları muhafazakârdır: model, şikâyet yorumlarında geçerken söylenen övgüleri (\"eğlenceli ama ...\") çoğunlukla saymaz. Genel övgü ile oynanış övgüsü arasındaki sınır net olmadığı için ikisi grafiklerde tek satırda gösterilir.",
     "Sonuçlar oyuncuların tamamını değil, Android'de Türkçe yorum yazanları anlatır. Stüdyo karşılaştırması ikişer oyuna dayanır; stüdyolar hakkında genel bir yargı değildir.",
     "Etiketler bir modelin tahminidir (BERTurk; Fable 5.2'nin etiketlediği yorumlarla eğitildi). Oranlar model hatası için düzeltilmedi.",
     `Güncellik ağırlığı: w = 0,5 ^ (yaş / yarılanma). Ağırlık ay bazında uygulanır. Aylık trend ve yıldız tablosu ağırlıksızdır.`,
+    "Varsayılan yarılanma 365 gün. Daha kısa yarılanmada Peak oyunları birkaç yüz güncel yoruma dayanır (180 günde Toy Blast'ın etkin örneklemi 189); daha uzunda Peak'in eski yılları baskın olur (365 günde Toy Blast'taki yorumların ağırlıklı ortalama yaşı 3,2 yıl, Royal Match'te 1,3 yıl). Kaydırıcıyla değiştirilebilir.",
     "Etkin örneklem, ağırlıklandırma sonrası yorum sayısının karşılığıdır; güven aralıkları buna göre hesaplanır (Wilson).",
     "Güven aralıkları yalnızca örnekleme belirsizliğini gösterir; modelin yanlış etiketlemesinden gelen hata bu aralıkların içinde değildir. Bu hata doğrulama örneklemiyle ayrıca ölçüldü (2. bölümün altı).",
     "Eğitimde 15'ten az örneği olan konu ve yön çiftleri \"Diğer\" içinde toplanır; bu yüzden bazı konuların övgü ya da istek yönü ayrı görünmez.",
   ].map((t) => `<li>${t}</li>`).join("");
   $("entity").onchange = (e) => { state.entity = e.target.value; state.sub = null; drawAll(); };
-  $("half").oninput = (e) => { state.half = +e.target.value; $("halfVal").textContent = state.half + " gün"; drawBars(); drawDumbbell(); };
-  $("thumbs").onchange = (e) => { state.thumbs = e.target.checked; drawBars(); drawDumbbell(); };
+  $("half").oninput = (e) => { state.half = +e.target.value; $("halfVal").textContent = state.half + " gün"; drawBars(); drawDumbbell(); drawOkey(); };
+  $("thumbs").onchange = (e) => { state.thumbs = e.target.checked; drawBars(); drawDumbbell(); drawOkey(); };
   $("trendClass").onchange = drawTrend; $("trendRange").onchange = drawTrend;
   // Start the trend on the most common topic of the first game.
   const s0 = gameShares(D.games[0].id).shares;

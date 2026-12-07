@@ -24,7 +24,7 @@ import pandas as pd
 from sklearn.metrics import f1_score, precision_recall_fscore_support
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from aggregate import wilson  # noqa: E402
+from aggregate import merged_columns, wilson  # noqa: E402
 from dataset import SEED, to_matrix  # noqa: E402
 from scrape import ROOT, load_config  # noqa: E402
 
@@ -63,18 +63,7 @@ def main() -> None:
     rng = np.random.default_rng(SEED)
     boot = [rng.integers(0, len(y), len(y)) for _ in range(N_BOOT)]
 
-    prec, rec, f1, _ = precision_recall_fscore_support(y, p, average=None, zero_division=0)
-    per_class = {}
-    for j, c in enumerate(classes):
-        ny, npred = int(y[:, j].sum()), int(p[:, j].sum())
-        entry = {"fable": ny, "model": npred, "ratio": round(npred / ny, 3) if ny else None,
-                 "precision": round(float(prec[j]), 3), "recall": round(float(rec[j]), 3),
-                 "f1": round(float(f1[j]), 3)}
-        if ny >= MIN_RATIO_SUPPORT:
-            entry["ratio_ci"] = interval(np.array(
-                [p[b, j].sum() / y[b, j].sum() if y[b, j].sum() else np.nan for b in boot]))
-        per_class[c] = entry
-
+    f1 = precision_recall_fscore_support(y, p, average=None, zero_division=0)[2]  # model classes only
     supported = [j for j in range(len(classes)) if y[:, j].sum() >= MIN_RATIO_SUPPORT]
     scores = {
         "micro_f1": round(float(f1_score(y, p, average="micro", zero_division=0)), 4),
@@ -86,6 +75,22 @@ def main() -> None:
         "micro_f1_without_unsure": round(float(f1_score(y[~unsure], p[~unsure], average="micro",
                                                         zero_division=0)), 4),
     }
+
+    # Per-class numbers also cover the reporting-only merged classes (aggregate.MERGED).
+    ym, ids = merged_columns(y, classes)
+    pm, _ = merged_columns(p, classes)
+    y, p, classes = np.hstack([y, ym]), np.hstack([p, pm]), classes + ids
+    prec, rec, f1, _ = precision_recall_fscore_support(y, p, average=None, zero_division=0)
+    per_class = {}
+    for j, c in enumerate(classes):
+        ny, npred = int(y[:, j].sum()), int(p[:, j].sum())
+        entry = {"fable": ny, "model": npred, "ratio": round(npred / ny, 3) if ny else None,
+                 "precision": round(float(prec[j]), 3), "recall": round(float(rec[j]), 3),
+                 "f1": round(float(f1[j]), 3)}
+        if ny >= MIN_RATIO_SUPPORT:
+            entry["ratio_ci"] = interval(np.array(
+                [p[b, j].sum() / y[b, j].sum() if y[b, j].sum() else np.nan for b in boot]))
+        per_class[c] = entry
 
     n = {g: int((game == g).sum()) for g in games}
     share_f = {g: y[game == g].mean(axis=0) for g in games}
